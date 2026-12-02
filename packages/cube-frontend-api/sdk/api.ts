@@ -2483,6 +2483,179 @@ export interface FixpackVersionDetails {
     'updatedAt': string;
 }
 /**
+ * The certificate installed for the FQDN
+ * @export
+ * @interface FqdnCertificate
+ */
+export interface FqdnCertificate {
+    /**
+     * 
+     * @type {string}
+     * @memberof FqdnCertificate
+     */
+    'subject': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof FqdnCertificate
+     */
+    'issuer': string;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof FqdnCertificate
+     */
+    'dnsNames': Array<string>;
+    /**
+     * 
+     * @type {string}
+     * @memberof FqdnCertificate
+     */
+    'notBefore': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof FqdnCertificate
+     */
+    'notAfter': string;
+    /**
+     * SHA-256 fingerprint
+     * @type {string}
+     * @memberof FqdnCertificate
+     */
+    'fingerprint': string;
+}
+/**
+ * One node\'s view of the FQDN
+ * @export
+ * @interface FqdnNode
+ */
+export interface FqdnNode {
+    /**
+     * 
+     * @type {string}
+     * @memberof FqdnNode
+     */
+    'hostname': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof FqdnNode
+     */
+    'role'?: string;
+    /**
+     * cubesys.fqdn in the node\'s settings; empty when none is set
+     * @type {string}
+     * @memberof FqdnNode
+     */
+    'fqdn'?: string;
+    /**
+     * The host the node sends browsers to, the FQDN or the control VIP
+     * @type {string}
+     * @memberof FqdnNode
+     */
+    'publicHost'?: string;
+    /**
+     * Where its browser-facing listeners take their certificate from, /etc/cube/certs for the installed one, /var/www/certs for the appliance\'s
+     * @type {string}
+     * @memberof FqdnNode
+     */
+    'servedFrom'?: string;
+    /**
+     * 
+     * @type {FqdnCertificate}
+     * @memberof FqdnNode
+     */
+    'certificate'?: FqdnCertificate;
+    /**
+     * Why the node could not be asked
+     * @type {string}
+     * @memberof FqdnNode
+     */
+    'error'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface FqdnResult
+ */
+export interface FqdnResult {
+    /**
+     * 
+     * @type {string}
+     * @memberof FqdnResult
+     */
+    'fqdn'?: string;
+    /**
+     * The step log, one line per node and per cluster-wide step
+     * @type {string}
+     * @memberof FqdnResult
+     */
+    'output'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface FqdnResultResponse
+ */
+export interface FqdnResultResponse {
+    /**
+     * 
+     * @type {number}
+     * @memberof FqdnResultResponse
+     */
+    'code': number;
+    /**
+     * 
+     * @type {FqdnResult}
+     * @memberof FqdnResultResponse
+     */
+    'data': FqdnResult;
+    /**
+     * 
+     * @type {string}
+     * @memberof FqdnResultResponse
+     */
+    'msg': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof FqdnResultResponse
+     */
+    'status': string;
+}
+/**
+ * 
+ * @export
+ * @interface FqdnStatus
+ */
+export interface FqdnStatus {
+    /**
+     * Empty when none is set
+     * @type {string}
+     * @memberof FqdnStatus
+     */
+    'fqdn': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof FqdnStatus
+     */
+    'publicHost': string;
+    /**
+     * 
+     * @type {FqdnCertificate}
+     * @memberof FqdnStatus
+     */
+    'certificate'?: FqdnCertificate;
+    /**
+     * 
+     * @type {Array<FqdnNode>}
+     * @memberof FqdnStatus
+     */
+    'nodes': Array<FqdnNode>;
+}
+/**
  * 
  * @export
  * @enum {string}
@@ -3907,6 +4080,68 @@ export const GetFixpackUpdateProgressResponseDataProgressesInnerStatusCurrentEnu
 
 export type GetFixpackUpdateProgressResponseDataProgressesInnerStatusCurrentEnum = typeof GetFixpackUpdateProgressResponseDataProgressesInnerStatusCurrentEnum[keyof typeof GetFixpackUpdateProgressResponseDataProgressesInnerStatusCurrentEnum];
 
+/**
+ * 
+ * @export
+ * @interface GetFqdn200Response
+ */
+export interface GetFqdn200Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof GetFqdn200Response
+     */
+    'code': number;
+    /**
+     * 
+     * @type {FqdnStatus}
+     * @memberof GetFqdn200Response
+     */
+    'data': FqdnStatus;
+    /**
+     * 
+     * @type {string}
+     * @memberof GetFqdn200Response
+     */
+    'msg': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GetFqdn200Response
+     */
+    'status': string;
+}
+/**
+ * 
+ * @export
+ * @interface GetFqdn403Response
+ */
+export interface GetFqdn403Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof GetFqdn403Response
+     */
+    'code': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof GetFqdn403Response
+     */
+    'msg': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GetFqdn403Response
+     */
+    'status': string;
+    /**
+     * 
+     * @type {FqdnResult}
+     * @memberof GetFqdn403Response
+     */
+    'data'?: FqdnResult;
+}
 /**
  * 
  * @export
@@ -7835,6 +8070,31 @@ export interface ImportImage202Response {
 /**
  * 
  * @export
+ * @interface ImportImage403Response
+ */
+export interface ImportImage403Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof ImportImage403Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ImportImage403Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ImportImage403Response
+     */
+    'status'?: string;
+}
+/**
+ * 
+ * @export
  * @interface ImportImage500Response
  */
 export interface ImportImage500Response {
@@ -8000,6 +8260,62 @@ export interface InstallFixpackRequest {
      * @memberof InstallFixpackRequest
      */
     'nodes'?: Array<string>;
+}
+/**
+ * 
+ * @export
+ * @interface InstallFqdnCertificate200Response
+ */
+export interface InstallFqdnCertificate200Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof InstallFqdnCertificate200Response
+     */
+    'code': number;
+    /**
+     * 
+     * @type {FqdnCertificate}
+     * @memberof InstallFqdnCertificate200Response
+     */
+    'data': FqdnCertificate;
+    /**
+     * 
+     * @type {string}
+     * @memberof InstallFqdnCertificate200Response
+     */
+    'msg': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof InstallFqdnCertificate200Response
+     */
+    'status': string;
+}
+/**
+ * 
+ * @export
+ * @interface InstallFqdnCertificateRequest
+ */
+export interface InstallFqdnCertificateRequest {
+    /**
+     * The certificate in PEM, optionally followed by its intermediates
+     * @type {string}
+     * @memberof InstallFqdnCertificateRequest
+     */
+    'certificate': string;
+    /**
+     * Its private key in PEM, not encrypted
+     * @type {string}
+     * @memberof InstallFqdnCertificateRequest
+     */
+    'privateKey': string;
+    /**
+     * The root CA that issued it in PEM, optionally with the intermediates
+     * @type {string}
+     * @memberof InstallFqdnCertificateRequest
+     */
+    'caCertificate': string;
 }
 /**
  * 
@@ -8755,6 +9071,31 @@ export type ListFixpacksResponseDataFixpacksInnerStatusCurrentEnum = typeof List
 /**
  * 
  * @export
+ * @interface ListImageMaterials403Response
+ */
+export interface ListImageMaterials403Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof ListImageMaterials403Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ListImageMaterials403Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ListImageMaterials403Response
+     */
+    'status'?: string;
+}
+/**
+ * 
+ * @export
  * @interface ListImageMaterials500Response
  */
 export interface ListImageMaterials500Response {
@@ -8937,6 +9278,31 @@ export interface ListImageMaterialsResponseDataReservedImagesInnerReserved {
      * @memberof ListImageMaterialsResponseDataReservedImagesInnerReserved
      */
     'prefix': string;
+}
+/**
+ * 
+ * @export
+ * @interface ListImages403Response
+ */
+export interface ListImages403Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof ListImages403Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ListImages403Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ListImages403Response
+     */
+    'status'?: string;
 }
 /**
  * 
@@ -13406,6 +13772,19 @@ export interface STG00005I {
 /**
  * 
  * @export
+ * @interface SetFqdnRequest
+ */
+export interface SetFqdnRequest {
+    /**
+     * At least two labels, the last starting with a letter; an IP address is not accepted. Compared case-insensitively.
+     * @type {string}
+     * @memberof SetFqdnRequest
+     */
+    'fqdn': string;
+}
+/**
+ * 
+ * @export
  * @interface SetNodeIpmi500Response
  */
 export interface SetNodeIpmi500Response {
@@ -14303,6 +14682,31 @@ export interface UpdateImage400Response {
      * 
      * @type {string}
      * @memberof UpdateImage400Response
+     */
+    'status'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface UpdateImage403Response
+ */
+export interface UpdateImage403Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof UpdateImage403Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateImage403Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateImage403Response
      */
     'status'?: string;
 }
@@ -17690,6 +18094,421 @@ export const GetRankedEventsPastEnum = {
     _14d: '14d'
 } as const;
 export type GetRankedEventsPastEnum = typeof GetRankedEventsPastEnum[keyof typeof GetRankedEventsPastEnum];
+
+
+/**
+ * FQDNApi - axios parameter creator
+ * @export
+ */
+export const FQDNApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * The FQDN (cubesys.fqdn) and the certificate installed for it, as this node sees them, with every other node\'s view. A node that cannot be asked carries an error instead. Only node-token requests are taken, as from the CLI on a control node (cluster> fqdn show).
+         * @summary Retrieve the FQDN the web UIs are served on
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFqdn: async (dataCenter: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dataCenter' is not null or undefined
+            assertParamExists('getFqdn', 'dataCenter', dataCenter)
+            const localVarPath = `/api/v1/datacenters/{dataCenter}/fqdn`
+                .replace(`{${"dataCenter"}}`, encodeURIComponent(String(dataCenter)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * The prerequisite of setting an FQDN. The certificate set is checked before anything serves it (the key belongs to the certificate and is not encrypted, the certificate is valid now and chains to the given root CA, intermediates may come in either PEM, and it covers the FQDN while one is set), then installed on every control, apart from the appliance\'s own certificate. While an FQDN is set it goes in front of browsers at once. Only node-token requests are taken, on a control node (cluster> fqdn certificate).
+         * @summary Install the certificate the web UIs are served with on an FQDN
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {InstallFqdnCertificateRequest} installFqdnCertificateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        installFqdnCertificate: async (dataCenter: string, installFqdnCertificateRequest: InstallFqdnCertificateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dataCenter' is not null or undefined
+            assertParamExists('installFqdnCertificate', 'dataCenter', dataCenter)
+            // verify required parameter 'installFqdnCertificateRequest' is not null or undefined
+            assertParamExists('installFqdnCertificate', 'installFqdnCertificateRequest', installFqdnCertificateRequest)
+            const localVarPath = `/api/v1/datacenters/{dataCenter}/fqdn/certificate`
+                .replace(`{${"dataCenter"}}`, encodeURIComponent(String(dataCenter)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(installFqdnCertificateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Synchronous, and takes minutes. The same path as setting an FQDN, back to the control VIP and the appliance\'s own certificate; the installed certificate stays for a later set. Only node-token requests are taken, on a control node (cluster> fqdn reset).
+         * @summary Reset the FQDN and serve the web UIs on the control VIP
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resetFqdn: async (dataCenter: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dataCenter' is not null or undefined
+            assertParamExists('resetFqdn', 'dataCenter', dataCenter)
+            const localVarPath = `/api/v1/datacenters/{dataCenter}/fqdn`
+                .replace(`{${"dataCenter"}}`, encodeURIComponent(String(dataCenter)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Synchronous, and takes minutes. Refused unless the installed certificate covers the name, and while any node is down, since every node takes the FQDN. The control handling the request commits cubesys.fqdn on itself, then on every other node in turn (controls first), then moves the cluster-wide part once (Keycloak\'s hostname, the SAML clients of keystone, cube-cos-api, the ceph dashboard and Rancher, Rancher\'s server URL, the ingress and dashboard certificates), and restarts cube-cos-api on every node. A request that stopped part way names the node or the step and carries the step log in data.output; sending it again finishes it. Only node-token requests are taken, on a control node (cluster> fqdn set).
+         * @summary Serve the web UIs on an FQDN
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {SetFqdnRequest} setFqdnRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        setFqdn: async (dataCenter: string, setFqdnRequest: SetFqdnRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dataCenter' is not null or undefined
+            assertParamExists('setFqdn', 'dataCenter', dataCenter)
+            // verify required parameter 'setFqdnRequest' is not null or undefined
+            assertParamExists('setFqdn', 'setFqdnRequest', setFqdnRequest)
+            const localVarPath = `/api/v1/datacenters/{dataCenter}/fqdn`
+                .replace(`{${"dataCenter"}}`, encodeURIComponent(String(dataCenter)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(setFqdnRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * FQDNApi - functional programming interface
+ * @export
+ */
+export const FQDNApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = FQDNApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * The FQDN (cubesys.fqdn) and the certificate installed for it, as this node sees them, with every other node\'s view. A node that cannot be asked carries an error instead. Only node-token requests are taken, as from the CLI on a control node (cluster> fqdn show).
+         * @summary Retrieve the FQDN the web UIs are served on
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFqdn(dataCenter: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetFqdn200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFqdn(dataCenter, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FQDNApi.getFqdn']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * The prerequisite of setting an FQDN. The certificate set is checked before anything serves it (the key belongs to the certificate and is not encrypted, the certificate is valid now and chains to the given root CA, intermediates may come in either PEM, and it covers the FQDN while one is set), then installed on every control, apart from the appliance\'s own certificate. While an FQDN is set it goes in front of browsers at once. Only node-token requests are taken, on a control node (cluster> fqdn certificate).
+         * @summary Install the certificate the web UIs are served with on an FQDN
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {InstallFqdnCertificateRequest} installFqdnCertificateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async installFqdnCertificate(dataCenter: string, installFqdnCertificateRequest: InstallFqdnCertificateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InstallFqdnCertificate200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.installFqdnCertificate(dataCenter, installFqdnCertificateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FQDNApi.installFqdnCertificate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Synchronous, and takes minutes. The same path as setting an FQDN, back to the control VIP and the appliance\'s own certificate; the installed certificate stays for a later set. Only node-token requests are taken, on a control node (cluster> fqdn reset).
+         * @summary Reset the FQDN and serve the web UIs on the control VIP
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resetFqdn(dataCenter: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FqdnResultResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resetFqdn(dataCenter, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FQDNApi.resetFqdn']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Synchronous, and takes minutes. Refused unless the installed certificate covers the name, and while any node is down, since every node takes the FQDN. The control handling the request commits cubesys.fqdn on itself, then on every other node in turn (controls first), then moves the cluster-wide part once (Keycloak\'s hostname, the SAML clients of keystone, cube-cos-api, the ceph dashboard and Rancher, Rancher\'s server URL, the ingress and dashboard certificates), and restarts cube-cos-api on every node. A request that stopped part way names the node or the step and carries the step log in data.output; sending it again finishes it. Only node-token requests are taken, on a control node (cluster> fqdn set).
+         * @summary Serve the web UIs on an FQDN
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {SetFqdnRequest} setFqdnRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async setFqdn(dataCenter: string, setFqdnRequest: SetFqdnRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FqdnResultResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.setFqdn(dataCenter, setFqdnRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FQDNApi.setFqdn']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * FQDNApi - factory interface
+ * @export
+ */
+export const FQDNApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = FQDNApiFp(configuration)
+    return {
+        /**
+         * The FQDN (cubesys.fqdn) and the certificate installed for it, as this node sees them, with every other node\'s view. A node that cannot be asked carries an error instead. Only node-token requests are taken, as from the CLI on a control node (cluster> fqdn show).
+         * @summary Retrieve the FQDN the web UIs are served on
+         * @param {FQDNApiGetFqdnRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFqdn(requestParameters: FQDNApiGetFqdnRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetFqdn200Response> {
+            return localVarFp.getFqdn(requestParameters.dataCenter, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * The prerequisite of setting an FQDN. The certificate set is checked before anything serves it (the key belongs to the certificate and is not encrypted, the certificate is valid now and chains to the given root CA, intermediates may come in either PEM, and it covers the FQDN while one is set), then installed on every control, apart from the appliance\'s own certificate. While an FQDN is set it goes in front of browsers at once. Only node-token requests are taken, on a control node (cluster> fqdn certificate).
+         * @summary Install the certificate the web UIs are served with on an FQDN
+         * @param {FQDNApiInstallFqdnCertificateRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        installFqdnCertificate(requestParameters: FQDNApiInstallFqdnCertificateRequest, options?: RawAxiosRequestConfig): AxiosPromise<InstallFqdnCertificate200Response> {
+            return localVarFp.installFqdnCertificate(requestParameters.dataCenter, requestParameters.installFqdnCertificateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Synchronous, and takes minutes. The same path as setting an FQDN, back to the control VIP and the appliance\'s own certificate; the installed certificate stays for a later set. Only node-token requests are taken, on a control node (cluster> fqdn reset).
+         * @summary Reset the FQDN and serve the web UIs on the control VIP
+         * @param {FQDNApiResetFqdnRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resetFqdn(requestParameters: FQDNApiResetFqdnRequest, options?: RawAxiosRequestConfig): AxiosPromise<FqdnResultResponse> {
+            return localVarFp.resetFqdn(requestParameters.dataCenter, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Synchronous, and takes minutes. Refused unless the installed certificate covers the name, and while any node is down, since every node takes the FQDN. The control handling the request commits cubesys.fqdn on itself, then on every other node in turn (controls first), then moves the cluster-wide part once (Keycloak\'s hostname, the SAML clients of keystone, cube-cos-api, the ceph dashboard and Rancher, Rancher\'s server URL, the ingress and dashboard certificates), and restarts cube-cos-api on every node. A request that stopped part way names the node or the step and carries the step log in data.output; sending it again finishes it. Only node-token requests are taken, on a control node (cluster> fqdn set).
+         * @summary Serve the web UIs on an FQDN
+         * @param {FQDNApiSetFqdnRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        setFqdn(requestParameters: FQDNApiSetFqdnRequest, options?: RawAxiosRequestConfig): AxiosPromise<FqdnResultResponse> {
+            return localVarFp.setFqdn(requestParameters.dataCenter, requestParameters.setFqdnRequest, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * Request parameters for getFqdn operation in FQDNApi.
+ * @export
+ * @interface FQDNApiGetFqdnRequest
+ */
+export interface FQDNApiGetFqdnRequest {
+    /**
+     * The name of the data center to operate
+     * @type {string}
+     * @memberof FQDNApiGetFqdn
+     */
+    readonly dataCenter: string
+}
+
+/**
+ * Request parameters for installFqdnCertificate operation in FQDNApi.
+ * @export
+ * @interface FQDNApiInstallFqdnCertificateRequest
+ */
+export interface FQDNApiInstallFqdnCertificateRequest {
+    /**
+     * The name of the data center to operate
+     * @type {string}
+     * @memberof FQDNApiInstallFqdnCertificate
+     */
+    readonly dataCenter: string
+
+    /**
+     * 
+     * @type {InstallFqdnCertificateRequest}
+     * @memberof FQDNApiInstallFqdnCertificate
+     */
+    readonly installFqdnCertificateRequest: InstallFqdnCertificateRequest
+}
+
+/**
+ * Request parameters for resetFqdn operation in FQDNApi.
+ * @export
+ * @interface FQDNApiResetFqdnRequest
+ */
+export interface FQDNApiResetFqdnRequest {
+    /**
+     * The name of the data center to operate
+     * @type {string}
+     * @memberof FQDNApiResetFqdn
+     */
+    readonly dataCenter: string
+}
+
+/**
+ * Request parameters for setFqdn operation in FQDNApi.
+ * @export
+ * @interface FQDNApiSetFqdnRequest
+ */
+export interface FQDNApiSetFqdnRequest {
+    /**
+     * The name of the data center to operate
+     * @type {string}
+     * @memberof FQDNApiSetFqdn
+     */
+    readonly dataCenter: string
+
+    /**
+     * 
+     * @type {SetFqdnRequest}
+     * @memberof FQDNApiSetFqdn
+     */
+    readonly setFqdnRequest: SetFqdnRequest
+}
+
+/**
+ * FQDNApi - object-oriented interface
+ * @export
+ * @class FQDNApi
+ * @extends {BaseAPI}
+ */
+export class FQDNApi extends BaseAPI {
+    /**
+     * The FQDN (cubesys.fqdn) and the certificate installed for it, as this node sees them, with every other node\'s view. A node that cannot be asked carries an error instead. Only node-token requests are taken, as from the CLI on a control node (cluster> fqdn show).
+     * @summary Retrieve the FQDN the web UIs are served on
+     * @param {FQDNApiGetFqdnRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FQDNApi
+     */
+    public getFqdn(requestParameters: FQDNApiGetFqdnRequest, options?: RawAxiosRequestConfig) {
+        return FQDNApiFp(this.configuration).getFqdn(requestParameters.dataCenter, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * The prerequisite of setting an FQDN. The certificate set is checked before anything serves it (the key belongs to the certificate and is not encrypted, the certificate is valid now and chains to the given root CA, intermediates may come in either PEM, and it covers the FQDN while one is set), then installed on every control, apart from the appliance\'s own certificate. While an FQDN is set it goes in front of browsers at once. Only node-token requests are taken, on a control node (cluster> fqdn certificate).
+     * @summary Install the certificate the web UIs are served with on an FQDN
+     * @param {FQDNApiInstallFqdnCertificateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FQDNApi
+     */
+    public installFqdnCertificate(requestParameters: FQDNApiInstallFqdnCertificateRequest, options?: RawAxiosRequestConfig) {
+        return FQDNApiFp(this.configuration).installFqdnCertificate(requestParameters.dataCenter, requestParameters.installFqdnCertificateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Synchronous, and takes minutes. The same path as setting an FQDN, back to the control VIP and the appliance\'s own certificate; the installed certificate stays for a later set. Only node-token requests are taken, on a control node (cluster> fqdn reset).
+     * @summary Reset the FQDN and serve the web UIs on the control VIP
+     * @param {FQDNApiResetFqdnRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FQDNApi
+     */
+    public resetFqdn(requestParameters: FQDNApiResetFqdnRequest, options?: RawAxiosRequestConfig) {
+        return FQDNApiFp(this.configuration).resetFqdn(requestParameters.dataCenter, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Synchronous, and takes minutes. Refused unless the installed certificate covers the name, and while any node is down, since every node takes the FQDN. The control handling the request commits cubesys.fqdn on itself, then on every other node in turn (controls first), then moves the cluster-wide part once (Keycloak\'s hostname, the SAML clients of keystone, cube-cos-api, the ceph dashboard and Rancher, Rancher\'s server URL, the ingress and dashboard certificates), and restarts cube-cos-api on every node. A request that stopped part way names the node or the step and carries the step log in data.output; sending it again finishes it. Only node-token requests are taken, on a control node (cluster> fqdn set).
+     * @summary Serve the web UIs on an FQDN
+     * @param {FQDNApiSetFqdnRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FQDNApi
+     */
+    public setFqdn(requestParameters: FQDNApiSetFqdnRequest, options?: RawAxiosRequestConfig) {
+        return FQDNApiFp(this.configuration).setFqdn(requestParameters.dataCenter, requestParameters.setFqdnRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
 
 
 /**
