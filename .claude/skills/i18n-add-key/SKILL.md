@@ -1,0 +1,60 @@
+---
+name: i18n-add-key
+description: Add or change a user-visible string in a Bigstack product (en-US + zh-TW) using the shared glossary. Use whenever a change adds, renames or rewords UI text, error messages or notifications.
+---
+
+# Add or change a translated string
+
+The locale JSON files in `i18n-kit.config.json` are the source of truth. Follow these steps in order.
+
+## 1. Look up before you write
+
+```sh
+npx i18n-kit lookup "<the English text>"
+```
+
+- **Glossary terms**: use exactly the zh-TW term shown. Never use a variant listed under `not:`.
+- **Keep in English**: copy these words as they are (brands, units, acronyms).
+- **Same English already translated**: reuse that zh-TW text word for word.
+- **Similar existing strings**: match their wording and punctuation.
+
+If a product term has no glossary entry, choose the closest existing translation and remember it
+for step 4.
+
+## 2. Pick the key
+
+- Web app: `page.context.label`, for example `instances.deleteModal.title`.
+- UI library: `component.name.label`, for example `component.datePicker.reset`.
+- camelCase segments, no spaces. Plurals: `key_one` and `key_other`, with `{{count}}`.
+- Reuse an existing key only when the meaning in that place is the same, not just the English.
+
+## 3. Write both languages in the same change
+
+- Add the key to the en-US file and the zh-TW file, in the same position (keep related keys together).
+- Copy every `{{placeholder}}` and `<tag>` from en-US into zh-TW unchanged.
+- Traditional Chinese (Taiwan) only. One half-width space between Chinese and Latin text or numbers:
+  `3 個虛擬機`, `浮動 IP`.
+- Full-width punctuation in Chinese sentences (，。：？), none at the end of buttons and labels.
+
+## 4. Check, then report
+
+```sh
+npx i18n-kit check
+```
+
+Fix every **error**. For a warning you keep, say why in the PR. In the PR description add:
+
+```md
+### Strings
+
+| Key                         | en-US           | zh-TW      |
+| --------------------------- | --------------- | ---------- |
+| instances.deleteModal.title | Delete instance | 刪除虛擬機 |
+
+### Glossary candidates
+
+- "Load balancer" → 負載平衡器 (no glossary entry yet)
+```
+
+Leave the "Glossary candidates" section out when there are none. Do not edit the glossary or add
+`ignore` entries in `i18n-kit.config.json` without asking the human first.

@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/@bigstack-oss/i18n-kit/templates/config.schema.json",
+  "sets": [
+    {
+      "name": "cube-frontend-i18n/ui-library",
+      "en": "packages/cube-frontend-i18n/src/resources/ui-library/en-US.json",
+      "zhTW": "packages/cube-frontend-i18n/src/resources/ui-library/zh-TW.json"
+    },
+    {
+      "name": "cube-frontend-i18n/web-app",
+      "en": "packages/cube-frontend-i18n/src/resources/web-app/en-US.json",
+      "zhTW": "packages/cube-frontend-i18n/src/resources/web-app/zh-TW.json"
+    }
+  ],
+  "rules": {},
+  "ignore": []
+}
