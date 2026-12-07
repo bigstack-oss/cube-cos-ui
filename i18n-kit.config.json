@@ -13,5 +13,26 @@
     }
   ],
   "rules": {},
-  "ignore": []
+  "ignore": [
+    {
+      "key": "nodes.details.gpuList.resourceType.pgpu",
+      "rules": ["untranslated"],
+      "reason": "pGPU is a technical term and stays in English."
+    },
+    {
+      "key": "nodes.details.gpuList.resourceType.migBackedVgpu",
+      "rules": ["untranslated"],
+      "reason": "MIG-backed vGPU is a technical term and stays in English."
+    },
+    {
+      "key": "events.triggers.response.slack",
+      "rules": ["untranslated"],
+      "reason": "Slack is a product name."
+    },
+    {
+      "key": "events.triggers.upsert.sendNotification.slack",
+      "rules": ["untranslated"],
+      "reason": "Slack is a product name."
+    }
+  ]
 }
