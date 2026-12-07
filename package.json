@@ -33,10 +33,12 @@
     "web-app:build": "pnpm --filter @cube-frontend/web-app build",
     "web-app:preview": "pnpm --filter @cube-frontend/web-app preview",
     "web-app:test": "pnpm --filter @cube-frontend/web-app test",
+    "i18n:check": "i18n-kit check",
     "i18n:sync": "pnpm --filter @cube-frontend/i18n sync",
     "prepare": "husky"
   },
   "devDependencies": {
+    "@bigstack-oss/i18n-kit": "^0.1.0",
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
     "@eslint/js": "^9.17.0",

@@ -14,7 +14,7 @@ CubeCOS UI is a **pnpm monorepo** (no Turborepo) powering the CubeCOS v3 managem
 | `cube-frontend-ui-library`     | `@cube-frontend/ui-library`     | Shared component library, developed in Storybook                                   |
 | `cube-frontend-ui-theme`       | `@cube-frontend/ui-theme`       | Tailwind preset (`cubePreset`) shared by all packages                              |
 | `cube-frontend-api`            | `@cube-frontend/api`            | Auto-generated TypeScript SDK from OpenAPI via openapi-generator (Docker required) |
-| `cube-frontend-i18n`           | `@cube-frontend/i18n`           | i18n JSON synced from Google Sheets                                                |
+| `cube-frontend-i18n`           | `@cube-frontend/i18n`           | i18n JSON (en-US, zh-TW), checked by i18n-kit                                      |
 | `cube-frontend-utils`          | `@cube-frontend/utils`          | Shared utility functions                                                           |
 | `cube-frontend-keycloak-login` | `@cube-frontend/keycloak-login` | Keycloak SSO login app (separate RPM)                                              |
 
@@ -51,8 +51,8 @@ pnpm api:generate
 # Update API SDK submodule + regenerate
 pnpm api:update
 
-# Sync i18n translations from Google Sheets
-pnpm i18n:sync
+# Check en-US / zh-TW translations against the shared glossary
+pnpm i18n:check
 
 # Deploy built web-app to a remote dev host via scp
 pnpm web-app:build && pnpm --filter @cube-frontend/web-app deploy-dev
@@ -111,15 +111,31 @@ Components live in `packages/cube-frontend-ui-library/src/components/`, each in 
 
 All components use the shared Tailwind theme from `@cube-frontend/ui-theme` (the `cubePreset` Tailwind plugin).
 
+<!-- i18n-kit:agents -->
+
 ## i18n Conventions
 
-Translation keys follow the pattern `page.context.label` for web-app strings and `component.name.label` for UI library strings. Translations are managed in Google Sheets and pulled with `pnpm i18n:sync` (requires `gcloud` ADC with a Bigstack workspace account). For plurals, define both `key` and `key_{other}` with `{{count}}` as the placeholder name.
+Translations are checked by [`@bigstack-oss/i18n-kit`](https://github.com/bigstack-oss/i18n-kit).
+The locale JSON files listed in `i18n-kit.config.json` are the source of truth. There is no
+Google Sheet to update and no sync script to run.
+
+- Add or change a string in **en-US and zh-TW in the same change**. Never add a key to only one file.
+- Before writing any zh-TW text, run `npx i18n-kit lookup "<English text>"`. It prints the glossary
+  terms to use, the words to keep in English, and how the same English is already translated here.
+  Reuse those translations; do not invent a new term.
+- A product term the glossary does not have: use the closest existing translation, then list it under
+  **Glossary candidates** in the PR description. Do not edit the glossary from a product repo.
+- Keep brands, services, units and acronyms in English (OpenStack, Ceph, vCPU, GiB, IP, ...).
+- Traditional Chinese (Taiwan) only. Put one half-width space between Chinese and Latin text or numbers.
+- Keys follow `page.context.label` (web-app) or `component.name.label` (UI library). Plurals use `key_one` / `key_other` with `{{count}}`.
+  Keep every `{{placeholder}}` and `<tag>` from en-US in zh-TW.
+- Run `npx i18n-kit check` before committing and fix every error. Explain any warning you leave.
+  For a step-by-step guide, use the `i18n-add-key` skill.
 
 ## Local Dev Setup
 
 1. Copy `packages/cube-frontend-web-app/.env.local.example` to `.env.local` and fill in credentials.
 2. For API regeneration: initialize the submodule first (`git submodule update --init`), ensure Docker Desktop is running, then run `pnpm api:generate`.
-3. For i18n sync: authenticate with `gcloud auth application-default login`, then run `pnpm i18n:sync`.
 
 ## Commit Convention
 
