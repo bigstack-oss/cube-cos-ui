@@ -27,6 +27,9 @@ updates:
         update-types: 
           - "minor"
           - "patch"
+        # Own PR per release: a new glossary can fail the i18n check.
+        exclude-patterns:
+          - "@bigstack-oss/i18n-kit"
       sec-minor-and-patch:
         applies-to: security-updates
         update-types: 
