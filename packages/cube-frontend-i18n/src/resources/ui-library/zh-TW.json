@@ -13,8 +13,8 @@
   "component.pagination.page": "頁",
   "component.pagination.view": "筆/頁",
   "component.panel.viewAll": "瀏覽全部",
-  "component.panel.error": "個錯誤",
-  "component.panel.error_other": "個錯誤",
+  "component.panel.error": "{{count}} 個錯誤",
+  "component.panel.error_other": "{{count}} 個錯誤",
   "component.percentagePieChart.used": "已使用",
   "component.percentagePieChart.overThreshold": "超出限制",
   "component.searchBar.global.search": "搜尋",
@@ -55,8 +55,8 @@
   "component.status.reaction.neutral": "中性",
   "component.status.reaction.success": "成功",
   "component.status.reaction.available": "可用",
-  "component.status.reaction.done": "完成",
+  "component.status.reaction.done": "已完成",
   "component.status.reaction.error": "錯誤",
   "component.status.reaction.duplicate": "重複",
-  "component.status.reaction.failed": "失敗"
+  "component.status.reaction.failed": "已失敗"
 }

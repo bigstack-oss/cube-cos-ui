@@ -81,7 +81,7 @@ export const CosDashboardPanelHeader = (
           <div className="flex items-center gap-x-1 text-status-negative">
             <WarningAltFilledIcon className="icon-md" />
             <span className="primary-body3">
-              {errorCount} {t('component.panel.error', { count: errorCount })}
+              {t('component.panel.error', { count: errorCount })}
             </span>
           </div>
         )}
