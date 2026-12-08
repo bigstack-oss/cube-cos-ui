@@ -8,8 +8,7 @@
     "pnpm": ">=10.33"
   },
   "scripts": {
-    "tsc": "tsc -b",
-    "sync": "node scripts/syncI18n.ts"
+    "tsc": "tsc -b"
   },
   "dependencies": {
     "i18next": "catalog:"

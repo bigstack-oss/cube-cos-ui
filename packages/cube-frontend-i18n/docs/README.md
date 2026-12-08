@@ -1,82 +1,35 @@
 # COS i18n Translation Workflow
 
-This project manages all i18n translations in **Google Sheets**, making it easy for both developers and non-developers to collaborate on translations.
+The en-US and zh-TW JSON files under `src/resources/` are the **single source of truth**. Edit them
+directly in the same pull request as the code that uses them. There is no Google Sheet and no sync step.
 
-This workflow ensures a single source of truth for translations and keeps localization changes synchronized across the codebase.
+Translations are checked by [`@bigstack-oss/i18n-kit`](https://github.com/bigstack-oss/i18n-kit)
+against a glossary shared by all BigStack products, so the same term is translated the same way
+everywhere.
 
-## Syncing Translations to the Codebase
+## Adding or Changing a Translation
 
-### Authentication Setup
-
-Before syncing translations to the codebase, you need to set up Google Cloud authentication and create a project with Google Sheet API enabled.
-
-1. Install [Google Cloud SDK](https://docs.cloud.google.com/sdk/docs/install-sdk) on your local machine.
-2. Set up Application Default Credentials (ADC) by running the following command. When prompted, make sure to log in with **your Bigstack Google Workspace account**. Personal Google accounts do not have access to the required spreadsheet:
-
-   ```bash
-   gcloud auth application-default login \
-     --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/spreadsheets.readonly"
-   ```
-
-3. Create a Google Cloud project if you don't already have one. The following command creates a project with ID `cos-i18n`:
+1. Add the key to **both** `en-US.json` and `zh-TW.json` of the right resource:
+   - `src/resources/web-app/`: web app strings
+   - `src/resources/ui-library/`: shared UI components and common elements
+2. Before writing zh-TW text, look up the approved terms and existing translations:
 
    ```bash
-   gcloud projects create cos-i18n
+   npx i18n-kit lookup "Delete instance"
    ```
 
-4. Set the created project as the active project for Google Cloud SDK:
+3. Check your change from the repo root:
 
    ```bash
-   gcloud config set project cos-i18n
+   pnpm i18n:check
    ```
 
-5. Enable Google Sheets API for the active project:
+   CI runs the same check on the keys a pull request adds or changes. Errors fail the build;
+   warnings are advice.
 
-   ```bash
-   gcloud services enable sheets.googleapis.com
-   ```
-
-6. Configure ADC to use the created project for API billing and quota limits:
-
-   ```bash
-   gcloud auth application-default set-quota-project cos-i18n
-   ```
-
-### Syncing Translations
-
-Duplicate `i18nSheetConfig.json.local.example` and rename it to `i18nSheetConfig.json.local`, which is ignored by Git, then
-set up google sheet id and target version in the `i18nSheetConfig.json.local`.
-
-A script is provided to sync translations from Google Sheets to local JSON files that should be pushed to the remote:
-
-- Script location:
-
-  ```bash
-  scripts/syncI18n.ts
-  ```
-
-- How to run:
-
-  From the i18n directory, execute:
-
-  ```bash
-  pnpm run sync
-  ```
-
-  From the root directory, execute:
-
-  ```bash
-  pnpm run i18n:sync
-  ```
-
-### Google Sheet Structure
-
-Each release version contains **two worksheets**, each with a distinct purpose:
-
-1. **{version} web-app**: Used for web-app translations
-2. **{version} ui-library**: Used for shared UI components and common elements
-
-Please place translation strings in the correct worksheet based on their purpose and version.
+4. If you need a product term that the glossary does not have, use the closest existing translation
+   and list the term under **Glossary candidates** in the pull request description. Glossary changes
+   are made in the i18n-kit repo, not here.
 
 ## i18n Key Naming Conventions
 
@@ -198,6 +151,9 @@ Currently, COS API response does not have `businessCode` , so this format just a
 ---
 
 ## Should We Translate It?
+
+The shared glossary lists the words that must stay in English (`doNotTranslate`); `pnpm i18n:check`
+enforces it. General guidance:
 
 1. Prefer not to translate company names or platforms such as `Rancher`, `Openstack`, `Google` and `Amazon`
 2. Prefer not to translate terms like `CPU`, `vCPU`, `IP`, `API`, `GiB`, `GB`, `MB`

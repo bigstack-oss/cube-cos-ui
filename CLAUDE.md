@@ -118,6 +118,7 @@ All components use the shared Tailwind theme from `@cube-frontend/ui-theme` (the
 Translations are checked by [`@bigstack-oss/i18n-kit`](https://github.com/bigstack-oss/i18n-kit).
 The locale JSON files listed in `i18n-kit.config.json` are the source of truth. There is no
 Google Sheet to update and no sync script to run.
+Key format, plurals and embedded tags: `packages/cube-frontend-i18n/docs/README.md`.
 
 - Add or change a string in **en-US and zh-TW in the same change**. Never add a key to only one file.
 - Before writing any zh-TW text, run `npx i18n-kit lookup "<English text>"`. It prints the glossary
