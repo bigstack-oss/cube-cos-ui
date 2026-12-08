@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@bigstack-oss/i18n-kit':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.1
+        version: 0.1.1
       '@commitlint/cli':
         specifier: ^20.5.0
         version: 20.5.0(@types/node@22.10.5)(conventional-commits-parser@6.4.0)(typescript@6.0.3)
@@ -497,8 +497,8 @@ packages:
     resolution: {integrity: sha512-LwdZHpScM4Qz8Xw2iKSzS+cfglZzJGvofQICy7W7v4caru4EaAmyUuO6BGrbyQ2mYV11W0U8j5mBhd14dd3B0A==}
     engines: {node: '>=6.9.0'}
 
-  '@bigstack-oss/i18n-kit@0.1.0':
-    resolution: {integrity: sha512-TMZnUYqlGMoah+4hR4knhJXH7paQWaIurdADLDLxDiMzQsRNC+YoNCScEbj5ZaF/CXRS9lkLcDkmq6UZKLQTJA==}
+  '@bigstack-oss/i18n-kit@0.1.1':
+    resolution: {integrity: sha512-gUyCE8tBHkZWplP2v+QKXchZZWg9sRd7dKJgYX4lvDYU7RLytDG8LM0WRUKyfK/ou7mAD6aBSFmSeWH3miLnkA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -4526,7 +4526,7 @@ snapshots:
       '@babel/helper-string-parser': 7.27.1
       '@babel/helper-validator-identifier': 7.28.5
 
-  '@bigstack-oss/i18n-kit@0.1.0': {}
+  '@bigstack-oss/i18n-kit@0.1.1': {}
 
   '@bramus/specificity@2.4.2':
     dependencies:
