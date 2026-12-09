@@ -1,5 +1,13 @@
 import { computeIdealPlacement } from '../autoPlacement/computeIdealPlacement'
-import { FloatingStyle, Offsets, Placement, Size, XYBoundary } from '../types'
+import {
+  FloatingStyle,
+  Offsets,
+  Placement,
+  Size,
+  VerticalSpace,
+  XYBoundary,
+} from '../types'
+import { splitPlacements } from '../splitPlacements'
 import { computeFloatingBoundary } from './computeFloatingBoundary'
 import { computeTranslateX } from './computeTranslateX'
 
@@ -52,9 +60,12 @@ export class FloatingRect implements IFloatingRect {
 
     const overflowPx = this.computeOverflowPx(floatingBoundary)
 
+    const verticalSpace = this.computeVerticalSpace()
+
     const idealPlacement = computeIdealPlacement(
       this._originalPlacement,
       overflowPx,
+      { ...verticalSpace, height: this._size.height },
     )
 
     if (idealPlacement !== this._originalPlacement) {
@@ -74,12 +85,31 @@ export class FloatingRect implements IFloatingRect {
       // Convert the position from viewport-relative coordinates to document-relative coordinates.
       top: finalBoundary.top + window.scrollY,
       left: finalBoundary.left + window.scrollX + translateX,
+      // Room on the chosen side. It depends only on the anchor, so a menu
+      // capped to it keeps its placement on the next measure.
+      '--cos-floating-max-height': `${Math.max(
+        splitPlacements(idealPlacement)[0] === 'bottom'
+          ? verticalSpace.below
+          : verticalSpace.above,
+        0,
+      )}px`,
     }
 
     return {
       idealPlacement,
       floatingStyle,
       translateX,
+    }
+  }
+
+  private computeVerticalSpace(): VerticalSpace {
+    const yOffset = this._offsets?.y ?? 0
+    return {
+      above: this._anchorDomRect.top - yOffset,
+      below:
+        document.documentElement.clientHeight -
+        this._anchorDomRect.bottom -
+        yOffset,
     }
   }
 

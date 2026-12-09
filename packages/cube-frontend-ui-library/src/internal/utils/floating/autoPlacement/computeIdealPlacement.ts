@@ -1,16 +1,22 @@
 import { splitPlacements } from '../splitPlacements'
-import { Placement, VerticalPlacement, XYBoundary } from '../types'
+import {
+  Placement,
+  VerticalPlacement,
+  VerticalSpace,
+  XYBoundary,
+} from '../types'
 
 export const computeIdealPlacement = (
   placement: Placement,
   overflowPx: XYBoundary,
+  verticalSpace?: VerticalSpace & { height: number },
 ): Placement => {
   const [vertical, horizontal] = splitPlacements(placement)
 
   let newVertical = vertical
   let newHorizontal = horizontal
 
-  if (shouldFlipVertically(vertical, overflowPx)) {
+  if (shouldFlipVertically(vertical, overflowPx, verticalSpace)) {
     newVertical = flipVerticalPlacement(vertical)
   }
 
@@ -32,7 +38,15 @@ export const computeIdealPlacement = (
 const shouldFlipVertically = (
   verticalPlacement: VerticalPlacement,
   overflowPx: XYBoundary,
+  verticalSpace?: VerticalSpace & { height: number },
 ): boolean => {
+  // Flip only when the element does not fit and the other side has more room.
+  if (verticalSpace) {
+    const { above, below, height } = verticalSpace
+    const [own, other] =
+      verticalPlacement === 'bottom' ? [below, above] : [above, below]
+    return height > own && other > own
+  }
   return (
     (verticalPlacement === 'top' && overflowPx.top > 0) ||
     (verticalPlacement === 'bottom' && overflowPx.bottom > 0)
