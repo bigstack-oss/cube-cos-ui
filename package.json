@@ -33,10 +33,11 @@
     "web-app:build": "pnpm --filter @cube-frontend/web-app build",
     "web-app:preview": "pnpm --filter @cube-frontend/web-app preview",
     "web-app:test": "pnpm --filter @cube-frontend/web-app test",
-    "i18n:sync": "pnpm --filter @cube-frontend/i18n sync",
+    "i18n:check": "i18n-kit check",
     "prepare": "husky"
   },
   "devDependencies": {
+    "@bigstack-oss/i18n-kit": "^0.1.1",
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
     "@eslint/js": "^9.17.0",
@@ -50,8 +51,6 @@
     "eslint-plugin-storybook": "10.3.5",
     "eslint-plugin-tailwindcss": "^3.17.5",
     "globals": "^17.5.0",
-    "google-auth-library": "^10.6.2",
-    "google-spreadsheet": "^5.2.0",
     "husky": "^9.1.7",
     "prettier": "^3.8.3",
     "prettier-plugin-tailwindcss": "^0.7.2",

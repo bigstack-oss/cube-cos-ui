@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/@bigstack-oss/i18n-kit/templates/config.schema.json",
+  "sets": [
+    {
+      "name": "cube-frontend-i18n/ui-library",
+      "en": "packages/cube-frontend-i18n/src/resources/ui-library/en-US.json",
+      "zhTW": "packages/cube-frontend-i18n/src/resources/ui-library/zh-TW.json"
+    },
+    {
+      "name": "cube-frontend-i18n/web-app",
+      "en": "packages/cube-frontend-i18n/src/resources/web-app/en-US.json",
+      "zhTW": "packages/cube-frontend-i18n/src/resources/web-app/zh-TW.json"
+    }
+  ],
+  "rules": {},
+  "ignore": [
+    {
+      "key": "nodes.details.gpuList.resourceType.pgpu",
+      "rules": ["untranslated"],
+      "reason": "pGPU is a technical term and stays in English."
+    },
+    {
+      "key": "nodes.details.gpuList.resourceType.migBackedVgpu",
+      "rules": ["untranslated"],
+      "reason": "MIG-backed vGPU is a technical term and stays in English."
+    },
+    {
+      "key": "events.triggers.response.slack",
+      "rules": ["untranslated"],
+      "reason": "Slack is a product name."
+    },
+    {
+      "key": "events.triggers.upsert.sendNotification.slack",
+      "rules": ["untranslated"],
+      "reason": "Slack is a product name."
+    }
+  ]
+}
