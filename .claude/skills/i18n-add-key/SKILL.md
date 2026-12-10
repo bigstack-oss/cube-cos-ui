@@ -10,7 +10,7 @@ The locale JSON files in `i18n-kit.config.json` are the source of truth. Follow 
 ## 1. Look up before you write
 
 ```sh
-npx i18n-kit lookup "<the English text>"   # from the folder with i18n-kit.config.json
+npx --no-install i18n-kit lookup "<the English text>"   # from the folder with i18n-kit.config.json
 ```
 
 - **Glossary terms**: use exactly the zh-TW term shown. Never use a variant listed under `not:`.
@@ -48,7 +48,7 @@ for step 4.
 ## 4. Check, then report
 
 ```sh
-npx i18n-kit check   # from the folder with i18n-kit.config.json
+npx --no-install i18n-kit check   # from the folder with i18n-kit.config.json
 ```
 
 Fix every **error**. For a warning you keep, say why in the PR. In the PR description add:

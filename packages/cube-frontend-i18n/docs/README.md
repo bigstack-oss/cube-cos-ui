@@ -15,7 +15,7 @@ everywhere.
 2. Before writing zh-TW text, look up the approved terms and existing translations:
 
    ```bash
-   npx i18n-kit lookup "Delete instance"
+   npx --no-install i18n-kit lookup "Delete instance"
    ```
 
 3. Check your change from the repo root:
