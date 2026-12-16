@@ -42,7 +42,7 @@ jobs:
           exempt() { has "^[-*[:space:]]*$1:[[:space:]]*[^[:space:]<].{9,}"; }
           rank() { case "$1" in A) echo 5 ;; B) echo 4 ;; C) echo 3 ;; D) echo 2 ;; *) echo 1 ;; esac; }
 
-          # Path floors. Keep in sync with section 5 of .github/REVIEW_LEVELS.md.
+          # Path floors. Keep in sync with section 6 of .github/REVIEW_LEVELS.md.
           floor() {
             local w='packages/cube-frontend-web-app/src'
             case "$1" in

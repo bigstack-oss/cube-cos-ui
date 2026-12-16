@@ -86,7 +86,30 @@ The PR author keeps the related issues up to date, in every repo. Issues often l
 - **Review changes the behavior or the screenshots:** update that comment.
 - **After merge:** check that the issue closed or moved to QA, and say which build has the fix.
 
-## 4. Rules
+## 4. Translations
+
+The JSON files in `packages/cube-frontend-i18n/src/resources/` are the only source of UI text. There is no Google Sheet.
+Full steps: `packages/cube-frontend-i18n/docs/README.md`.
+
+|              | When a PR adds or changes UI text                                                                   |
+| ------------ | --------------------------------------------------------------------------------------------------- |
+| Must         | en-US and zh-TW change in the same PR; `pnpm i18n:check` has no errors (CI checks the changed keys) |
+| Must         | A **Strings** table in the PR (key, en-US, zh-TW), and each warning you leave is explained          |
+| Must         | Changed text is a change on the screen: at least level D and UI tier low                            |
+| Nice to have | Screenshots in both languages when the text is long or sits in a narrow space                       |
+| Nice to have | **Glossary candidates** for product terms the glossary does not have                                |
+
+Who does what:
+
+| Step                                                   | Who                                | Where                                                                                                                 |
+| ------------------------------------------------------ | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Write both languages and the Strings table             | PR author                          | The PR that uses the text                                                                                             |
+| Review the wording                                     | PR reviewer                        | The Strings table and the screenshots                                                                                 |
+| Add or change a glossary term                          | Glossary owner, with design and PM | A PR in `bigstack-oss/i18n-kit`                                                                                       |
+| Take a new i18n-kit release                            | Whoever opens the upgrade PR       | Its own PR. Run `pnpm i18n:check` without `--since`: the CI check sees only changed keys, and an upgrade changes none |
+| Ask for new wording without git (PM, design, customer) | Anyone                             | An issue with the current text, the new text, and a screenshot. Never a new sheet                                     |
+
+## 5. Rules
 
 - The reviewer may raise the level or the tier. Lowering either needs the reviewer's agreement. Check both again after
   a push that changes the scope.
@@ -96,7 +119,7 @@ The PR author keeps the related issues up to date, in every repo. Issues often l
 - If you cannot meet a requirement (for example, it needs real GPU hardware), say so in "Special notes" and name who
   checks it, and where.
 
-## 5. CI check
+## 6. CI check
 
 The `PR description check` workflow warns, and never blocks during the pilot, when:
 

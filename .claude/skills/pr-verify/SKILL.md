@@ -11,6 +11,7 @@ Policy: `.github/REVIEW_LEVELS.md`. Template: `.github/PULL_REQUEST_TEMPLATE.md`
    **Take the UI tier from the tickets'** `ui:<tier>` labels; with several tickets, use the highest. If a ticket has
    none, propose a tier and ask the author to add the label to the ticket before you go on.
 2. **Self-checks:** `pnpm lint` and `pnpm test`; also `pnpm ui-library:build` when the UI library changed.
+   When UI text changed, follow the `i18n-add-key` skill and run `pnpm i18n:check`; no errors, and explain each new warning.
    Report the results as a table. Never hide a failure.
 3. **Run it in a browser:** `pnpm web-app:dev` (MSW mocks in `src/mocks/handlers.ts`) or a real cluster;
    `pnpm ui-library:dev` for components. Check every acceptance criterion, the console, keyboard focus, and long text.
@@ -21,7 +22,8 @@ Policy: `.github/REVIEW_LEVELS.md`. Template: `.github/PULL_REQUEST_TEMPLATE.md`
 5. **Design approval** (UI tier critical and medium): ask the designer to review the PR with the Before / After table
    and the design or mockup link. Changes they ask for go back to step 3. Write `Design approval: @<designer>, <link>`.
 6. **Draft the PR** from the template, in English. Keep its sections; put the review level, UI tier, how to verify,
-   screenshots, `Verified on <sha>`, and design approval under "Special notes for your reviewer".
+   screenshots, `Verified on <sha>`, design approval, and the Strings table (when UI text changed) under
+   "Special notes for your reviewer". When a CI rule does not fit, write its exemption line (policy, section 6) with a real reason.
    Never write a local path. If you cannot upload images, write `[Screenshot pending upload: <file name>]` and tell the author.
 7. **Write the documents** for level B and A when code changed: an E2E test plan (each case: steps, expected result,
    the before / after to compare) and an E2E test report (pass or fail per case, annotated screenshots). Level A: also an
