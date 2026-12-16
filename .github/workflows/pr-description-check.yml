@@ -88,7 +88,10 @@ jobs:
           fi
           # The declared tier counts too: a .ts change can move things on the screen.
           if [ "$tier" != "none" ] && { [ -n "$ui" ] || [ -n "$tier" ]; } && ! exempt 'No screenshots'; then
-            has '!\[|<img|user-attachments/assets|before ?/ ?after.*https://' || problems+=("The screen changes: add Before / After screenshots, or add 'No screenshots: <why>'.")
+            # The template's "E2E test plan (cases, before / after)" row is not a Before / After link.
+            has '!\[|<img|user-attachments/assets' ||
+              printf '%s\n' "$PR_BODY" | grep -viE '^[|[:space:]]*E2E test' | grep -iE 'before ?/ ?after.*https://' > /dev/null ||
+              problems+=("The screen changes: add Before / After screenshots, or add 'No screenshots: <why>'.")
             verified="$(printf '%s' "$PR_BODY" | grep -oiE 'Verified on `?[0-9a-f]{7,40}' | tail -1 | grep -oE '[0-9a-f]{7,40}$' || true)"
             if [ -z "$verified" ]; then
               problems+=("The screen changes: add 'Verified on <commit sha>'.")
@@ -119,7 +122,7 @@ jobs:
             problems+=("$legacy is new in the legacy UI library. Add it to cube-ui instead, or add 'Legacy library: <why>'.")
           fi
           # '/home/chart' is a page of this app and 'pages/home/...' is a repo path; neither is a local path.
-          local_paths="$(printf '%s' "$PR_BODY" | grep -oE '(^|[^A-Za-z0-9_./-])(/Users/[A-Za-z0-9_]|/home/[a-z][A-Za-z0-9_-]*|~/[A-Za-z]|[A-Z]:\\Users\\[A-Za-z])' | grep -vE '/home/(chart|health|manage|overview)$' || true)"
+          local_paths="$(printf '%s' "$PR_BODY" | grep -oE '(^|[^A-Za-z0-9_./-])((file://(localhost)?)?/Users/[A-Za-z0-9_]|(file://(localhost)?)?/home/[a-z][A-Za-z0-9_-]*|~/[A-Za-z]|[A-Za-z]:\\[Uu]sers\\[A-Za-z])' | grep -vE '(^|[^/t])/home/(chart|health|manage|overview)$' || true)"
           if [ -n "$local_paths" ]; then
             problems+=("The description contains a local file path. Upload the file instead.")
           fi
