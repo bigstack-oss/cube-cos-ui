@@ -103,9 +103,19 @@ The `PR description check` workflow warns, and never blocks during the pilot, wh
 - the review level or the UI tier is missing, or the level is below the floor of the changed paths
 - level C or higher changes source files and no test file
 - level B or higher changes code and the E2E test plan or report has no link; level A also needs the ELI5 explainer
-- UI files change, the tier is not none, and there are no screenshots or no `Verified on <sha>`
+- the tier is critical, medium, or low, or UI files or translations change, and there are no screenshots or no
+  `Verified on <sha>`; or the PR's own source files changed after that commit
 - the UI tier is critical or medium and `Design approval:` names no designer
 - the description contains a local file path
+
+When a rule does not fit, write one of these lines in "Special notes" with the reason. The check accepts it, and the
+reviewer decides whether the reason is good enough:
+
+| Line                    | Skips                                   |
+| ----------------------- | --------------------------------------- |
+| `Level reason: <why>`   | The path floor below                    |
+| `No tests: <why>`       | The test file                           |
+| `No screenshots: <why>` | The screenshots and `Verified on <sha>` |
 
 Path floors (a floor, not the answer):
 

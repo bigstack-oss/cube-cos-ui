@@ -23,6 +23,7 @@ See .github/REVIEW_LEVELS.md. Fill in the two lines below; copy the UI tier from
 - UI changes: a Before / After table and `Verified on <sha>`
 - UI tier critical or medium: `Design approval: @<designer>, <link>`
 - Related issues in every repo: PR linked, comment for QA posted
+A rule does not fit? Give the reason on its own line: `Level reason: ...`, `No tests: ...`, or `No screenshots: ...`
 Never paste a local file path.
 -->
 

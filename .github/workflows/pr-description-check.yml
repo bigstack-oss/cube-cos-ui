@@ -31,10 +31,15 @@ jobs:
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_BODY: ${{ github.event.pull_request.body }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           STRICT: 'false'
         run: |
           problems=()
+          # Template hints live in HTML comments; they are not the author's answer.
+          PR_BODY="$(printf '%s' "$PR_BODY" | tr -d '\r' | perl -0pe 's/<!--.*?-->//gs')"
           has() { printf '%s' "$PR_BODY" | grep -qiE "$1"; }
+          # An exemption is a line such as 'No tests: <reason>'. The reviewer judges the reason.
+          exempt() { has "^[-*[:space:]]*$1:[[:space:]]*[^[:space:]<].{9,}"; }
           rank() { case "$1" in A) echo 5 ;; B) echo 4 ;; C) echo 3 ;; D) echo 2 ;; *) echo 1 ;; esac; }
 
           # Path floors. Keep in sync with section 5 of .github/REVIEW_LEVELS.md.
@@ -61,7 +66,7 @@ jobs:
               required_by="$f"
             fi
           done <<< "$files"
-          ui="$(printf '%s\n' "$files" | grep -E '^packages/[^/]+/src/.*\.(tsx|css|scss)$' | grep -vE '\.(test|stories)\.tsx$' || true)"
+          ui="$(printf '%s\n' "$files" | grep -E '^packages/[^/]+/src/.*\.(tsx|css|scss)$|^packages/cube-frontend-i18n/src/resources/.*\.json$' | grep -vE '\.(test|stories)\.tsx$' || true)"
           src="$(printf '%s\n' "$files" | grep -E '^packages/[^/]+/src/.*\.tsx?$' | grep -vE '\.(test|stories)\.tsx?$|/mocks/|\.d\.ts$' || true)"
           tests="$(printf '%s\n' "$files" | grep -E '\.test\.tsx?$' || true)"
 
@@ -71,18 +76,31 @@ jobs:
 
           if [ -z "$level" ]; then
             problems+=("Add 'Review level: <A-E>'. The changed files suggest at least $required.")
-          elif [ "$(rank "$level")" -lt "$(rank "$required")" ]; then
-            problems+=("Review level $level is below $required, which $required_by needs. Raise it, or say why in 'Special notes'.")
+          elif [ "$(rank "$level")" -lt "$(rank "$required")" ] && ! exempt 'Level reason'; then
+            problems+=("Review level $level is below $required, which $required_by needs. Raise it, or add 'Level reason: <why>'.")
           fi
           if [ -z "$tier" ]; then
             problems+=("Add 'UI tier: <critical|medium|low|none>', copied from the ticket's ui:<tier> label (several tickets: the highest; none: add the label to the ticket).")
           fi
-          if [ "$(rank "$effective")" -ge 3 ] && [ -n "$src" ] && [ -z "$tests" ]; then
-            problems+=("Level $effective changes source files but no test file. Add tests, or say why in 'Special notes'.")
+          if [ "$(rank "$effective")" -ge 3 ] && [ -n "$src" ] && [ -z "$tests" ] && ! exempt 'No tests'; then
+            problems+=("Level $effective changes source files but no test file. Add tests, or add 'No tests: <why>'.")
           fi
-          if [ -n "$ui" ] && [ "$tier" != "none" ]; then
-            has '!\[|<img|user-attachments/assets' || problems+=("UI files changed: add Before / After screenshots.")
-            has 'Verified on `?[0-9a-f]{7,40}' || problems+=("UI files changed: add 'Verified on <commit sha>'.")
+          # The declared tier counts too: a .ts change can move things on the screen.
+          if [ "$tier" != "none" ] && { [ -n "$ui" ] || [ -n "$tier" ]; } && ! exempt 'No screenshots'; then
+            has '!\[|<img|user-attachments/assets|before ?/ ?after.*https://' || problems+=("The screen changes: add Before / After screenshots, or add 'No screenshots: <why>'.")
+            verified="$(printf '%s' "$PR_BODY" | grep -oiE 'Verified on `?[0-9a-f]{7,40}' | tail -1 | grep -oE '[0-9a-f]{7,40}$' || true)"
+            if [ -z "$verified" ]; then
+              problems+=("The screen changes: add 'Verified on <commit sha>'.")
+            elif [[ "$HEAD_SHA" != "$verified"* ]]; then
+              # Only this PR's own runtime files count, so a docs or test commit does not ask for a new check. A rebase does.
+              runtime="$(printf '%s\n%s\n' "$src" "$ui" | sed '/^$/d' | sort -u)"
+              if since="$(gh api "repos/$REPO/compare/$verified...$HEAD_SHA" --jq '.files[].filename' 2>/dev/null)"; then
+                stale="$(comm -12 <(printf '%s\n' "$runtime") <(printf '%s\n' "$since" | sort -u) | sed '/^$/d' | head -1)"
+                [ -z "$stale" ] || problems+=("$stale changed after 'Verified on $verified'. Verify again and update the sha.")
+              else
+                problems+=("'Verified on $verified' is not a commit of this repo. Update the sha.")
+              fi
+            fi
           fi
           if [ "$(rank "$effective")" -ge 4 ] && [ -n "$src" ]; then
             has 'E2E test plan[^|]*\|[[:space:]]*[^|[:space:]]' || problems+=("Level $effective: link the E2E test plan under 'Additional documentation'.")
@@ -94,7 +112,9 @@ jobs:
           if [ "$tier" = "critical" ] || [ "$tier" = "medium" ]; then
             has '^Design approval:[[:space:]]*@' || problems+=("UI tier $tier: request the designer, then write 'Design approval: @<designer>, <link>'.")
           fi
-          if has '/Users/[A-Za-z0-9_]|/home/[a-z]|~/[A-Za-z]|[A-Z]:\\Users\\[A-Za-z]'; then
+          # '/home/chart' is a page of this app and 'pages/home/...' is a repo path; neither is a local path.
+          local_paths="$(printf '%s' "$PR_BODY" | grep -oE '(^|[^A-Za-z0-9_./-])(/Users/[A-Za-z0-9_]|/home/[a-z][A-Za-z0-9_-]*|~/[A-Za-z]|[A-Z]:\\Users\\[A-Za-z])' | grep -vE '/home/(chart|health|manage|overview)$' || true)"
+          if [ -n "$local_paths" ]; then
             problems+=("The description contains a local file path. Upload the file instead.")
           fi
 
