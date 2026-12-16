@@ -109,7 +109,29 @@ Who does what:
 | Take a new i18n-kit release                            | Whoever opens the upgrade PR       | Its own PR. Run `pnpm i18n:check` without `--since`: the CI check sees only changed keys, and an upgrade changes none |
 | Ask for new wording without git (PM, design, customer) | Anyone                             | An issue with the current text, the new text, and a screenshot. Never a new sheet                                     |
 
-## 5. Rules
+## 5. Moving to cube-ui
+
+`packages/cube-frontend-ui-library` (`Cos*`) and `packages/cube-frontend-ui-theme` are being replaced by the shared
+package `@bigstack-oss/cube-ui` (`Cube*`), one batch per PR: bigstack-oss/cubecos#2486. This section applies to this repo
+only, and goes away with the last batch.
+
+| You want to                              | Do it here                                                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Add a shared component, variant, or icon | In cube-ui. If COS UI needs it before batch 0 lands: here, with a `Legacy library: <why>` line |
+| Add something only COS UI uses           | In `packages/cube-frontend-web-app/src/components/`, built from library components             |
+| Fix a bug in a legacy component          | In cube-ui first, if it has the same bug. Then here too, if COS UI cannot wait for the batch   |
+| Use a component from cube-ui             | After batch 0 (bigstack-oss/cubecos#2487) adds the package, and in the batch that covers it    |
+
+A PR that moves components to cube-ui:
+
+- Must: covers one batch (or a part of it), and changes nothing else. The screen looks and behaves as before.
+- Must: is at least level B and UI tier low, even if nothing should look different. The Before / After screenshots, in
+  en-US and zh-TW, are the proof.
+- Must: imports only the public entry points (`@bigstack-oss/cube-ui`, `/icons`, `/theme`, `/styles.css`), and adds no
+  local fork or style override. A difference is fixed in cube-ui.
+- Nice to have: the bundle size before and after (required for batch 0).
+
+## 6. Rules
 
 - The reviewer may raise the level or the tier. Lowering either needs the reviewer's agreement. Check both again after
   a push that changes the scope.
@@ -119,7 +141,7 @@ Who does what:
 - If you cannot meet a requirement (for example, it needs real GPU hardware), say so in "Special notes" and name who
   checks it, and where.
 
-## 6. CI check
+## 7. CI check
 
 The `PR description check` workflow warns, and never blocks during the pilot, when:
 
@@ -130,6 +152,7 @@ The `PR description check` workflow warns, and never blocks during the pilot, wh
   `Verified on <sha>`; or the PR's own source files changed after that commit
 - the UI tier is critical or medium and `Design approval:` names no designer
 - the description contains a local file path
+- a new component file is added to the legacy UI library (section 5)
 
 When a rule does not fit, write one of these lines in "Special notes" with the reason. The check accepts it, and the
 reviewer decides whether the reason is good enough:
@@ -139,6 +162,7 @@ reviewer decides whether the reason is good enough:
 | `Level reason: <why>`   | The path floor below                    |
 | `No tests: <why>`       | The test file                           |
 | `No screenshots: <why>` | The screenshots and `Verified on <sha>` |
+| `Legacy library: <why>` | The new file in the legacy UI library   |
 
 Path floors (a floor, not the answer):
 

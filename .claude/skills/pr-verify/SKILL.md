@@ -23,7 +23,7 @@ Policy: `.github/REVIEW_LEVELS.md`. Template: `.github/PULL_REQUEST_TEMPLATE.md`
    and the design or mockup link. Changes they ask for go back to step 3. Write `Design approval: @<designer>, <link>`.
 6. **Draft the PR** from the template, in English. Keep its sections; put the review level, UI tier, how to verify,
    screenshots, `Verified on <sha>`, design approval, and the Strings table (when UI text changed) under
-   "Special notes for your reviewer". When a CI rule does not fit, write its exemption line (policy, section 6) with a real reason.
+   "Special notes for your reviewer". When a CI rule does not fit, write its exemption line (policy, section 7) with a real reason.
    Never write a local path. If you cannot upload images, write `[Screenshot pending upload: <file name>]` and tell the author.
 7. **Write the documents** for level B and A when code changed: an E2E test plan (each case: steps, expected result,
    the before / after to compare) and an E2E test report (pass or fail per case, annotated screenshots). Level A: also an

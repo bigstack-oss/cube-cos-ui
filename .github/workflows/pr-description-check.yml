@@ -42,7 +42,7 @@ jobs:
           exempt() { has "^[-*[:space:]]*$1:[[:space:]]*[^[:space:]<].{9,}"; }
           rank() { case "$1" in A) echo 5 ;; B) echo 4 ;; C) echo 3 ;; D) echo 2 ;; *) echo 1 ;; esac; }
 
-          # Path floors. Keep in sync with section 6 of .github/REVIEW_LEVELS.md.
+          # Path floors. Keep in sync with section 7 of .github/REVIEW_LEVELS.md.
           floor() {
             local w='packages/cube-frontend-web-app/src'
             case "$1" in
@@ -55,7 +55,8 @@ jobs:
             esac
           }
 
-          files="$(gh api "repos/$REPO/pulls/$PR_NUMBER/files" --paginate --jq '.[].filename')"
+          changes="$(gh api "repos/$REPO/pulls/$PR_NUMBER/files" --paginate --jq '.[] | "\(.status) \(.filename)"')"
+          files="$(printf '%s\n' "$changes" | cut -d' ' -f2-)"
           required=E
           required_by=""
           while IFS= read -r f; do
@@ -111,6 +112,11 @@ jobs:
           fi
           if [ "$tier" = "critical" ] || [ "$tier" = "medium" ]; then
             has '^Design approval:[[:space:]]*@' || problems+=("UI tier $tier: request the designer, then write 'Design approval: @<designer>, <link>'.")
+          fi
+          # The legacy library is being replaced by @bigstack-oss/cube-ui (REVIEW_LEVELS.md, "Moving to cube-ui").
+          legacy="$(printf '%s\n' "$changes" | sed -n 's/^added //p' | grep -E '^packages/cube-frontend-ui-library/src/components/.*\.tsx$' | grep -vE '\.(test|stories)\.tsx$' | head -1 || true)"
+          if [ -n "$legacy" ] && ! exempt 'Legacy library'; then
+            problems+=("$legacy is new in the legacy UI library. Add it to cube-ui instead, or add 'Legacy library: <why>'.")
           fi
           # '/home/chart' is a page of this app and 'pages/home/...' is a repo path; neither is a local path.
           local_paths="$(printf '%s' "$PR_BODY" | grep -oE '(^|[^A-Za-z0-9_./-])(/Users/[A-Za-z0-9_]|/home/[a-z][A-Za-z0-9_-]*|~/[A-Za-z]|[A-Z]:\\Users\\[A-Za-z])' | grep -vE '/home/(chart|health|manage|overview)$' || true)"

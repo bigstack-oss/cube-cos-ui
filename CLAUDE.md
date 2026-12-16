@@ -11,7 +11,7 @@ CubeCOS UI is a **pnpm monorepo** (no Turborepo) powering the CubeCOS v3 managem
 | Package                        | npm name                        | Purpose                                                                            |
 | ------------------------------ | ------------------------------- | ---------------------------------------------------------------------------------- |
 | `cube-frontend-web-app`        | `@cube-frontend/web-app`        | Main Vite + React app (ships as RPM)                                               |
-| `cube-frontend-ui-library`     | `@cube-frontend/ui-library`     | Shared component library, developed in Storybook                                   |
+| `cube-frontend-ui-library`     | `@cube-frontend/ui-library`     | Legacy component library, being replaced by `@bigstack-oss/cube-ui`                |
 | `cube-frontend-ui-theme`       | `@cube-frontend/ui-theme`       | Tailwind preset (`cubePreset`) shared by all packages                              |
 | `cube-frontend-api`            | `@cube-frontend/api`            | Auto-generated TypeScript SDK from OpenAPI via openapi-generator (Docker required) |
 | `cube-frontend-i18n`           | `@cube-frontend/i18n`           | i18n JSON (en-US, zh-TW), checked by i18n-kit                                      |
@@ -108,6 +108,10 @@ Zustand is used sparingly for cross-page state (e.g., `editTuningsStore`, `topLi
 ## Architecture: UI Library
 
 Components live in `packages/cube-frontend-ui-library/src/components/`, each in its own directory (e.g., `CosButton/`, `CosModal/`). The library has no build step — `main` points directly to `src/index.ts` and the web app consumes it via workspace symlink. Storybook is the development environment.
+
+This library is being replaced by [`@bigstack-oss/cube-ui`](https://github.com/bigstack-oss/cube-ui), in batches
+(bigstack-oss/cubecos#2486). Do not add components or variants here. Where a change goes:
+`.github/REVIEW_LEVELS.md`, "Moving to cube-ui".
 
 All components use the shared Tailwind theme from `@cube-frontend/ui-theme` (the `cubePreset` Tailwind plugin).
 
