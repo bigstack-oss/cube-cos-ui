@@ -153,19 +153,21 @@ The `PR description check` workflow warns, and never blocks during the pilot, wh
 - level B or higher changes code and the E2E test plan or report has no link; level A also needs the ELI5 explainer
 - the tier is critical, medium, or low, or UI files or translations change, and there are no screenshots or no
   `Verified on <sha>`; or the PR's own source files changed after that commit
+- UI files or translations change, and the UI tier is none (changed text is at least tier low, section 4)
 - the UI tier is critical or medium and `Design approval:` names no designer
 - the description contains a local file path
 - a new component file is added to the legacy UI library (section 5)
 
-When a rule does not fit, write one of these lines in "Special notes" with the reason. The check accepts it, and the
+When a rule does not fit, write one of these lines in "Special notes" with the reason, on its own line (in a quote or
+backticks is fine). A short reason is enough; the check only rejects an empty one or the template's `<why>`. The
 reviewer decides whether the reason is good enough:
 
-| Line                    | Skips                                   |
-| ----------------------- | --------------------------------------- |
-| `Level reason: <why>`   | The path floor below                    |
-| `No tests: <why>`       | The test file                           |
-| `No screenshots: <why>` | The screenshots and `Verified on <sha>` |
-| `Legacy library: <why>` | The new file in the legacy UI library   |
+| Line                    | Skips                                                           |
+| ----------------------- | --------------------------------------------------------------- |
+| `Level reason: <why>`   | The path floor below                                            |
+| `No tests: <why>`       | The test file                                                   |
+| `No screenshots: <why>` | The screenshots, `Verified on <sha>`, and the tier none warning |
+| `Legacy library: <why>` | The new file in the legacy UI library                           |
 
 Path floors (a floor, not the answer):
 

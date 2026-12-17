@@ -38,8 +38,9 @@ jobs:
           # Template hints live in HTML comments; they are not the author's answer.
           PR_BODY="$(printf '%s' "$PR_BODY" | tr -d '\r' | perl -0pe 's/<!--.*?-->//gs')"
           has() { printf '%s' "$PR_BODY" | grep -qiE "$1"; }
-          # An exemption is a line such as 'No tests: <reason>'. The reviewer judges the reason.
-          exempt() { has "^[-*[:space:]]*$1:[[:space:]]*[^[:space:]<].{9,}"; }
+          # An exemption is a line such as 'No tests: <reason>', also in a quote or in backticks. The reason may be
+          # short ('docs only'), but not empty or the template's '<why>'. The reviewer judges it.
+          exempt() { has "^[-*>\`[:space:]]*$1:[[:space:]]*[^[:space:]<].{2,}"; }
           rank() { case "$1" in A) echo 5 ;; B) echo 4 ;; C) echo 3 ;; D) echo 2 ;; *) echo 1 ;; esac; }
 
           # Path floors. Keep in sync with section 7 of .github/REVIEW_LEVELS.md.
@@ -86,8 +87,11 @@ jobs:
           if [ "$(rank "$effective")" -ge 3 ] && [ -n "$src" ] && [ -z "$tests" ] && ! exempt 'No tests'; then
             problems+=("Level $effective changes source files but no test file. Add tests, or add 'No tests: <why>'.")
           fi
+          # UI files or translations changed, but the tier says the screen does not change (section 4 of the policy).
+          if [ "$tier" = "none" ] && [ -n "$ui" ] && ! exempt 'No screenshots'; then
+            problems+=("UI files or translations changed, but UI tier is none. Use low or higher, or add 'No screenshots: <why>'.")
           # The declared tier counts too: a .ts change can move things on the screen.
-          if [ "$tier" != "none" ] && { [ -n "$ui" ] || [ -n "$tier" ]; } && ! exempt 'No screenshots'; then
+          elif [ "$tier" != "none" ] && { [ -n "$ui" ] || [ -n "$tier" ]; } && ! exempt 'No screenshots'; then
             # The template's "E2E test plan (cases, before / after)" row is not a Before / After link.
             has '!\[|<img|user-attachments/assets' ||
               printf '%s\n' "$PR_BODY" | grep -viE '^[|[:space:]]*E2E test' | grep -iE 'before ?/ ?after.*https://' > /dev/null ||
