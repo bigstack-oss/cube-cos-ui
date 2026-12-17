@@ -28,13 +28,13 @@ Judge by what the change can break, not by the file path.
 
 Requirements add up: each level needs everything the levels below it need.
 
-| Level | Author, before review                                                                                               | Reviewer                                                        |
-| ----- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| E     | CI is green; you reviewed your own diff                                                                             | Skims the diff (one approval is still required)                 |
-| D     | + ran it in a browser; steps to verify in the PR; related issues updated (section 3)                                | Checks the screenshots                                          |
-| C     | + unit tests that fail without the change                                                                           | Reads the code and the tests                                    |
-| B     | + the whole flow end to end, including empty, error, and permission-denied paths; link the E2E test plan and report | Reads the test plan and report                                  |
-| A     | + a rollback plan in the PR; link an ELI5 explainer                                                                 | Runs the change; a second approval for login, auth, CI, release |
+| Level | Author, before review                                                                                               | Reviewer                                        |
+| ----- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| E     | CI is green; you reviewed your own diff                                                                             | Skims the diff (one approval is still required) |
+| D     | + ran it in a browser; steps to verify in the PR; related issues updated (section 3)                                | Checks the screenshots                          |
+| C     | + unit tests that fail without the change                                                                           | Reads the code and the tests                    |
+| B     | + the whole flow end to end, including empty, error, and permission-denied paths; link the E2E test plan and report | Reads the test plan and report                  |
+| A     | + a rollback plan in the PR; link an ELI5 explainer                                                                 | Runs the change on a dev host before approving  |
 
 cube-cos-ui has no automated e2e tests yet, so level B means a run in a browser for now.
 
@@ -101,13 +101,13 @@ Full steps: `packages/cube-frontend-i18n/docs/README.md`.
 
 Who does what:
 
-| Step                                                   | Who                                | Where                                                                                                                 |
-| ------------------------------------------------------ | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Write both languages and the Strings table             | PR author                          | The PR that uses the text                                                                                             |
-| Review the wording                                     | PR reviewer                        | The Strings table and the screenshots                                                                                 |
-| Add or change a glossary term                          | Glossary owner, with design and PM | A PR in `bigstack-oss/i18n-kit`                                                                                       |
-| Take a new i18n-kit release                            | Whoever opens the upgrade PR       | Its own PR. Run `pnpm i18n:check` without `--since`: the CI check sees only changed keys, and an upgrade changes none |
-| Ask for new wording without git (PM, design, customer) | Anyone                             | An issue with the current text, the new text, and a screenshot. Never a new sheet                                     |
+| Step                                                   | Who                          | Where                                                                                                                 |
+| ------------------------------------------------------ | ---------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Write both languages and the Strings table             | PR author                    | The PR that uses the text                                                                                             |
+| Review the wording                                     | PR reviewer                  | The Strings table and the screenshots                                                                                 |
+| Add or change a glossary term                          | PM team, with design         | A PR in `bigstack-oss/i18n-kit`                                                                                       |
+| Take a new i18n-kit release                            | Whoever opens the upgrade PR | Its own PR. Run `pnpm i18n:check` without `--since`: the CI check sees only changed keys, and an upgrade changes none |
+| Ask for new wording without git (PM, design, customer) | Anyone                       | An issue with the current text, the new text, and a screenshot. Never a new sheet                                     |
 
 ## 5. Moving to cube-ui
 
@@ -125,8 +125,11 @@ only, and goes away with the last batch.
 A PR that moves components to cube-ui:
 
 - Must: covers one batch (or a part of it), and changes nothing else. The screen looks and behaves as before.
-- Must: is at least level B and UI tier low, even if nothing should look different. The Before / After screenshots, in
-  en-US and zh-TW, are the proof.
+- Must: is at least level B, even if nothing should look different. The Before / After screenshots, in en-US and zh-TW,
+  are the proof.
+- Must: UI tier medium for batches 0 and 1, so the designer approves how the shared components look in COS UI. From
+  batch 2 on, UI tier low: the designer does not review each PR.
+- Must: from batch 2 on, if something on the screen looks different, the PR goes back to UI tier medium.
 - Must: imports only the public entry points (`@bigstack-oss/cube-ui`, `/icons`, `/theme`, `/styles.css`), and adds no
   local fork or style override. A difference is fixed in cube-ui.
 - Nice to have: the bundle size before and after (required for batch 0).
