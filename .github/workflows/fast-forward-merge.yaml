@@ -17,9 +17,12 @@ jobs:
       contents: write # for Git to git push
     # `github.event.pull_request.mergeable` is computed asynchronously and is often still `null` when a `labeled`
     # event fires, so gating on it skipped the job. `git merge --ff-only` below is the real gate: it fails loudly, and
-    # the default `bash -e` shell stops before `git push`, when the PR is not fast-forwardable.
+    # the default `bash -e` shell stops before `git push`, when the PR is not fast-forwardable. A closed or draft PR
+    # is never merged.
     if: >-
       ${{ github.event.label.name == 'done' &&
+      github.event.pull_request.state == 'open' &&
+      github.event.pull_request.draft == false &&
       github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     steps:
@@ -38,10 +41,12 @@ jobs:
       - name: Merge
         env:
           TOPIC_BRANCH: ${{ github.head_ref }}
+          # The commit that had the label when it was applied; later pushes to the branch are not merged.
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
         run: |
           git fetch origin "$TOPIC_BRANCH"
-          git merge --ff-only FETCH_HEAD || {
+          git merge --ff-only "$HEAD_SHA" || {
             echo "::error::PR branch '$TOPIC_BRANCH' is not fast-forwardable onto '$BASE_BRANCH'. Rebase it and add the 'done' label again."
             exit 1
           }
