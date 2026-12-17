@@ -1,7 +1,10 @@
 name: Fast Forward Merge
 
+# `pull_request`, not `pull_request_target`: GitHub blocks `pull_request_target` on public repositories by default
+# (since 2026-12-02), and the run then fails at startup. A PR from a branch in this repository still gets the write
+# token below; a PR from a fork gets a read-only token, so the job skips it (`if` below) instead of failing.
 on:
-  pull_request_target:
+  pull_request:
     types:
       - labeled
 
@@ -11,8 +14,13 @@ permissions:
 jobs:
   merge:
     permissions:
-      contents: write  # for Git to git push
-    if: ${{ github.event.label.name == 'done' && github.event.pull_request.mergeable == true }}
+      contents: write # for Git to git push
+    # `github.event.pull_request.mergeable` is computed asynchronously and is often still `null` when a `labeled`
+    # event fires, so gating on it skipped the job. `git merge --ff-only` below is the real gate: it fails loudly, and
+    # the default `bash -e` shell stops before `git push`, when the PR is not fast-forwardable.
+    if: >-
+      ${{ github.event.label.name == 'done' &&
+      github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     steps:
       - name: Harden the runner (Audit all outbound calls)
@@ -22,13 +30,19 @@ jobs:
 
       - name: Check Out PR Target Branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # `pull_request` checks out the PR's merge commit by default; start from the target branch itself so the
+          # push stays a fast-forward.
+          ref: ${{ github.event.pull_request.base.ref }}
+          fetch-depth: 0
       - name: Merge
-        env: 
+        env:
           TOPIC_BRANCH: ${{ github.head_ref }}
+          BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
         run: |
-          git pull origin $TOPIC_BRANCH
-          git checkout $TOPIC_BRANCH
-          git checkout @{-1}
-          git branch
-          git merge --ff-only $TOPIC_BRANCH
-          git push
+          git fetch origin "$TOPIC_BRANCH"
+          git merge --ff-only FETCH_HEAD || {
+            echo "::error::PR branch '$TOPIC_BRANCH' is not fast-forwardable onto '$BASE_BRANCH'. Rebase it and add the 'done' label again."
+            exit 1
+          }
+          git push origin "HEAD:$BASE_BRANCH"
