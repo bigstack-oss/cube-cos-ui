@@ -11,6 +11,7 @@ import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosReques
 import { usePolling } from '@cube-frontend/web-app/hooks/usePolling'
 import { useUpdateTime } from '@cube-frontend/web-app/hooks/useUpdateTime'
 import { links } from '../../../links'
+import { toHealthSummary } from '../../../healthSummary'
 import { HOME_OVERVIEW_PAGE_POLLING_INTERVAL } from '../../homeOverviewPageUtils'
 import { HealthError } from './HealthError'
 import { HealthStatus } from './HealthStatus/HealthStatus'
@@ -23,7 +24,7 @@ const HealthPanel = () => {
   const { t } = useTranslation()
 
   const {
-    data: healths,
+    data,
     hasResponseBeenReceived,
     getResource: getHealths,
   } = useCosGetRequest(healthApi.getHealths, () => {
@@ -31,6 +32,7 @@ const HealthPanel = () => {
       dataCenter: dataCenter!.name,
     } satisfies HealthApiGetHealthsRequest
   })
+  const healths = toHealthSummary(data)
 
   const isLoading = !hasResponseBeenReceived
 
