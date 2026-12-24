@@ -284,6 +284,94 @@ export interface ApplyIntegrationStorageRequestStorageVolumeType {
 /**
  * 
  * @export
+ * @interface CloneServer202Response
+ */
+export interface CloneServer202Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof CloneServer202Response
+     */
+    'code': number;
+    /**
+     * 
+     * @type {CloneServer202ResponseData}
+     * @memberof CloneServer202Response
+     */
+    'data': CloneServer202ResponseData;
+    /**
+     * 
+     * @type {string}
+     * @memberof CloneServer202Response
+     */
+    'msg': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CloneServer202Response
+     */
+    'status': string;
+}
+/**
+ * 
+ * @export
+ * @interface CloneServer202ResponseData
+ */
+export interface CloneServer202ResponseData {
+    /**
+     * The clone task id
+     * @type {string}
+     * @memberof CloneServer202ResponseData
+     */
+    'id': string;
+}
+/**
+ * 
+ * @export
+ * @interface CloneServer400Response
+ */
+export interface CloneServer400Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof CloneServer400Response
+     */
+    'code': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof CloneServer400Response
+     */
+    'msg': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CloneServer400Response
+     */
+    'status': string;
+}
+/**
+ * 
+ * @export
+ * @interface CloneServerRequest
+ */
+export interface CloneServerRequest {
+    /**
+     * The clone\'s name
+     * @type {string}
+     * @memberof CloneServerRequest
+     */
+    'name': string;
+    /**
+     * The networks of the clone\'s ports, in NIC order
+     * @type {Array<string>}
+     * @memberof CloneServerRequest
+     */
+    'networks': Array<string>;
+}
+/**
+ * 
+ * @export
  * @interface ContinueInterruptedFirmwareUpdate202Response
  */
 export interface ContinueInterruptedFirmwareUpdate202Response {
@@ -2654,7 +2742,77 @@ export interface FqdnStatus {
      * @memberof FqdnStatus
      */
     'nodes': Array<FqdnNode>;
+    /**
+     * 
+     * @type {FqdnSwitch}
+     * @memberof FqdnStatus
+     */
+    'lastSwitch'?: FqdnSwitch;
 }
+/**
+ * The cluster\'s last set or reset of the FQDN, kept by the control that runs it so that every control answers with it. A switch reloads the proxies in front of cube-cos-api and a successful one ends by restarting cube-cos-api, so its own request is often cut; this is where the caller finds how it ended. Absent until the first switch.
+ * @export
+ * @interface FqdnSwitch
+ */
+export interface FqdnSwitch {
+    /**
+     * The id of the request that started it, new for every switch, so a caller can tell its own from an earlier one
+     * @type {string}
+     * @memberof FqdnSwitch
+     */
+    'id': string;
+    /**
+     * The FQDN it switches to; empty for a reset to the control VIP
+     * @type {string}
+     * @memberof FqdnSwitch
+     */
+    'fqdn': string;
+    /**
+     * The control that runs it
+     * @type {string}
+     * @memberof FqdnSwitch
+     */
+    'node': string;
+    /**
+     * failed also covers a switch whose cube-cos-api stopped before it finished; sending the request again finishes it
+     * @type {string}
+     * @memberof FqdnSwitch
+     */
+    'state': FqdnSwitchStateEnum;
+    /**
+     * Why it failed
+     * @type {string}
+     * @memberof FqdnSwitch
+     */
+    'message'?: string;
+    /**
+     * The step log, one line per node and per cluster-wide step
+     * @type {string}
+     * @memberof FqdnSwitch
+     */
+    'output'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof FqdnSwitch
+     */
+    'startedAt': string;
+    /**
+     * Absent while it runs
+     * @type {string}
+     * @memberof FqdnSwitch
+     */
+    'finishedAt'?: string;
+}
+
+export const FqdnSwitchStateEnum = {
+    Running: 'running',
+    Succeeded: 'succeeded',
+    Failed: 'failed'
+} as const;
+
+export type FqdnSwitchStateEnum = typeof FqdnSwitchStateEnum[keyof typeof FqdnSwitchStateEnum];
+
 /**
  * 
  * @export
@@ -6927,6 +7085,37 @@ export interface GetRankedEventsResponseDataEventsInner {
 /**
  * 
  * @export
+ * @interface GetServerClone200Response
+ */
+export interface GetServerClone200Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof GetServerClone200Response
+     */
+    'code': number;
+    /**
+     * 
+     * @type {ServerClone}
+     * @memberof GetServerClone200Response
+     */
+    'data': ServerClone;
+    /**
+     * 
+     * @type {string}
+     * @memberof GetServerClone200Response
+     */
+    'msg': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GetServerClone200Response
+     */
+    'status': string;
+}
+/**
+ * 
+ * @export
  * @interface GetServiceHealthHistory400Response
  */
 export interface GetServiceHealthHistory400Response {
@@ -8380,6 +8569,127 @@ export const LicenseSupportPlan = {
 export type LicenseSupportPlan = typeof LicenseSupportPlan[keyof typeof LicenseSupportPlan];
 
 
+/**
+ * 
+ * @export
+ * @interface ListEventRecords200Response
+ */
+export interface ListEventRecords200Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof ListEventRecords200Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {Array<ListEventRecords200ResponseDataInner>}
+     * @memberof ListEventRecords200Response
+     */
+    'data'?: Array<ListEventRecords200ResponseDataInner>;
+    /**
+     * 
+     * @type {string}
+     * @memberof ListEventRecords200Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ListEventRecords200Response
+     */
+    'status'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface ListEventRecords200ResponseDataInner
+ */
+export interface ListEventRecords200ResponseDataInner {
+    [key: string]: any;
+
+    /**
+     * When the event happened, in UTC
+     * @type {string}
+     * @memberof ListEventRecords200ResponseDataInner
+     */
+    'time'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface ListEventRecords400Response
+ */
+export interface ListEventRecords400Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof ListEventRecords400Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ListEventRecords400Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ListEventRecords400Response
+     */
+    'status'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface ListEventRecords403Response
+ */
+export interface ListEventRecords403Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof ListEventRecords403Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ListEventRecords403Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ListEventRecords403Response
+     */
+    'status'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface ListEventRecords500Response
+ */
+export interface ListEventRecords500Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof ListEventRecords500Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ListEventRecords500Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ListEventRecords500Response
+     */
+    'status'?: string;
+}
 /**
  * 
  * @export
@@ -13772,6 +14082,95 @@ export interface STG00005I {
 /**
  * 
  * @export
+ * @interface ServerClone
+ */
+export interface ServerClone {
+    /**
+     * 
+     * @type {string}
+     * @memberof ServerClone
+     */
+    'id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ServerClone
+     */
+    'sourceServerId': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ServerClone
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ServerClone
+     */
+    'state': ServerCloneStateEnum;
+    /**
+     * The step the task is at, or stopped at when it failed
+     * @type {string}
+     * @memberof ServerClone
+     */
+    'step': ServerCloneStepEnum;
+    /**
+     * The clone server, once it is created
+     * @type {string}
+     * @memberof ServerClone
+     */
+    'serverId'?: string;
+    /**
+     * Why the clone failed, with OpenStack\'s message
+     * @type {string}
+     * @memberof ServerClone
+     */
+    'error'?: string;
+    /**
+     * What could not be removed, either the temporary snapshots and images of a clone that succeeded or what a failed clone created; those resources are left for an admin to remove
+     * @type {string}
+     * @memberof ServerClone
+     */
+    'cleanupError'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ServerClone
+     */
+    'createdAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ServerClone
+     */
+    'updatedAt': string;
+}
+
+export const ServerCloneStateEnum = {
+    Processing: 'processing',
+    Succeeded: 'succeeded',
+    Failed: 'failed'
+} as const;
+
+export type ServerCloneStateEnum = typeof ServerCloneStateEnum[keyof typeof ServerCloneStateEnum];
+export const ServerCloneStepEnum = {
+    Accepted: 'accepted',
+    Snapshotting: 'snapshotting',
+    CreatingVolumes: 'creatingVolumes',
+    CreatingPorts: 'creatingPorts',
+    Booting: 'booting',
+    RemovingAddresses: 'removingAddresses',
+    RemovingTemporaries: 'removingTemporaries',
+    RollingBack: 'rollingBack',
+    Done: 'done'
+} as const;
+
+export type ServerCloneStepEnum = typeof ServerCloneStepEnum[keyof typeof ServerCloneStepEnum];
+
+/**
+ * 
+ * @export
  * @interface SetFqdnRequest
  */
 export interface SetFqdnRequest {
@@ -16790,6 +17189,106 @@ export interface VerifyTriggerScript500Response {
      */
     'status'?: string;
 }
+/**
+ * 
+ * @export
+ * @interface WriteEvents400Response
+ */
+export interface WriteEvents400Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof WriteEvents400Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof WriteEvents400Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof WriteEvents400Response
+     */
+    'status'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface WriteEvents401Response
+ */
+export interface WriteEvents401Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof WriteEvents401Response
+     */
+    'code'?: number;
+    /**
+     * The SAML sign-in URL
+     * @type {string}
+     * @memberof WriteEvents401Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof WriteEvents401Response
+     */
+    'status'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface WriteEvents403Response
+ */
+export interface WriteEvents403Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof WriteEvents403Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof WriteEvents403Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof WriteEvents403Response
+     */
+    'status'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface WriteEvents503Response
+ */
+export interface WriteEvents503Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof WriteEvents503Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof WriteEvents503Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof WriteEvents503Response
+     */
+    'status'?: string;
+}
 
 /**
  * DataCentersApi - axios parameter creator
@@ -17457,6 +17956,130 @@ export const EventsApiAxiosParamCreator = function (configuration?: Configuratio
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Gives a class\'s newest records, newest first, with the tags and fields the event ingest stored, so the keys differ between classes. hex_sdk reads back what it wrote here: the last health checks of a component, the last holder of the virtual IP, the audit trail.  Only the cluster\'s nodes may call it, with their node token. Everyone else lists events with GET /events.
+         * @summary List the newest event records of a class as they were stored
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {ListEventRecordsClassEnum} _class The event class to list.
+         * @param {number} [limit] How many records to give at most.
+         * @param {string} [pcmd] Only the audit records whose parent command is this one. Read with class audit only.
+         * @param {string} [component] Only the health records of this component. Read with class health only.
+         * @param {string} [category] Only the system records of this category. Read with class system only.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listEventRecords: async (dataCenter: string, _class: ListEventRecordsClassEnum, limit?: number, pcmd?: string, component?: string, category?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dataCenter' is not null or undefined
+            assertParamExists('listEventRecords', 'dataCenter', dataCenter)
+            // verify required parameter '_class' is not null or undefined
+            assertParamExists('listEventRecords', '_class', _class)
+            const localVarPath = `/api/v1/datacenters/{dataCenter}/events/records`
+                .replace(`{${"dataCenter"}}`, encodeURIComponent(String(dataCenter)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (_class !== undefined) {
+                localVarQueryParameter['class'] = _class;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (pcmd !== undefined) {
+                localVarQueryParameter['pcmd'] = pcmd;
+            }
+
+            if (component !== undefined) {
+                localVarQueryParameter['component'] = component;
+            }
+
+            if (category !== undefined) {
+                localVarQueryParameter['category'] = category;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Takes events as InfluxDB 1.x\'s /write takes points, one event per line. A line\'s measurement names the event class: audit, health, system, host or instance. Its tags and fields become the event\'s fields, and its timestamp, read in the given precision, the event\'s time; a line without a timestamp gets the server\'s time. Each class keeps its events for the days its mongodb.events.<class>.ttl tuning sets.  The body is read as line protocol whatever its Content-Type, and may hold up to 8 MiB. A write with bad lines stores the good ones and answers 400.  Only the event ingest callers (hex_sdk, Logstash, Kapacitor) may call it, each with its own name and password, and only directly on the management network: a request carrying X-Forwarded-For, Forwarded or X-Forwarded-Proto, as one passed on by a proxy does, is refused.
+         * @summary Write events in InfluxDB line protocol
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {string} body 
+         * @param {WriteEventsPrecisionEnum} [precision] The unit of the line timestamps.
+         * @param {string} [db] Accepted for InfluxDB writers and ignored; events always go to the events database.
+         * @param {string} [rp] Accepted for InfluxDB writers and ignored; a class\&#39;s retention is its TTL tuning.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        writeEvents: async (dataCenter: string, body: string, precision?: WriteEventsPrecisionEnum, db?: string, rp?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dataCenter' is not null or undefined
+            assertParamExists('writeEvents', 'dataCenter', dataCenter)
+            // verify required parameter 'body' is not null or undefined
+            assertParamExists('writeEvents', 'body', body)
+            const localVarPath = `/api/v1/datacenters/{dataCenter}/events`
+                .replace(`{${"dataCenter"}}`, encodeURIComponent(String(dataCenter)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication IngestBasicAuth required
+            // http basic authentication required
+            setBasicAuthToObject(localVarRequestOptions, configuration)
+
+            if (precision !== undefined) {
+                localVarQueryParameter['precision'] = precision;
+            }
+
+            if (db !== undefined) {
+                localVarQueryParameter['db'] = db;
+            }
+
+            if (rp !== undefined) {
+                localVarQueryParameter['rp'] = rp;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'text/plain';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(body, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -17569,6 +18192,41 @@ export const EventsApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['EventsApi.getRankedEvents']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Gives a class\'s newest records, newest first, with the tags and fields the event ingest stored, so the keys differ between classes. hex_sdk reads back what it wrote here: the last health checks of a component, the last holder of the virtual IP, the audit trail.  Only the cluster\'s nodes may call it, with their node token. Everyone else lists events with GET /events.
+         * @summary List the newest event records of a class as they were stored
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {ListEventRecordsClassEnum} _class The event class to list.
+         * @param {number} [limit] How many records to give at most.
+         * @param {string} [pcmd] Only the audit records whose parent command is this one. Read with class audit only.
+         * @param {string} [component] Only the health records of this component. Read with class health only.
+         * @param {string} [category] Only the system records of this category. Read with class system only.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listEventRecords(dataCenter: string, _class: ListEventRecordsClassEnum, limit?: number, pcmd?: string, component?: string, category?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListEventRecords200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listEventRecords(dataCenter, _class, limit, pcmd, component, category, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EventsApi.listEventRecords']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Takes events as InfluxDB 1.x\'s /write takes points, one event per line. A line\'s measurement names the event class: audit, health, system, host or instance. Its tags and fields become the event\'s fields, and its timestamp, read in the given precision, the event\'s time; a line without a timestamp gets the server\'s time. Each class keeps its events for the days its mongodb.events.<class>.ttl tuning sets.  The body is read as line protocol whatever its Content-Type, and may hold up to 8 MiB. A write with bad lines stores the good ones and answers 400.  Only the event ingest callers (hex_sdk, Logstash, Kapacitor) may call it, each with its own name and password, and only directly on the management network: a request carrying X-Forwarded-For, Forwarded or X-Forwarded-Proto, as one passed on by a proxy does, is refused.
+         * @summary Write events in InfluxDB line protocol
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {string} body 
+         * @param {WriteEventsPrecisionEnum} [precision] The unit of the line timestamps.
+         * @param {string} [db] Accepted for InfluxDB writers and ignored; events always go to the events database.
+         * @param {string} [rp] Accepted for InfluxDB writers and ignored; a class\&#39;s retention is its TTL tuning.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async writeEvents(dataCenter: string, body: string, precision?: WriteEventsPrecisionEnum, db?: string, rp?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.writeEvents(dataCenter, body, precision, db, rp, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EventsApi.writeEvents']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -17628,6 +18286,26 @@ export const EventsApiFactory = function (configuration?: Configuration, basePat
          */
         getRankedEvents(requestParameters: EventsApiGetRankedEventsRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetRankedEventsResponse> {
             return localVarFp.getRankedEvents(requestParameters.dataCenter, requestParameters.type, requestParameters.category, requestParameters.categories, requestParameters.severity, requestParameters.severities, requestParameters.host, requestParameters.hosts, requestParameters.instance, requestParameters.instances, requestParameters.past, requestParameters.start, requestParameters.stop, requestParameters.limit, requestParameters.watch, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Gives a class\'s newest records, newest first, with the tags and fields the event ingest stored, so the keys differ between classes. hex_sdk reads back what it wrote here: the last health checks of a component, the last holder of the virtual IP, the audit trail.  Only the cluster\'s nodes may call it, with their node token. Everyone else lists events with GET /events.
+         * @summary List the newest event records of a class as they were stored
+         * @param {EventsApiListEventRecordsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listEventRecords(requestParameters: EventsApiListEventRecordsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ListEventRecords200Response> {
+            return localVarFp.listEventRecords(requestParameters.dataCenter, requestParameters._class, requestParameters.limit, requestParameters.pcmd, requestParameters.component, requestParameters.category, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Takes events as InfluxDB 1.x\'s /write takes points, one event per line. A line\'s measurement names the event class: audit, health, system, host or instance. Its tags and fields become the event\'s fields, and its timestamp, read in the given precision, the event\'s time; a line without a timestamp gets the server\'s time. Each class keeps its events for the days its mongodb.events.<class>.ttl tuning sets.  The body is read as line protocol whatever its Content-Type, and may hold up to 8 MiB. A write with bad lines stores the good ones and answers 400.  Only the event ingest callers (hex_sdk, Logstash, Kapacitor) may call it, each with its own name and password, and only directly on the management network: a request carrying X-Forwarded-For, Forwarded or X-Forwarded-Proto, as one passed on by a proxy does, is refused.
+         * @summary Write events in InfluxDB line protocol
+         * @param {EventsApiWriteEventsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        writeEvents(requestParameters: EventsApiWriteEventsRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.writeEvents(requestParameters.dataCenter, requestParameters.body, requestParameters.precision, requestParameters.db, requestParameters.rp, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -17962,6 +18640,97 @@ export interface EventsApiGetRankedEventsRequest {
 }
 
 /**
+ * Request parameters for listEventRecords operation in EventsApi.
+ * @export
+ * @interface EventsApiListEventRecordsRequest
+ */
+export interface EventsApiListEventRecordsRequest {
+    /**
+     * The name of the data center to operate
+     * @type {string}
+     * @memberof EventsApiListEventRecords
+     */
+    readonly dataCenter: string
+
+    /**
+     * The event class to list.
+     * @type {'audit' | 'health' | 'system'}
+     * @memberof EventsApiListEventRecords
+     */
+    readonly _class: ListEventRecordsClassEnum
+
+    /**
+     * How many records to give at most.
+     * @type {number}
+     * @memberof EventsApiListEventRecords
+     */
+    readonly limit?: number
+
+    /**
+     * Only the audit records whose parent command is this one. Read with class audit only.
+     * @type {string}
+     * @memberof EventsApiListEventRecords
+     */
+    readonly pcmd?: string
+
+    /**
+     * Only the health records of this component. Read with class health only.
+     * @type {string}
+     * @memberof EventsApiListEventRecords
+     */
+    readonly component?: string
+
+    /**
+     * Only the system records of this category. Read with class system only.
+     * @type {string}
+     * @memberof EventsApiListEventRecords
+     */
+    readonly category?: string
+}
+
+/**
+ * Request parameters for writeEvents operation in EventsApi.
+ * @export
+ * @interface EventsApiWriteEventsRequest
+ */
+export interface EventsApiWriteEventsRequest {
+    /**
+     * The name of the data center to operate
+     * @type {string}
+     * @memberof EventsApiWriteEvents
+     */
+    readonly dataCenter: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof EventsApiWriteEvents
+     */
+    readonly body: string
+
+    /**
+     * The unit of the line timestamps.
+     * @type {'n' | 'ns' | 'u' | 'us' | 'ms' | 's' | 'm' | 'h'}
+     * @memberof EventsApiWriteEvents
+     */
+    readonly precision?: WriteEventsPrecisionEnum
+
+    /**
+     * Accepted for InfluxDB writers and ignored; events always go to the events database.
+     * @type {string}
+     * @memberof EventsApiWriteEvents
+     */
+    readonly db?: string
+
+    /**
+     * Accepted for InfluxDB writers and ignored; a class\&#39;s retention is its TTL tuning.
+     * @type {string}
+     * @memberof EventsApiWriteEvents
+     */
+    readonly rp?: string
+}
+
+/**
  * EventsApi - object-oriented interface
  * @export
  * @class EventsApi
@@ -18026,6 +18795,30 @@ export class EventsApi extends BaseAPI {
      */
     public getRankedEvents(requestParameters: EventsApiGetRankedEventsRequest, options?: RawAxiosRequestConfig) {
         return EventsApiFp(this.configuration).getRankedEvents(requestParameters.dataCenter, requestParameters.type, requestParameters.category, requestParameters.categories, requestParameters.severity, requestParameters.severities, requestParameters.host, requestParameters.hosts, requestParameters.instance, requestParameters.instances, requestParameters.past, requestParameters.start, requestParameters.stop, requestParameters.limit, requestParameters.watch, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Gives a class\'s newest records, newest first, with the tags and fields the event ingest stored, so the keys differ between classes. hex_sdk reads back what it wrote here: the last health checks of a component, the last holder of the virtual IP, the audit trail.  Only the cluster\'s nodes may call it, with their node token. Everyone else lists events with GET /events.
+     * @summary List the newest event records of a class as they were stored
+     * @param {EventsApiListEventRecordsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EventsApi
+     */
+    public listEventRecords(requestParameters: EventsApiListEventRecordsRequest, options?: RawAxiosRequestConfig) {
+        return EventsApiFp(this.configuration).listEventRecords(requestParameters.dataCenter, requestParameters._class, requestParameters.limit, requestParameters.pcmd, requestParameters.component, requestParameters.category, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Takes events as InfluxDB 1.x\'s /write takes points, one event per line. A line\'s measurement names the event class: audit, health, system, host or instance. Its tags and fields become the event\'s fields, and its timestamp, read in the given precision, the event\'s time; a line without a timestamp gets the server\'s time. Each class keeps its events for the days its mongodb.events.<class>.ttl tuning sets.  The body is read as line protocol whatever its Content-Type, and may hold up to 8 MiB. A write with bad lines stores the good ones and answers 400.  Only the event ingest callers (hex_sdk, Logstash, Kapacitor) may call it, each with its own name and password, and only directly on the management network: a request carrying X-Forwarded-For, Forwarded or X-Forwarded-Proto, as one passed on by a proxy does, is refused.
+     * @summary Write events in InfluxDB line protocol
+     * @param {EventsApiWriteEventsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EventsApi
+     */
+    public writeEvents(requestParameters: EventsApiWriteEventsRequest, options?: RawAxiosRequestConfig) {
+        return EventsApiFp(this.configuration).writeEvents(requestParameters.dataCenter, requestParameters.body, requestParameters.precision, requestParameters.db, requestParameters.rp, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -18094,6 +18887,29 @@ export const GetRankedEventsPastEnum = {
     _14d: '14d'
 } as const;
 export type GetRankedEventsPastEnum = typeof GetRankedEventsPastEnum[keyof typeof GetRankedEventsPastEnum];
+/**
+ * @export
+ */
+export const ListEventRecordsClassEnum = {
+    Audit: 'audit',
+    Health: 'health',
+    System: 'system'
+} as const;
+export type ListEventRecordsClassEnum = typeof ListEventRecordsClassEnum[keyof typeof ListEventRecordsClassEnum];
+/**
+ * @export
+ */
+export const WriteEventsPrecisionEnum = {
+    N: 'n',
+    Ns: 'ns',
+    U: 'u',
+    Us: 'us',
+    Ms: 'ms',
+    S: 's',
+    M: 'm',
+    H: 'h'
+} as const;
+export type WriteEventsPrecisionEnum = typeof WriteEventsPrecisionEnum[keyof typeof WriteEventsPrecisionEnum];
 
 
 /**
@@ -18103,7 +18919,7 @@ export type GetRankedEventsPastEnum = typeof GetRankedEventsPastEnum[keyof typeo
 export const FQDNApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * The FQDN (cubesys.fqdn) and the certificate installed for it, as this node sees them, with every other node\'s view. A node that cannot be asked carries an error instead. Only node-token requests are taken, as from the CLI on a control node (cluster> fqdn show).
+         * The FQDN (cubesys.fqdn) and the certificate installed for it, as this node sees them, with every other node\'s view. A node that cannot be asked carries an error instead. lastSwitch is the cluster\'s last set or reset and how it ended. Taken from a cluster admin, as from the COS UI, or with the node token, as from the CLI on a control node (cluster> fqdn show); anyone else is refused.
          * @summary Retrieve the FQDN the web UIs are served on
          * @param {string} dataCenter The name of the data center to operate
          * @param {*} [options] Override http request option.
@@ -18141,7 +18957,7 @@ export const FQDNApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * The prerequisite of setting an FQDN. The certificate set is checked before anything serves it (the key belongs to the certificate and is not encrypted, the certificate is valid now and chains to the given root CA, intermediates may come in either PEM, and it covers the FQDN while one is set), then installed on every control, apart from the appliance\'s own certificate. While an FQDN is set it goes in front of browsers at once. Only node-token requests are taken, on a control node (cluster> fqdn certificate).
+         * The prerequisite of setting an FQDN. The certificate set is checked before anything serves it (the key belongs to the certificate and is not encrypted, the certificate is valid now and chains to the given root CA, intermediates may come in either PEM, and it covers the FQDN while one is set), then installed on every control, apart from the appliance\'s own certificate. While an FQDN is set it goes in front of browsers at once. Taken from a cluster admin (the COS UI) or with the node token (cluster> fqdn certificate on a control node).
          * @summary Install the certificate the web UIs are served with on an FQDN
          * @param {string} dataCenter The name of the data center to operate
          * @param {InstallFqdnCertificateRequest} installFqdnCertificateRequest 
@@ -18185,7 +19001,7 @@ export const FQDNApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Synchronous, and takes minutes. The same path as setting an FQDN, back to the control VIP and the appliance\'s own certificate; the installed certificate stays for a later set. Only node-token requests are taken, on a control node (cluster> fqdn reset).
+         * Synchronous, and takes minutes. The same path as setting an FQDN, back to the control VIP and the appliance\'s own certificate; the installed certificate stays for a later set. As for a set, GET /fqdn has its outcome in lastSwitch when this request is cut. Taken from a cluster admin (the COS UI) or with the node token (cluster> fqdn reset on a control node).
          * @summary Reset the FQDN and serve the web UIs on the control VIP
          * @param {string} dataCenter The name of the data center to operate
          * @param {*} [options] Override http request option.
@@ -18223,7 +19039,7 @@ export const FQDNApiAxiosParamCreator = function (configuration?: Configuration)
             };
         },
         /**
-         * Synchronous, and takes minutes. Refused unless the installed certificate covers the name, and while any node is down, since every node takes the FQDN. The control handling the request commits cubesys.fqdn on itself, then on every other node in turn (controls first), then moves the cluster-wide part once (Keycloak\'s hostname, the SAML clients of keystone, cube-cos-api, the ceph dashboard and Rancher, Rancher\'s server URL, the ingress and dashboard certificates), and restarts cube-cos-api on every node. A request that stopped part way names the node or the step and carries the step log in data.output; sending it again finishes it. Only node-token requests are taken, on a control node (cluster> fqdn set).
+         * Synchronous, and takes minutes. Refused unless the installed certificate covers the name, and while any node is down, since every node takes the FQDN. The control handling the request commits cubesys.fqdn on itself, then on every other node in turn (controls first), then moves the cluster-wide part once (Keycloak\'s hostname, the SAML clients of keystone, cube-cos-api, the ceph dashboard and Rancher, Rancher\'s server URL, the ingress and dashboard certificates), and restarts cube-cos-api on every node. A request that stopped part way names the node or the step and carries the step log in data.output; sending it again finishes it. The proxies in front of cube-cos-api reload during the switch, which can cut this request; GET /fqdn then has its outcome in lastSwitch. Taken from a cluster admin (the COS UI) or with the node token (cluster> fqdn set on a control node).
          * @summary Serve the web UIs on an FQDN
          * @param {string} dataCenter The name of the data center to operate
          * @param {SetFqdnRequest} setFqdnRequest 
@@ -18277,7 +19093,7 @@ export const FQDNApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = FQDNApiAxiosParamCreator(configuration)
     return {
         /**
-         * The FQDN (cubesys.fqdn) and the certificate installed for it, as this node sees them, with every other node\'s view. A node that cannot be asked carries an error instead. Only node-token requests are taken, as from the CLI on a control node (cluster> fqdn show).
+         * The FQDN (cubesys.fqdn) and the certificate installed for it, as this node sees them, with every other node\'s view. A node that cannot be asked carries an error instead. lastSwitch is the cluster\'s last set or reset and how it ended. Taken from a cluster admin, as from the COS UI, or with the node token, as from the CLI on a control node (cluster> fqdn show); anyone else is refused.
          * @summary Retrieve the FQDN the web UIs are served on
          * @param {string} dataCenter The name of the data center to operate
          * @param {*} [options] Override http request option.
@@ -18290,7 +19106,7 @@ export const FQDNApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * The prerequisite of setting an FQDN. The certificate set is checked before anything serves it (the key belongs to the certificate and is not encrypted, the certificate is valid now and chains to the given root CA, intermediates may come in either PEM, and it covers the FQDN while one is set), then installed on every control, apart from the appliance\'s own certificate. While an FQDN is set it goes in front of browsers at once. Only node-token requests are taken, on a control node (cluster> fqdn certificate).
+         * The prerequisite of setting an FQDN. The certificate set is checked before anything serves it (the key belongs to the certificate and is not encrypted, the certificate is valid now and chains to the given root CA, intermediates may come in either PEM, and it covers the FQDN while one is set), then installed on every control, apart from the appliance\'s own certificate. While an FQDN is set it goes in front of browsers at once. Taken from a cluster admin (the COS UI) or with the node token (cluster> fqdn certificate on a control node).
          * @summary Install the certificate the web UIs are served with on an FQDN
          * @param {string} dataCenter The name of the data center to operate
          * @param {InstallFqdnCertificateRequest} installFqdnCertificateRequest 
@@ -18304,7 +19120,7 @@ export const FQDNApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Synchronous, and takes minutes. The same path as setting an FQDN, back to the control VIP and the appliance\'s own certificate; the installed certificate stays for a later set. Only node-token requests are taken, on a control node (cluster> fqdn reset).
+         * Synchronous, and takes minutes. The same path as setting an FQDN, back to the control VIP and the appliance\'s own certificate; the installed certificate stays for a later set. As for a set, GET /fqdn has its outcome in lastSwitch when this request is cut. Taken from a cluster admin (the COS UI) or with the node token (cluster> fqdn reset on a control node).
          * @summary Reset the FQDN and serve the web UIs on the control VIP
          * @param {string} dataCenter The name of the data center to operate
          * @param {*} [options] Override http request option.
@@ -18317,7 +19133,7 @@ export const FQDNApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Synchronous, and takes minutes. Refused unless the installed certificate covers the name, and while any node is down, since every node takes the FQDN. The control handling the request commits cubesys.fqdn on itself, then on every other node in turn (controls first), then moves the cluster-wide part once (Keycloak\'s hostname, the SAML clients of keystone, cube-cos-api, the ceph dashboard and Rancher, Rancher\'s server URL, the ingress and dashboard certificates), and restarts cube-cos-api on every node. A request that stopped part way names the node or the step and carries the step log in data.output; sending it again finishes it. Only node-token requests are taken, on a control node (cluster> fqdn set).
+         * Synchronous, and takes minutes. Refused unless the installed certificate covers the name, and while any node is down, since every node takes the FQDN. The control handling the request commits cubesys.fqdn on itself, then on every other node in turn (controls first), then moves the cluster-wide part once (Keycloak\'s hostname, the SAML clients of keystone, cube-cos-api, the ceph dashboard and Rancher, Rancher\'s server URL, the ingress and dashboard certificates), and restarts cube-cos-api on every node. A request that stopped part way names the node or the step and carries the step log in data.output; sending it again finishes it. The proxies in front of cube-cos-api reload during the switch, which can cut this request; GET /fqdn then has its outcome in lastSwitch. Taken from a cluster admin (the COS UI) or with the node token (cluster> fqdn set on a control node).
          * @summary Serve the web UIs on an FQDN
          * @param {string} dataCenter The name of the data center to operate
          * @param {SetFqdnRequest} setFqdnRequest 
@@ -18341,7 +19157,7 @@ export const FQDNApiFactory = function (configuration?: Configuration, basePath?
     const localVarFp = FQDNApiFp(configuration)
     return {
         /**
-         * The FQDN (cubesys.fqdn) and the certificate installed for it, as this node sees them, with every other node\'s view. A node that cannot be asked carries an error instead. Only node-token requests are taken, as from the CLI on a control node (cluster> fqdn show).
+         * The FQDN (cubesys.fqdn) and the certificate installed for it, as this node sees them, with every other node\'s view. A node that cannot be asked carries an error instead. lastSwitch is the cluster\'s last set or reset and how it ended. Taken from a cluster admin, as from the COS UI, or with the node token, as from the CLI on a control node (cluster> fqdn show); anyone else is refused.
          * @summary Retrieve the FQDN the web UIs are served on
          * @param {FQDNApiGetFqdnRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -18351,7 +19167,7 @@ export const FQDNApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.getFqdn(requestParameters.dataCenter, options).then((request) => request(axios, basePath));
         },
         /**
-         * The prerequisite of setting an FQDN. The certificate set is checked before anything serves it (the key belongs to the certificate and is not encrypted, the certificate is valid now and chains to the given root CA, intermediates may come in either PEM, and it covers the FQDN while one is set), then installed on every control, apart from the appliance\'s own certificate. While an FQDN is set it goes in front of browsers at once. Only node-token requests are taken, on a control node (cluster> fqdn certificate).
+         * The prerequisite of setting an FQDN. The certificate set is checked before anything serves it (the key belongs to the certificate and is not encrypted, the certificate is valid now and chains to the given root CA, intermediates may come in either PEM, and it covers the FQDN while one is set), then installed on every control, apart from the appliance\'s own certificate. While an FQDN is set it goes in front of browsers at once. Taken from a cluster admin (the COS UI) or with the node token (cluster> fqdn certificate on a control node).
          * @summary Install the certificate the web UIs are served with on an FQDN
          * @param {FQDNApiInstallFqdnCertificateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -18361,7 +19177,7 @@ export const FQDNApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.installFqdnCertificate(requestParameters.dataCenter, requestParameters.installFqdnCertificateRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * Synchronous, and takes minutes. The same path as setting an FQDN, back to the control VIP and the appliance\'s own certificate; the installed certificate stays for a later set. Only node-token requests are taken, on a control node (cluster> fqdn reset).
+         * Synchronous, and takes minutes. The same path as setting an FQDN, back to the control VIP and the appliance\'s own certificate; the installed certificate stays for a later set. As for a set, GET /fqdn has its outcome in lastSwitch when this request is cut. Taken from a cluster admin (the COS UI) or with the node token (cluster> fqdn reset on a control node).
          * @summary Reset the FQDN and serve the web UIs on the control VIP
          * @param {FQDNApiResetFqdnRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -18371,7 +19187,7 @@ export const FQDNApiFactory = function (configuration?: Configuration, basePath?
             return localVarFp.resetFqdn(requestParameters.dataCenter, options).then((request) => request(axios, basePath));
         },
         /**
-         * Synchronous, and takes minutes. Refused unless the installed certificate covers the name, and while any node is down, since every node takes the FQDN. The control handling the request commits cubesys.fqdn on itself, then on every other node in turn (controls first), then moves the cluster-wide part once (Keycloak\'s hostname, the SAML clients of keystone, cube-cos-api, the ceph dashboard and Rancher, Rancher\'s server URL, the ingress and dashboard certificates), and restarts cube-cos-api on every node. A request that stopped part way names the node or the step and carries the step log in data.output; sending it again finishes it. Only node-token requests are taken, on a control node (cluster> fqdn set).
+         * Synchronous, and takes minutes. Refused unless the installed certificate covers the name, and while any node is down, since every node takes the FQDN. The control handling the request commits cubesys.fqdn on itself, then on every other node in turn (controls first), then moves the cluster-wide part once (Keycloak\'s hostname, the SAML clients of keystone, cube-cos-api, the ceph dashboard and Rancher, Rancher\'s server URL, the ingress and dashboard certificates), and restarts cube-cos-api on every node. A request that stopped part way names the node or the step and carries the step log in data.output; sending it again finishes it. The proxies in front of cube-cos-api reload during the switch, which can cut this request; GET /fqdn then has its outcome in lastSwitch. Taken from a cluster admin (the COS UI) or with the node token (cluster> fqdn set on a control node).
          * @summary Serve the web UIs on an FQDN
          * @param {FQDNApiSetFqdnRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -18461,7 +19277,7 @@ export interface FQDNApiSetFqdnRequest {
  */
 export class FQDNApi extends BaseAPI {
     /**
-     * The FQDN (cubesys.fqdn) and the certificate installed for it, as this node sees them, with every other node\'s view. A node that cannot be asked carries an error instead. Only node-token requests are taken, as from the CLI on a control node (cluster> fqdn show).
+     * The FQDN (cubesys.fqdn) and the certificate installed for it, as this node sees them, with every other node\'s view. A node that cannot be asked carries an error instead. lastSwitch is the cluster\'s last set or reset and how it ended. Taken from a cluster admin, as from the COS UI, or with the node token, as from the CLI on a control node (cluster> fqdn show); anyone else is refused.
      * @summary Retrieve the FQDN the web UIs are served on
      * @param {FQDNApiGetFqdnRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -18473,7 +19289,7 @@ export class FQDNApi extends BaseAPI {
     }
 
     /**
-     * The prerequisite of setting an FQDN. The certificate set is checked before anything serves it (the key belongs to the certificate and is not encrypted, the certificate is valid now and chains to the given root CA, intermediates may come in either PEM, and it covers the FQDN while one is set), then installed on every control, apart from the appliance\'s own certificate. While an FQDN is set it goes in front of browsers at once. Only node-token requests are taken, on a control node (cluster> fqdn certificate).
+     * The prerequisite of setting an FQDN. The certificate set is checked before anything serves it (the key belongs to the certificate and is not encrypted, the certificate is valid now and chains to the given root CA, intermediates may come in either PEM, and it covers the FQDN while one is set), then installed on every control, apart from the appliance\'s own certificate. While an FQDN is set it goes in front of browsers at once. Taken from a cluster admin (the COS UI) or with the node token (cluster> fqdn certificate on a control node).
      * @summary Install the certificate the web UIs are served with on an FQDN
      * @param {FQDNApiInstallFqdnCertificateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -18485,7 +19301,7 @@ export class FQDNApi extends BaseAPI {
     }
 
     /**
-     * Synchronous, and takes minutes. The same path as setting an FQDN, back to the control VIP and the appliance\'s own certificate; the installed certificate stays for a later set. Only node-token requests are taken, on a control node (cluster> fqdn reset).
+     * Synchronous, and takes minutes. The same path as setting an FQDN, back to the control VIP and the appliance\'s own certificate; the installed certificate stays for a later set. As for a set, GET /fqdn has its outcome in lastSwitch when this request is cut. Taken from a cluster admin (the COS UI) or with the node token (cluster> fqdn reset on a control node).
      * @summary Reset the FQDN and serve the web UIs on the control VIP
      * @param {FQDNApiResetFqdnRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -18497,7 +19313,7 @@ export class FQDNApi extends BaseAPI {
     }
 
     /**
-     * Synchronous, and takes minutes. Refused unless the installed certificate covers the name, and while any node is down, since every node takes the FQDN. The control handling the request commits cubesys.fqdn on itself, then on every other node in turn (controls first), then moves the cluster-wide part once (Keycloak\'s hostname, the SAML clients of keystone, cube-cos-api, the ceph dashboard and Rancher, Rancher\'s server URL, the ingress and dashboard certificates), and restarts cube-cos-api on every node. A request that stopped part way names the node or the step and carries the step log in data.output; sending it again finishes it. Only node-token requests are taken, on a control node (cluster> fqdn set).
+     * Synchronous, and takes minutes. Refused unless the installed certificate covers the name, and while any node is down, since every node takes the FQDN. The control handling the request commits cubesys.fqdn on itself, then on every other node in turn (controls first), then moves the cluster-wide part once (Keycloak\'s hostname, the SAML clients of keystone, cube-cos-api, the ceph dashboard and Rancher, Rancher\'s server URL, the ingress and dashboard certificates), and restarts cube-cos-api on every node. A request that stopped part way names the node or the step and carries the step log in data.output; sending it again finishes it. The proxies in front of cube-cos-api reload during the switch, which can cut this request; GET /fqdn then has its outcome in lastSwitch. Taken from a cluster admin (the COS UI) or with the node token (cluster> fqdn set on a control node).
      * @summary Serve the web UIs on an FQDN
      * @param {FQDNApiSetFqdnRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -29032,6 +29848,256 @@ export class OpenSearchApi extends BaseAPI {
      */
     public getOpenSearchRequestDashboard(requestParameters: OpenSearchApiGetOpenSearchRequestDashboardRequest, options?: RawAxiosRequestConfig) {
         return OpenSearchApiFp(this.configuration).getOpenSearchRequestDashboard(requestParameters.dataCenter, requestParameters.requestId, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * ServersApi - axios parameter creator
+ * @export
+ */
+export const ServersApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * Asynchronous. Copies the server\'s root disk and every data disk to new volumes of the same size and type, and boots a new server from them with the source\'s flavor, availability zone and, when the caller holds a key pair of the same name, key pair. The clone gets one port on each of the given networks, in that order; a port takes the security groups the source\'s ports on that network have, or the project\'s default on a network the source is not on. The ports have no fixed IP once the clone is active. A running server is copied crash-consistent unless its guest agent quiesces it. Every resource is created with the caller\'s token, so OpenStack checks the caller\'s rights and the project\'s quota. A clone that fails removes what it created; the task carries OpenStack\'s message. Only OpenStack tokens (X-Auth-Token) are taken. Follow the task with getServerClone.
+         * @summary Clone a server in its project
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {string} serverId The server to clone
+         * @param {CloneServerRequest} cloneServerRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cloneServer: async (dataCenter: string, serverId: string, cloneServerRequest: CloneServerRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dataCenter' is not null or undefined
+            assertParamExists('cloneServer', 'dataCenter', dataCenter)
+            // verify required parameter 'serverId' is not null or undefined
+            assertParamExists('cloneServer', 'serverId', serverId)
+            // verify required parameter 'cloneServerRequest' is not null or undefined
+            assertParamExists('cloneServer', 'cloneServerRequest', cloneServerRequest)
+            const localVarPath = `/api/v1/datacenters/{dataCenter}/servers/{serverId}/clones`
+                .replace(`{${"dataCenter"}}`, encodeURIComponent(String(dataCenter)))
+                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication OpenstackToken required
+            await setApiKeyToObject(localVarHeaderParameter, "X-Auth-Token", configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(cloneServerRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Answers the caller\'s own project\'s tasks only, unless the caller is a cluster admin.
+         * @summary Get a clone task
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {string} cloneId The clone task id that cloneServer returned
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getServerClone: async (dataCenter: string, cloneId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dataCenter' is not null or undefined
+            assertParamExists('getServerClone', 'dataCenter', dataCenter)
+            // verify required parameter 'cloneId' is not null or undefined
+            assertParamExists('getServerClone', 'cloneId', cloneId)
+            const localVarPath = `/api/v1/datacenters/{dataCenter}/servers/clones/{cloneId}`
+                .replace(`{${"dataCenter"}}`, encodeURIComponent(String(dataCenter)))
+                .replace(`{${"cloneId"}}`, encodeURIComponent(String(cloneId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * ServersApi - functional programming interface
+ * @export
+ */
+export const ServersApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = ServersApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * Asynchronous. Copies the server\'s root disk and every data disk to new volumes of the same size and type, and boots a new server from them with the source\'s flavor, availability zone and, when the caller holds a key pair of the same name, key pair. The clone gets one port on each of the given networks, in that order; a port takes the security groups the source\'s ports on that network have, or the project\'s default on a network the source is not on. The ports have no fixed IP once the clone is active. A running server is copied crash-consistent unless its guest agent quiesces it. Every resource is created with the caller\'s token, so OpenStack checks the caller\'s rights and the project\'s quota. A clone that fails removes what it created; the task carries OpenStack\'s message. Only OpenStack tokens (X-Auth-Token) are taken. Follow the task with getServerClone.
+         * @summary Clone a server in its project
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {string} serverId The server to clone
+         * @param {CloneServerRequest} cloneServerRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async cloneServer(dataCenter: string, serverId: string, cloneServerRequest: CloneServerRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CloneServer202Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.cloneServer(dataCenter, serverId, cloneServerRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ServersApi.cloneServer']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Answers the caller\'s own project\'s tasks only, unless the caller is a cluster admin.
+         * @summary Get a clone task
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {string} cloneId The clone task id that cloneServer returned
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getServerClone(dataCenter: string, cloneId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetServerClone200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getServerClone(dataCenter, cloneId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ServersApi.getServerClone']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * ServersApi - factory interface
+ * @export
+ */
+export const ServersApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = ServersApiFp(configuration)
+    return {
+        /**
+         * Asynchronous. Copies the server\'s root disk and every data disk to new volumes of the same size and type, and boots a new server from them with the source\'s flavor, availability zone and, when the caller holds a key pair of the same name, key pair. The clone gets one port on each of the given networks, in that order; a port takes the security groups the source\'s ports on that network have, or the project\'s default on a network the source is not on. The ports have no fixed IP once the clone is active. A running server is copied crash-consistent unless its guest agent quiesces it. Every resource is created with the caller\'s token, so OpenStack checks the caller\'s rights and the project\'s quota. A clone that fails removes what it created; the task carries OpenStack\'s message. Only OpenStack tokens (X-Auth-Token) are taken. Follow the task with getServerClone.
+         * @summary Clone a server in its project
+         * @param {ServersApiCloneServerRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        cloneServer(requestParameters: ServersApiCloneServerRequest, options?: RawAxiosRequestConfig): AxiosPromise<CloneServer202Response> {
+            return localVarFp.cloneServer(requestParameters.dataCenter, requestParameters.serverId, requestParameters.cloneServerRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Answers the caller\'s own project\'s tasks only, unless the caller is a cluster admin.
+         * @summary Get a clone task
+         * @param {ServersApiGetServerCloneRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getServerClone(requestParameters: ServersApiGetServerCloneRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetServerClone200Response> {
+            return localVarFp.getServerClone(requestParameters.dataCenter, requestParameters.cloneId, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * Request parameters for cloneServer operation in ServersApi.
+ * @export
+ * @interface ServersApiCloneServerRequest
+ */
+export interface ServersApiCloneServerRequest {
+    /**
+     * The name of the data center to operate
+     * @type {string}
+     * @memberof ServersApiCloneServer
+     */
+    readonly dataCenter: string
+
+    /**
+     * The server to clone
+     * @type {string}
+     * @memberof ServersApiCloneServer
+     */
+    readonly serverId: string
+
+    /**
+     * 
+     * @type {CloneServerRequest}
+     * @memberof ServersApiCloneServer
+     */
+    readonly cloneServerRequest: CloneServerRequest
+}
+
+/**
+ * Request parameters for getServerClone operation in ServersApi.
+ * @export
+ * @interface ServersApiGetServerCloneRequest
+ */
+export interface ServersApiGetServerCloneRequest {
+    /**
+     * The name of the data center to operate
+     * @type {string}
+     * @memberof ServersApiGetServerClone
+     */
+    readonly dataCenter: string
+
+    /**
+     * The clone task id that cloneServer returned
+     * @type {string}
+     * @memberof ServersApiGetServerClone
+     */
+    readonly cloneId: string
+}
+
+/**
+ * ServersApi - object-oriented interface
+ * @export
+ * @class ServersApi
+ * @extends {BaseAPI}
+ */
+export class ServersApi extends BaseAPI {
+    /**
+     * Asynchronous. Copies the server\'s root disk and every data disk to new volumes of the same size and type, and boots a new server from them with the source\'s flavor, availability zone and, when the caller holds a key pair of the same name, key pair. The clone gets one port on each of the given networks, in that order; a port takes the security groups the source\'s ports on that network have, or the project\'s default on a network the source is not on. The ports have no fixed IP once the clone is active. A running server is copied crash-consistent unless its guest agent quiesces it. Every resource is created with the caller\'s token, so OpenStack checks the caller\'s rights and the project\'s quota. A clone that fails removes what it created; the task carries OpenStack\'s message. Only OpenStack tokens (X-Auth-Token) are taken. Follow the task with getServerClone.
+     * @summary Clone a server in its project
+     * @param {ServersApiCloneServerRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ServersApi
+     */
+    public cloneServer(requestParameters: ServersApiCloneServerRequest, options?: RawAxiosRequestConfig) {
+        return ServersApiFp(this.configuration).cloneServer(requestParameters.dataCenter, requestParameters.serverId, requestParameters.cloneServerRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Answers the caller\'s own project\'s tasks only, unless the caller is a cluster admin.
+     * @summary Get a clone task
+     * @param {ServersApiGetServerCloneRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ServersApi
+     */
+    public getServerClone(requestParameters: ServersApiGetServerCloneRequest, options?: RawAxiosRequestConfig) {
+        return ServersApiFp(this.configuration).getServerClone(requestParameters.dataCenter, requestParameters.cloneId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

@@ -1,0 +1,88 @@
+import { FqdnStatus } from '@cube-frontend/api'
+import { fqdnApi } from '@cube-frontend/web-app/api/cosApi'
+import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
+import { parseErrorMessage } from '@cube-frontend/web-app/utils/errorMessage'
+import { useContext, useEffect, useState } from 'react'
+import {
+  getSwitchOutcome,
+  getSwitchOutput,
+  isCutOffWhileSwitching,
+} from './fqdnUtils'
+
+export type FqdnSwitchState =
+  | { phase: 'idle' }
+  /**
+   * `isCutOff`: the call ended without an answer from cube-cos-api, so only the
+   * last switch that GET /fqdn records can tell how it ended. `previousId` is
+   * that record's id before this switch started.
+   */
+  | {
+      phase: 'switching'
+      target: string
+      isCutOff: boolean
+      previousId: string | undefined
+    }
+  | { phase: 'switched'; target: string }
+  | { phase: 'failed'; target: string; message: string; output?: string }
+
+/**
+ * Runs a set (`target` an FQDN) or a reset (`target` ''), and follows it through
+ * `status`, which the caller refreshes while the phase is `switching`.
+ */
+export const useFqdnSwitch = (status: FqdnStatus | undefined) => {
+  const { dataCenter } = useContext(DataCenterContext)
+
+  const [state, setState] = useState<FqdnSwitchState>({ phase: 'idle' })
+
+  const startSwitch = async (target: string) => {
+    const previousId = status?.lastSwitch?.id
+    setState({ phase: 'switching', target, isCutOff: false, previousId })
+
+    try {
+      if (target) {
+        await fqdnApi.setFqdn({
+          dataCenter: dataCenter!.name,
+          setFqdnRequest: { fqdn: target },
+        })
+      } else {
+        await fqdnApi.resetFqdn({ dataCenter: dataCenter!.name })
+      }
+      setState({ phase: 'switched', target })
+    } catch (error) {
+      if (isCutOffWhileSwitching(error)) {
+        setState({ phase: 'switching', target, isCutOff: true, previousId })
+        return
+      }
+      setState({
+        phase: 'failed',
+        target,
+        message: parseErrorMessage(error) ?? '',
+        output: getSwitchOutput(error),
+      })
+    }
+  }
+
+  // Once the call is cut off, the switch is done when GET /fqdn records its end.
+  // The nodes cannot tell: they switch before the cluster-wide steps run, and
+  // those can still fail. Before the cut, the call's own answer decides.
+  useEffect(() => {
+    if (state.phase !== 'switching' || !state.isCutOff || !status) {
+      return
+    }
+    const outcome = getSwitchOutcome(status, state.previousId)
+    if (outcome?.state === 'succeeded') {
+      setState({ phase: 'switched', target: state.target })
+    } else if (outcome?.state === 'failed') {
+      setState({
+        phase: 'failed',
+        target: state.target,
+        message: outcome.message,
+        output: outcome.output,
+      })
+    }
+  }, [state, status])
+
+  const dismiss = () => setState({ phase: 'idle' })
+
+  return { state, startSwitch, dismiss }
+}

@@ -27,8 +27,11 @@ export const useSyncRecipientRows = (
    * Sync the status of rows that are still being updated.
    */
   const syncRowsStatus = useCallback((): void => {
+    // A failed poll leaves no recipients: keep the rows until the next one.
+    if (!recipientsFromApi) return
+
     const newStatusMap: Map<string, SettingStatus> = new Map(
-      recipientsFromApi!.map((recipient) => [
+      recipientsFromApi.map((recipient) => [
         recipient.address,
         recipient.status,
       ]),

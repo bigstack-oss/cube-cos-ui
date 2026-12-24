@@ -11,6 +11,7 @@ import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/use
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
 import { usePolling } from '@cube-frontend/web-app/hooks/usePolling'
 import { useContext, useState } from 'react'
+import { toHealthSummary } from '../../../healthSummary'
 import { HOME_HEALTH_PAGE_POLLING_INTERVAL } from '../../homeHealthPageUtils'
 import { HealthStatusBadge } from './HealthStatusBadge'
 import { NgService } from './NgService'
@@ -20,13 +21,14 @@ export const HealthCheck = () => {
 
   const { t } = useTranslation()
 
-  const { data: overallHealth, getResource: getHealths } = useCosGetRequest(
+  const { data, getResource: getHealths } = useCosGetRequest(
     healthApi.getHealths,
     () =>
       ({
         dataCenter: dataCenter!.name,
       }) satisfies HealthApiGetHealthsRequest,
   )
+  const overallHealth = toHealthSummary(data)
 
   const isLoadingHealth = !overallHealth
 
