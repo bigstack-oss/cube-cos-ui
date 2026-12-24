@@ -1,0 +1,149 @@
+import {
+  FqdnCertificate,
+  FqdnStatus,
+  FqdnSwitchStateEnum,
+  NodeRole,
+} from '@cube-frontend/api'
+import { HttpStatusCode, isAxiosError } from 'axios'
+import dayjs, { Dayjs } from 'dayjs'
+import { isCosApiResponse } from '@cube-frontend/web-app/hooks/useCosRequest/cosRequestUtils'
+
+/**
+ * A certificate this close to its end is shown as expiring.
+ */
+export const CERTIFICATE_EXPIRING_DAYS = 30
+
+export type CertificateExpiryStatus = 'expired' | 'expiring' | 'valid'
+
+export const getCertificateExpiryStatus = (
+  notAfter: string,
+  now: Dayjs = dayjs(),
+): CertificateExpiryStatus => {
+  const end = dayjs(notAfter)
+  if (!end.isAfter(now)) {
+    return 'expired'
+  }
+  if (end.diff(now, 'day', true) <= CERTIFICATE_EXPIRING_DAYS) {
+    return 'expiring'
+  }
+  return 'valid'
+}
+
+/**
+ * The name a set most likely wants: the certificate's first name that is not a
+ * wildcard.
+ */
+export const suggestFqdn = (certificate: FqdnCertificate | undefined) => {
+  return certificate?.dnsNames.find((name) => !name.startsWith('*.')) ?? ''
+}
+
+export const toWebUiUrl = (host: string) => `https://${host}/`
+
+export type SwitchProgress = {
+  switched: number
+  total: number
+}
+
+/**
+ * How many nodes carry `target` (an FQDN, or '' for the control VIP). A node
+ * that could not be asked has not switched as far as this page can tell.
+ */
+export const getSwitchProgress = (
+  status: FqdnStatus,
+  target: string,
+): SwitchProgress => {
+  const switched = status.nodes.filter(
+    (node) => !node.error && (node.fqdn ?? '') === target,
+  ).length
+  return { switched, total: status.nodes.length }
+}
+
+export const isSwitchComplete = (progress: SwitchProgress) => {
+  return progress.total > 0 && progress.switched === progress.total
+}
+
+export type SwitchOutcome =
+  | { state: 'succeeded' }
+  | { state: 'failed'; message: string; output?: string }
+
+/**
+ * How a switch ended, from the cluster's last switch that GET /fqdn records. The
+ * record is this page's switch once its id differs from the one the page saw
+ * before starting it. Undefined while that switch runs, or before it is recorded.
+ */
+export const getSwitchOutcome = (
+  status: FqdnStatus,
+  previousId: string | undefined,
+): SwitchOutcome | undefined => {
+  const last = status.lastSwitch
+  if (!last || last.id === previousId) {
+    return undefined
+  }
+  if (last.state === FqdnSwitchStateEnum.Succeeded) {
+    return { state: 'succeeded' }
+  }
+  if (last.state === FqdnSwitchStateEnum.Failed) {
+    return {
+      state: 'failed',
+      message: last.message ?? '',
+      output: last.output || undefined,
+    }
+  }
+  return undefined
+}
+
+/**
+ * A set or reset runs for minutes. haproxy ends a call it has waited on for a
+ * minute (504), and the switch restarts the services in front of cube-cos-api
+ * (502, 503, or no answer at all), while the switch goes on on the node. Only an
+ * answer from cube-cos-api itself is a refusal or a failure.
+ */
+export const isCutOffWhileSwitching = (error: unknown) => {
+  if (!isAxiosError(error)) {
+    return false
+  }
+  if (isCosApiResponse(error.response)) {
+    return false
+  }
+  const status = error.response?.status
+  return (
+    status === undefined ||
+    status === HttpStatusCode.BadGateway ||
+    status === HttpStatusCode.ServiceUnavailable ||
+    status === HttpStatusCode.GatewayTimeout
+  )
+}
+
+/**
+ * The step log of a set or reset that stopped part way.
+ */
+export const getSwitchOutput = (error: unknown): string | undefined => {
+  if (!isAxiosError(error) || !isCosApiResponse(error.response)) {
+    return undefined
+  }
+  const data = error.response.data.data as { output?: unknown } | undefined
+  return typeof data?.output === 'string' && data.output
+    ? data.output
+    : undefined
+}
+
+export const isNodeRole = (role: string): role is NodeRole => {
+  return (Object.values(NodeRole) as string[]).includes(role)
+}
+
+export const isForbidden = (error: unknown) => {
+  return (
+    isAxiosError(error) && error.response?.status === HttpStatusCode.Forbidden
+  )
+}
+
+/**
+ * Where a node's browser-facing listeners take their certificate from.
+ */
+export const INSTALLED_CERTIFICATE_DIR = '/etc/cube/certs'
+
+/**
+ * The CLI command that prints the same status on a control node. It is passed
+ * to the translation as a parameter so it is never translated.
+ */
+export const FQDN_STATUS_COMMAND = 'cluster > fqdn show'

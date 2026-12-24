@@ -6,6 +6,7 @@ import {
   EventsApi,
   FirmwaresApi,
   FixpacksApi,
+  FQDNApi,
   GrafanaApi,
   HealthApi,
   IntegrationsApi,
@@ -85,6 +86,7 @@ export const tuningsApi = createApiInstance(TuningsApi)
 export const userInfoApi = createApiInstance(UserInfoApi)
 export const firmwaresApi = createApiInstance(FirmwaresApi)
 export const fixpacksApi = createApiInstance(FixpacksApi)
+export const fqdnApi = createApiInstance(FQDNApi)
 
 if (import.meta.env.DEV) {
   cosApi.interceptors.request.use(devAccessTokenRequestInterceptor)

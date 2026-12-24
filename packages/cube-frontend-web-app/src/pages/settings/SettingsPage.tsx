@@ -7,6 +7,7 @@ import { usePolling } from '@cube-frontend/web-app/hooks/usePolling'
 import { shouldDisplayLoading } from '@cube-frontend/web-app/utils/loadingDisplay'
 import { useContext } from 'react'
 import { EmailSettings } from './_components/email/EmailSettings'
+import { FqdnSettings } from './_components/fqdn/FqdnSettings'
 import { SlackChannels } from './_components/SlackChannels/SlackChannels'
 import { ManageContact } from './ManageContact'
 
@@ -38,6 +39,7 @@ export const SettingsPage = () => {
   return (
     <div className="flex flex-col gap-y-4">
       <ManageContact titlePrefixFromApi={settingsData?.titlePrefix} />
+      <FqdnSettings />
       <CosGeneralPanel>
         <SlackChannels
           isLoading={showLoading}
