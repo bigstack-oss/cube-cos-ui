@@ -43,8 +43,11 @@ export const useSyncSenderRows = (
    * Sync the status of rows that are still being updated.
    */
   const syncRowsStatus = useCallback((): void => {
+    // A failed poll leaves no senders: keep the rows until the next one.
+    if (!sendersFromApi) return
+
     const newStatusMap: Map<string, SettingStatus> = new Map(
-      sendersFromApi!.map((sender) => [computeMapKey(sender), sender.status]),
+      sendersFromApi.map((sender) => [computeMapKey(sender), sender.status]),
     )
 
     setRows((prev) => {
