@@ -137,6 +137,96 @@ export interface AddNodeDeviceResponse {
     'status': string;
 }
 /**
+ * The parts of Alertmanager\'s webhook message (version 4) the webhooks read.
+ * @export
+ * @interface AlertmanagerWebhookMessage
+ */
+export interface AlertmanagerWebhookMessage {
+    /**
+     * 
+     * @type {string}
+     * @memberof AlertmanagerWebhookMessage
+     */
+    'version'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AlertmanagerWebhookMessage
+     */
+    'status'?: AlertmanagerWebhookMessageStatusEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof AlertmanagerWebhookMessage
+     */
+    'receiver'?: string;
+    /**
+     * 
+     * @type {Array<AlertmanagerWebhookMessageAlertsInner>}
+     * @memberof AlertmanagerWebhookMessage
+     */
+    'alerts'?: Array<AlertmanagerWebhookMessageAlertsInner>;
+}
+
+export const AlertmanagerWebhookMessageStatusEnum = {
+    Firing: 'firing',
+    Resolved: 'resolved'
+} as const;
+
+export type AlertmanagerWebhookMessageStatusEnum = typeof AlertmanagerWebhookMessageStatusEnum[keyof typeof AlertmanagerWebhookMessageStatusEnum];
+
+/**
+ * 
+ * @export
+ * @interface AlertmanagerWebhookMessageAlertsInner
+ */
+export interface AlertmanagerWebhookMessageAlertsInner {
+    /**
+     * 
+     * @type {string}
+     * @memberof AlertmanagerWebhookMessageAlertsInner
+     */
+    'status'?: AlertmanagerWebhookMessageAlertsInnerStatusEnum;
+    /**
+     * The rule\'s labels; kind tells a threshold alert from an event alert, alert_type the record class
+     * @type {{ [key: string]: string; }}
+     * @memberof AlertmanagerWebhookMessageAlertsInner
+     */
+    'labels'?: { [key: string]: string; };
+    /**
+     * message, metadata and the tag_ annotations
+     * @type {{ [key: string]: string; }}
+     * @memberof AlertmanagerWebhookMessageAlertsInner
+     */
+    'annotations'?: { [key: string]: string; };
+    /**
+     * 
+     * @type {string}
+     * @memberof AlertmanagerWebhookMessageAlertsInner
+     */
+    'startsAt'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AlertmanagerWebhookMessageAlertsInner
+     */
+    'endsAt'?: string;
+    /**
+     * Identifies the alert by its labels
+     * @type {string}
+     * @memberof AlertmanagerWebhookMessageAlertsInner
+     */
+    'fingerprint'?: string;
+}
+
+export const AlertmanagerWebhookMessageAlertsInnerStatusEnum = {
+    Firing: 'firing',
+    Resolved: 'resolved'
+} as const;
+
+export type AlertmanagerWebhookMessageAlertsInnerStatusEnum = typeof AlertmanagerWebhookMessageAlertsInnerStatusEnum[keyof typeof AlertmanagerWebhookMessageAlertsInnerStatusEnum];
+
+/**
  * 
  * @export
  * @interface ApplyIntegrationStorageRequest
@@ -2480,7 +2570,7 @@ export interface EmailSenderResponse {
 
 
 /**
- * Transport encryption policy, matching bigstack-dependency-go pkg/email/v2: none stays plaintext even if the relay advertises STARTTLS, opportunistic upgrades to STARTTLS when advertised, mandatory fails unless the upgrade succeeds. A request that leaves it unset is treated as mandatory. Alert mail is sent by Kapacitor, which always upgrades to STARTTLS when the relay advertises it, so for alert mail the policy only decides whether the relay certificate is verified (mandatory) or not (none, opportunistic).
+ * Transport encryption policy, matching bigstack-dependency-go pkg/email/v2: none stays plaintext even if the relay advertises STARTTLS, opportunistic upgrades to STARTTLS when advertised, mandatory fails unless the upgrade succeeds. A request that leaves it unset is treated as mandatory. Alert mail, which Alertmanager sends, follows the same policy as the test email tryEmailSender sends: opportunistic accepts any relay certificate, and only mandatory verifies it.
  * @export
  * @enum {string}
  */
@@ -13178,6 +13268,81 @@ export interface RebootNode500Response {
 /**
  * 
  * @export
+ * @interface ReceiveAlertRecords400Response
+ */
+export interface ReceiveAlertRecords400Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof ReceiveAlertRecords400Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ReceiveAlertRecords400Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ReceiveAlertRecords400Response
+     */
+    'status'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface ReceiveAlertRecords403Response
+ */
+export interface ReceiveAlertRecords403Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof ReceiveAlertRecords403Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ReceiveAlertRecords403Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ReceiveAlertRecords403Response
+     */
+    'status'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface ReceiveAlertRecords503Response
+ */
+export interface ReceiveAlertRecords503Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof ReceiveAlertRecords503Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ReceiveAlertRecords503Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ReceiveAlertRecords503Response
+     */
+    'status'?: string;
+}
+/**
+ * 
+ * @export
  * @interface RemoveNodeDevice404Response
  */
 export interface RemoveNodeDevice404Response {
@@ -13724,6 +13889,31 @@ export interface RolloutDataCenterBySoftReboot500Response {
      * @memberof RolloutDataCenterBySoftReboot500Response
      */
     'status': string;
+}
+/**
+ * 
+ * @export
+ * @interface RunAlertExec400Response
+ */
+export interface RunAlertExec400Response {
+    /**
+     * 
+     * @type {number}
+     * @memberof RunAlertExec400Response
+     */
+    'code'?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof RunAlertExec400Response
+     */
+    'msg'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof RunAlertExec400Response
+     */
+    'status'?: string;
 }
 /**
  * 
@@ -18022,7 +18212,114 @@ export const EventsApiAxiosParamCreator = function (configuration?: Configuratio
             };
         },
         /**
-         * Takes events as InfluxDB 1.x\'s /write takes points, one event per line. A line\'s measurement names the event class: audit, health, system, host or instance. Its tags and fields become the event\'s fields, and its timestamp, read in the given precision, the event\'s time; a line without a timestamp gets the server\'s time. Each class keeps its events for the days its mongodb.events.<class>.ttl tuning sets.  The body is read as line protocol whatever its Content-Type, and may hold up to 8 MiB. A write with bad lines stores the good ones and answers 400.  Only the event ingest callers (hex_sdk, Logstash, Kapacitor) may call it, each with its own name and password, and only directly on the management network: a request carrying X-Forwarded-For, Forwarded or X-Forwarded-Proto, as one passed on by a proxy does, is refused.
+         * Alertmanager\'s webhook for the threshold alerts of the cluster\'s Prometheus rules. Each threshold alert becomes one event record, of the class its alert_type label names: its labels and its tag_ annotations become the record\'s tags, its message and metadata annotations the record\'s fields, and its start the record\'s time. Alertmanager sends a firing alert again every hour and once more when it resolves, and every control\'s Alertmanager may send it, so an alert is stored once per start. The new records then go back to Alertmanager as alerts, as the events Logstash writes do.  Only the alertmanager ingest caller may call it, with its name and password, and only directly on the management network, as POST /events.
+         * @summary Store the records of Alertmanager\'s threshold alerts
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {AlertmanagerWebhookMessage} alertmanagerWebhookMessage 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        receiveAlertRecords: async (dataCenter: string, alertmanagerWebhookMessage: AlertmanagerWebhookMessage, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dataCenter' is not null or undefined
+            assertParamExists('receiveAlertRecords', 'dataCenter', dataCenter)
+            // verify required parameter 'alertmanagerWebhookMessage' is not null or undefined
+            assertParamExists('receiveAlertRecords', 'alertmanagerWebhookMessage', alertmanagerWebhookMessage)
+            const localVarPath = `/api/v1/datacenters/{dataCenter}/events/alerts`
+                .replace(`{${"dataCenter"}}`, encodeURIComponent(String(dataCenter)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication IngestBasicAuth required
+            // http basic authentication required
+            setBasicAuthToObject(localVarRequestOptions, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(alertmanagerWebhookMessage, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Alertmanager\'s webhook for the exec responses of the alert triggers. For each firing event alert it runs `hex_sdk alert_resp_runner <name> <type>` with the alert on stdin, in the JSON Kapacitor\'s exec handler wrote, so the uploaded scripts and binaries read what they read before. The responses run in the background, four at a time and for up to 15 minutes each; the call answers once they are started.  Only the alertmanager ingest caller may call it, with its name and password, and only directly on the management network, as POST /events.
+         * @summary Run an alert trigger\'s exec response on Alertmanager\'s alerts
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {RunAlertExecTypeEnum} type Whether the response is an uploaded script or binary.
+         * @param {string} name The file name the response was uploaded under; a path is refused.
+         * @param {AlertmanagerWebhookMessage} alertmanagerWebhookMessage 
+         * @param {string} [prefix] The message prefix of the alert settings, which the alert\&#39;s message starts with in parentheses.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        runAlertExec: async (dataCenter: string, type: RunAlertExecTypeEnum, name: string, alertmanagerWebhookMessage: AlertmanagerWebhookMessage, prefix?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'dataCenter' is not null or undefined
+            assertParamExists('runAlertExec', 'dataCenter', dataCenter)
+            // verify required parameter 'type' is not null or undefined
+            assertParamExists('runAlertExec', 'type', type)
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('runAlertExec', 'name', name)
+            // verify required parameter 'alertmanagerWebhookMessage' is not null or undefined
+            assertParamExists('runAlertExec', 'alertmanagerWebhookMessage', alertmanagerWebhookMessage)
+            const localVarPath = `/api/v1/datacenters/{dataCenter}/events/alerts/exec`
+                .replace(`{${"dataCenter"}}`, encodeURIComponent(String(dataCenter)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication IngestBasicAuth required
+            // http basic authentication required
+            setBasicAuthToObject(localVarRequestOptions, configuration)
+
+            if (type !== undefined) {
+                localVarQueryParameter['type'] = type;
+            }
+
+            if (name !== undefined) {
+                localVarQueryParameter['name'] = name;
+            }
+
+            if (prefix !== undefined) {
+                localVarQueryParameter['prefix'] = prefix;
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(alertmanagerWebhookMessage, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Takes events as InfluxDB 1.x\'s /write takes points, one event per line. A line\'s measurement names the event class: audit, health, system, host or instance. Its tags and fields become the event\'s fields, and its timestamp, read in the given precision, the event\'s time; a line without a timestamp gets the server\'s time. Each class keeps its events for the days its mongodb.events.<class>.ttl tuning sets.  The body is read as line protocol whatever its Content-Type, and may hold up to 8 MiB. A write with bad lines stores the good ones and answers 400.  The system, host and instance events Logstash writes go on to Alertmanager as alerts when their severity is I, W, E or C, and notify by the cluster\'s alert settings.  Only the event ingest callers (hex_sdk, Logstash, Alertmanager) may call it, each with its own name and password, and only directly on the management network: a request carrying X-Forwarded-For, Forwarded or X-Forwarded-Proto, as one passed on by a proxy does, is refused.
          * @summary Write events in InfluxDB line protocol
          * @param {string} dataCenter The name of the data center to operate
          * @param {string} body 
@@ -18211,7 +18508,38 @@ export const EventsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Takes events as InfluxDB 1.x\'s /write takes points, one event per line. A line\'s measurement names the event class: audit, health, system, host or instance. Its tags and fields become the event\'s fields, and its timestamp, read in the given precision, the event\'s time; a line without a timestamp gets the server\'s time. Each class keeps its events for the days its mongodb.events.<class>.ttl tuning sets.  The body is read as line protocol whatever its Content-Type, and may hold up to 8 MiB. A write with bad lines stores the good ones and answers 400.  Only the event ingest callers (hex_sdk, Logstash, Kapacitor) may call it, each with its own name and password, and only directly on the management network: a request carrying X-Forwarded-For, Forwarded or X-Forwarded-Proto, as one passed on by a proxy does, is refused.
+         * Alertmanager\'s webhook for the threshold alerts of the cluster\'s Prometheus rules. Each threshold alert becomes one event record, of the class its alert_type label names: its labels and its tag_ annotations become the record\'s tags, its message and metadata annotations the record\'s fields, and its start the record\'s time. Alertmanager sends a firing alert again every hour and once more when it resolves, and every control\'s Alertmanager may send it, so an alert is stored once per start. The new records then go back to Alertmanager as alerts, as the events Logstash writes do.  Only the alertmanager ingest caller may call it, with its name and password, and only directly on the management network, as POST /events.
+         * @summary Store the records of Alertmanager\'s threshold alerts
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {AlertmanagerWebhookMessage} alertmanagerWebhookMessage 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async receiveAlertRecords(dataCenter: string, alertmanagerWebhookMessage: AlertmanagerWebhookMessage, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.receiveAlertRecords(dataCenter, alertmanagerWebhookMessage, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EventsApi.receiveAlertRecords']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Alertmanager\'s webhook for the exec responses of the alert triggers. For each firing event alert it runs `hex_sdk alert_resp_runner <name> <type>` with the alert on stdin, in the JSON Kapacitor\'s exec handler wrote, so the uploaded scripts and binaries read what they read before. The responses run in the background, four at a time and for up to 15 minutes each; the call answers once they are started.  Only the alertmanager ingest caller may call it, with its name and password, and only directly on the management network, as POST /events.
+         * @summary Run an alert trigger\'s exec response on Alertmanager\'s alerts
+         * @param {string} dataCenter The name of the data center to operate
+         * @param {RunAlertExecTypeEnum} type Whether the response is an uploaded script or binary.
+         * @param {string} name The file name the response was uploaded under; a path is refused.
+         * @param {AlertmanagerWebhookMessage} alertmanagerWebhookMessage 
+         * @param {string} [prefix] The message prefix of the alert settings, which the alert\&#39;s message starts with in parentheses.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async runAlertExec(dataCenter: string, type: RunAlertExecTypeEnum, name: string, alertmanagerWebhookMessage: AlertmanagerWebhookMessage, prefix?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.runAlertExec(dataCenter, type, name, alertmanagerWebhookMessage, prefix, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['EventsApi.runAlertExec']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Takes events as InfluxDB 1.x\'s /write takes points, one event per line. A line\'s measurement names the event class: audit, health, system, host or instance. Its tags and fields become the event\'s fields, and its timestamp, read in the given precision, the event\'s time; a line without a timestamp gets the server\'s time. Each class keeps its events for the days its mongodb.events.<class>.ttl tuning sets.  The body is read as line protocol whatever its Content-Type, and may hold up to 8 MiB. A write with bad lines stores the good ones and answers 400.  The system, host and instance events Logstash writes go on to Alertmanager as alerts when their severity is I, W, E or C, and notify by the cluster\'s alert settings.  Only the event ingest callers (hex_sdk, Logstash, Alertmanager) may call it, each with its own name and password, and only directly on the management network: a request carrying X-Forwarded-For, Forwarded or X-Forwarded-Proto, as one passed on by a proxy does, is refused.
          * @summary Write events in InfluxDB line protocol
          * @param {string} dataCenter The name of the data center to operate
          * @param {string} body 
@@ -18298,7 +18626,27 @@ export const EventsApiFactory = function (configuration?: Configuration, basePat
             return localVarFp.listEventRecords(requestParameters.dataCenter, requestParameters._class, requestParameters.limit, requestParameters.pcmd, requestParameters.component, requestParameters.category, options).then((request) => request(axios, basePath));
         },
         /**
-         * Takes events as InfluxDB 1.x\'s /write takes points, one event per line. A line\'s measurement names the event class: audit, health, system, host or instance. Its tags and fields become the event\'s fields, and its timestamp, read in the given precision, the event\'s time; a line without a timestamp gets the server\'s time. Each class keeps its events for the days its mongodb.events.<class>.ttl tuning sets.  The body is read as line protocol whatever its Content-Type, and may hold up to 8 MiB. A write with bad lines stores the good ones and answers 400.  Only the event ingest callers (hex_sdk, Logstash, Kapacitor) may call it, each with its own name and password, and only directly on the management network: a request carrying X-Forwarded-For, Forwarded or X-Forwarded-Proto, as one passed on by a proxy does, is refused.
+         * Alertmanager\'s webhook for the threshold alerts of the cluster\'s Prometheus rules. Each threshold alert becomes one event record, of the class its alert_type label names: its labels and its tag_ annotations become the record\'s tags, its message and metadata annotations the record\'s fields, and its start the record\'s time. Alertmanager sends a firing alert again every hour and once more when it resolves, and every control\'s Alertmanager may send it, so an alert is stored once per start. The new records then go back to Alertmanager as alerts, as the events Logstash writes do.  Only the alertmanager ingest caller may call it, with its name and password, and only directly on the management network, as POST /events.
+         * @summary Store the records of Alertmanager\'s threshold alerts
+         * @param {EventsApiReceiveAlertRecordsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        receiveAlertRecords(requestParameters: EventsApiReceiveAlertRecordsRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.receiveAlertRecords(requestParameters.dataCenter, requestParameters.alertmanagerWebhookMessage, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Alertmanager\'s webhook for the exec responses of the alert triggers. For each firing event alert it runs `hex_sdk alert_resp_runner <name> <type>` with the alert on stdin, in the JSON Kapacitor\'s exec handler wrote, so the uploaded scripts and binaries read what they read before. The responses run in the background, four at a time and for up to 15 minutes each; the call answers once they are started.  Only the alertmanager ingest caller may call it, with its name and password, and only directly on the management network, as POST /events.
+         * @summary Run an alert trigger\'s exec response on Alertmanager\'s alerts
+         * @param {EventsApiRunAlertExecRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        runAlertExec(requestParameters: EventsApiRunAlertExecRequest, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.runAlertExec(requestParameters.dataCenter, requestParameters.type, requestParameters.name, requestParameters.alertmanagerWebhookMessage, requestParameters.prefix, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Takes events as InfluxDB 1.x\'s /write takes points, one event per line. A line\'s measurement names the event class: audit, health, system, host or instance. Its tags and fields become the event\'s fields, and its timestamp, read in the given precision, the event\'s time; a line without a timestamp gets the server\'s time. Each class keeps its events for the days its mongodb.events.<class>.ttl tuning sets.  The body is read as line protocol whatever its Content-Type, and may hold up to 8 MiB. A write with bad lines stores the good ones and answers 400.  The system, host and instance events Logstash writes go on to Alertmanager as alerts when their severity is I, W, E or C, and notify by the cluster\'s alert settings.  Only the event ingest callers (hex_sdk, Logstash, Alertmanager) may call it, each with its own name and password, and only directly on the management network: a request carrying X-Forwarded-For, Forwarded or X-Forwarded-Proto, as one passed on by a proxy does, is refused.
          * @summary Write events in InfluxDB line protocol
          * @param {EventsApiWriteEventsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -18689,6 +19037,69 @@ export interface EventsApiListEventRecordsRequest {
 }
 
 /**
+ * Request parameters for receiveAlertRecords operation in EventsApi.
+ * @export
+ * @interface EventsApiReceiveAlertRecordsRequest
+ */
+export interface EventsApiReceiveAlertRecordsRequest {
+    /**
+     * The name of the data center to operate
+     * @type {string}
+     * @memberof EventsApiReceiveAlertRecords
+     */
+    readonly dataCenter: string
+
+    /**
+     * 
+     * @type {AlertmanagerWebhookMessage}
+     * @memberof EventsApiReceiveAlertRecords
+     */
+    readonly alertmanagerWebhookMessage: AlertmanagerWebhookMessage
+}
+
+/**
+ * Request parameters for runAlertExec operation in EventsApi.
+ * @export
+ * @interface EventsApiRunAlertExecRequest
+ */
+export interface EventsApiRunAlertExecRequest {
+    /**
+     * The name of the data center to operate
+     * @type {string}
+     * @memberof EventsApiRunAlertExec
+     */
+    readonly dataCenter: string
+
+    /**
+     * Whether the response is an uploaded script or binary.
+     * @type {'shell' | 'bin'}
+     * @memberof EventsApiRunAlertExec
+     */
+    readonly type: RunAlertExecTypeEnum
+
+    /**
+     * The file name the response was uploaded under; a path is refused.
+     * @type {string}
+     * @memberof EventsApiRunAlertExec
+     */
+    readonly name: string
+
+    /**
+     * 
+     * @type {AlertmanagerWebhookMessage}
+     * @memberof EventsApiRunAlertExec
+     */
+    readonly alertmanagerWebhookMessage: AlertmanagerWebhookMessage
+
+    /**
+     * The message prefix of the alert settings, which the alert\&#39;s message starts with in parentheses.
+     * @type {string}
+     * @memberof EventsApiRunAlertExec
+     */
+    readonly prefix?: string
+}
+
+/**
  * Request parameters for writeEvents operation in EventsApi.
  * @export
  * @interface EventsApiWriteEventsRequest
@@ -18810,7 +19221,31 @@ export class EventsApi extends BaseAPI {
     }
 
     /**
-     * Takes events as InfluxDB 1.x\'s /write takes points, one event per line. A line\'s measurement names the event class: audit, health, system, host or instance. Its tags and fields become the event\'s fields, and its timestamp, read in the given precision, the event\'s time; a line without a timestamp gets the server\'s time. Each class keeps its events for the days its mongodb.events.<class>.ttl tuning sets.  The body is read as line protocol whatever its Content-Type, and may hold up to 8 MiB. A write with bad lines stores the good ones and answers 400.  Only the event ingest callers (hex_sdk, Logstash, Kapacitor) may call it, each with its own name and password, and only directly on the management network: a request carrying X-Forwarded-For, Forwarded or X-Forwarded-Proto, as one passed on by a proxy does, is refused.
+     * Alertmanager\'s webhook for the threshold alerts of the cluster\'s Prometheus rules. Each threshold alert becomes one event record, of the class its alert_type label names: its labels and its tag_ annotations become the record\'s tags, its message and metadata annotations the record\'s fields, and its start the record\'s time. Alertmanager sends a firing alert again every hour and once more when it resolves, and every control\'s Alertmanager may send it, so an alert is stored once per start. The new records then go back to Alertmanager as alerts, as the events Logstash writes do.  Only the alertmanager ingest caller may call it, with its name and password, and only directly on the management network, as POST /events.
+     * @summary Store the records of Alertmanager\'s threshold alerts
+     * @param {EventsApiReceiveAlertRecordsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EventsApi
+     */
+    public receiveAlertRecords(requestParameters: EventsApiReceiveAlertRecordsRequest, options?: RawAxiosRequestConfig) {
+        return EventsApiFp(this.configuration).receiveAlertRecords(requestParameters.dataCenter, requestParameters.alertmanagerWebhookMessage, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Alertmanager\'s webhook for the exec responses of the alert triggers. For each firing event alert it runs `hex_sdk alert_resp_runner <name> <type>` with the alert on stdin, in the JSON Kapacitor\'s exec handler wrote, so the uploaded scripts and binaries read what they read before. The responses run in the background, four at a time and for up to 15 minutes each; the call answers once they are started.  Only the alertmanager ingest caller may call it, with its name and password, and only directly on the management network, as POST /events.
+     * @summary Run an alert trigger\'s exec response on Alertmanager\'s alerts
+     * @param {EventsApiRunAlertExecRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof EventsApi
+     */
+    public runAlertExec(requestParameters: EventsApiRunAlertExecRequest, options?: RawAxiosRequestConfig) {
+        return EventsApiFp(this.configuration).runAlertExec(requestParameters.dataCenter, requestParameters.type, requestParameters.name, requestParameters.alertmanagerWebhookMessage, requestParameters.prefix, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Takes events as InfluxDB 1.x\'s /write takes points, one event per line. A line\'s measurement names the event class: audit, health, system, host or instance. Its tags and fields become the event\'s fields, and its timestamp, read in the given precision, the event\'s time; a line without a timestamp gets the server\'s time. Each class keeps its events for the days its mongodb.events.<class>.ttl tuning sets.  The body is read as line protocol whatever its Content-Type, and may hold up to 8 MiB. A write with bad lines stores the good ones and answers 400.  The system, host and instance events Logstash writes go on to Alertmanager as alerts when their severity is I, W, E or C, and notify by the cluster\'s alert settings.  Only the event ingest callers (hex_sdk, Logstash, Alertmanager) may call it, each with its own name and password, and only directly on the management network: a request carrying X-Forwarded-For, Forwarded or X-Forwarded-Proto, as one passed on by a proxy does, is refused.
      * @summary Write events in InfluxDB line protocol
      * @param {EventsApiWriteEventsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -18896,6 +19331,14 @@ export const ListEventRecordsClassEnum = {
     System: 'system'
 } as const;
 export type ListEventRecordsClassEnum = typeof ListEventRecordsClassEnum[keyof typeof ListEventRecordsClassEnum];
+/**
+ * @export
+ */
+export const RunAlertExecTypeEnum = {
+    Shell: 'shell',
+    Bin: 'bin'
+} as const;
+export type RunAlertExecTypeEnum = typeof RunAlertExecTypeEnum[keyof typeof RunAlertExecTypeEnum];
 /**
  * @export
  */
@@ -23046,7 +23489,7 @@ export interface HealthApiGetHealthHistoryRequest {
 
     /**
      * The name of the module to retrieve health history. use GET /api/v1/datacenters/{dataCenter}/services/{serviceType} to get the module list.
-     * @type {'link' | 'clock' | 'dns' | 'bootstrap' | 'license' | 'advisor' | 'etcd' | 'nodelist' | 'hacluster' | 'rabbitmq' | 'mysql' | 'mongodb' | 'vip' | 'haproxy_ha' | 'ceph' | 'ceph_mon' | 'ceph_osd' | 'ceph_rgw' | 'ceph_mds' | 'ceph_mgr' | 'rbd_target' | 'fc_link' | 'haproxy' | 'httpd' | 'skyline' | 'api' | 'memcache' | 'k3s' | 'keycloak' | 'neutron' | 'nova' | 'cyborg' | 'ironic' | 'glance' | 'cinder' | 'manila' | 'swift' | 'heat' | 'octavia' | 'designate' | 'rancher' | 'masakari' | 'zookeeper' | 'kafka' | 'telegraf' | 'grafana' | 'lachesis' | 'filebeat' | 'auditbeat' | 'logstash' | 'opensearch' | 'opensearch-dashboards' | 'influxdb' | 'kapacitor'}
+     * @type {'link' | 'clock' | 'dns' | 'bootstrap' | 'license' | 'advisor' | 'etcd' | 'nodelist' | 'hacluster' | 'rabbitmq' | 'mysql' | 'mongodb' | 'vip' | 'haproxy_ha' | 'ceph' | 'ceph_mon' | 'ceph_osd' | 'ceph_rgw' | 'ceph_mds' | 'ceph_mgr' | 'rbd_target' | 'fc_link' | 'haproxy' | 'httpd' | 'skyline' | 'api' | 'memcache' | 'k3s' | 'keycloak' | 'neutron' | 'nova' | 'cyborg' | 'ironic' | 'glance' | 'cinder' | 'manila' | 'swift' | 'heat' | 'octavia' | 'designate' | 'rancher' | 'masakari' | 'zookeeper' | 'kafka' | 'telegraf' | 'grafana' | 'lachesis' | 'filebeat' | 'auditbeat' | 'logstash' | 'opensearch' | 'opensearch-dashboards' | 'influxdb' | 'alertmanager'}
      * @memberof HealthApiGetHealthHistory
      */
     readonly moduleType: GetHealthHistoryModuleTypeEnum
@@ -23200,7 +23643,7 @@ export interface HealthApiRepairModuleHealthRequest {
 
     /**
      * The name of the module to repair. use GET /api/v1/datacenters/{dataCenter}/services/{serviceType} to get the module list.
-     * @type {'link' | 'clock' | 'dns' | 'bootstrap' | 'license' | 'advisor' | 'etcd' | 'nodelist' | 'hacluster' | 'rabbitmq' | 'mysql' | 'mongodb' | 'vip' | 'haproxy_ha' | 'ceph' | 'ceph_mon' | 'ceph_osd' | 'ceph_rgw' | 'ceph_mds' | 'ceph_mgr' | 'rbd_target' | 'fc_link' | 'haproxy' | 'httpd' | 'skyline' | 'api' | 'memcache' | 'k3s' | 'keycloak' | 'neutron' | 'nova' | 'cyborg' | 'ironic' | 'glance' | 'cinder' | 'manila' | 'swift' | 'heat' | 'octavia' | 'designate' | 'rancher' | 'masakari' | 'zookeeper' | 'kafka' | 'telegraf' | 'grafana' | 'lachesis' | 'filebeat' | 'auditbeat' | 'logstash' | 'opensearch' | 'opensearch-dashboards' | 'influxdb' | 'kapacitor'}
+     * @type {'link' | 'clock' | 'dns' | 'bootstrap' | 'license' | 'advisor' | 'etcd' | 'nodelist' | 'hacluster' | 'rabbitmq' | 'mysql' | 'mongodb' | 'vip' | 'haproxy_ha' | 'ceph' | 'ceph_mon' | 'ceph_osd' | 'ceph_rgw' | 'ceph_mds' | 'ceph_mgr' | 'rbd_target' | 'fc_link' | 'haproxy' | 'httpd' | 'skyline' | 'api' | 'memcache' | 'k3s' | 'keycloak' | 'neutron' | 'nova' | 'cyborg' | 'ironic' | 'glance' | 'cinder' | 'manila' | 'swift' | 'heat' | 'octavia' | 'designate' | 'rancher' | 'masakari' | 'zookeeper' | 'kafka' | 'telegraf' | 'grafana' | 'lachesis' | 'filebeat' | 'auditbeat' | 'logstash' | 'opensearch' | 'opensearch-dashboards' | 'influxdb' | 'alertmanager'}
      * @memberof HealthApiRepairModuleHealth
      */
     readonly moduleType: RepairModuleHealthModuleTypeEnum
@@ -23365,7 +23808,7 @@ export const GetHealthHistoryModuleTypeEnum = {
     Opensearch: 'opensearch',
     OpensearchDashboards: 'opensearch-dashboards',
     Influxdb: 'influxdb',
-    Kapacitor: 'kapacitor'
+    Alertmanager: 'alertmanager'
 } as const;
 export type GetHealthHistoryModuleTypeEnum = typeof GetHealthHistoryModuleTypeEnum[keyof typeof GetHealthHistoryModuleTypeEnum];
 /**
@@ -23526,7 +23969,7 @@ export const RepairModuleHealthModuleTypeEnum = {
     Opensearch: 'opensearch',
     OpensearchDashboards: 'opensearch-dashboards',
     Influxdb: 'influxdb',
-    Kapacitor: 'kapacitor'
+    Alertmanager: 'alertmanager'
 } as const;
 export type RepairModuleHealthModuleTypeEnum = typeof RepairModuleHealthModuleTypeEnum[keyof typeof RepairModuleHealthModuleTypeEnum];
 
