@@ -59,8 +59,8 @@ export const TlsCell = (props: TlsCellProps) => {
           ))}
         </CosDropdown.Menu>
       </CosDropdown>
-      {/* Alert mail is sent by Kapacitor, which cannot honour every policy,
-          so say which part of the choice applies to it. */}
+      {/* Test and alert mail both follow the policy, but Opportunistic accepts
+          any certificate, so say that only Mandatory verifies it. */}
       <CosTooltip
         hoverContent={{
           message: t('settings.emailSender.tls.tooltip'),

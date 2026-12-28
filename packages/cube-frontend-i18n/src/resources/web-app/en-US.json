@@ -512,7 +512,7 @@
   "settings.emailSender.tls.none": "None",
   "settings.emailSender.tls.opportunistic": "Opportunistic",
   "settings.emailSender.tls.mandatory": "Mandatory",
-  "settings.emailSender.tls.tooltip": "Test emails follow this policy as chosen. Alert emails always switch to STARTTLS when the mail server offers it; Mandatory also verifies the server's certificate.",
+  "settings.emailSender.tls.tooltip": "Test and alert emails follow this policy as chosen. Opportunistic accepts any certificate from the mail server; only Mandatory verifies it.",
   "settings.emailSender.save": "Save",
   "settings.emailSender.verify": "Verify",
   "settings.emailSender.modal.title": "Send Test Email to Verify",

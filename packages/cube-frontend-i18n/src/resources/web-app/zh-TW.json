@@ -512,7 +512,7 @@
   "settings.emailSender.tls.none": "不加密",
   "settings.emailSender.tls.opportunistic": "可用時加密",
   "settings.emailSender.tls.mandatory": "強制加密",
-  "settings.emailSender.tls.tooltip": "測試信件會完全依照此設定。警示信件只要郵件伺服器提供 STARTTLS 就一律加密；選擇「強制加密」時還會驗證伺服器憑證。",
+  "settings.emailSender.tls.tooltip": "測試信件與警示信件都會完全依照此設定。「可用時加密」接受郵件伺服器的任何憑證，只有「強制加密」會驗證伺服器憑證。",
   "settings.emailSender.save": "儲存",
   "settings.emailSender.verify": "驗證",
   "settings.emailSender.modal.title": "傳送測試電子郵件以驗證",
