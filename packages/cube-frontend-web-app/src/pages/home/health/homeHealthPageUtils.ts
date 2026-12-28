@@ -102,7 +102,7 @@ const moduleNameLabelMap: Record<string, string> = {
   opensearch: 'OpenSearch',
   'opensearch-dashboards': 'OpenSearch Dashboards',
   influxdb: 'InfluxDB',
-  kapacitor: 'Kapacitor',
+  alertmanager: 'Alertmanager',
 }
 
 export const moduleNameToLabel = (name: string | undefined): string => {
