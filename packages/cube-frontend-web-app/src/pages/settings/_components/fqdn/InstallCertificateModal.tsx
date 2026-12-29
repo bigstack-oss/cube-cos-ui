@@ -46,6 +46,8 @@ export const InstallCertificateModal = (
   }
 
   const close = () => {
+    // The X, the backdrop and Esc all end here, and the install goes on.
+    if (isInstalling) return
     setFiles({})
     setErrorMessage(undefined)
     onCloseClick()
