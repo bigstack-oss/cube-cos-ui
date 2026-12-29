@@ -1,5 +1,6 @@
 import { PropsWithChildren } from 'react'
 import { I18nextProvider, useTranslation } from 'react-i18next'
+import { CubeUiLocaleProvider } from '@bigstack-oss/cube-ui'
 import { LocaleProvider } from '@cube-frontend/ui-library'
 import i18n from './i18n'
 import { SupportedLanguage } from './utils'
@@ -9,7 +10,9 @@ const UILibraryLocaleProvider = (props: PropsWithChildren) => {
 
   return (
     <LocaleProvider locale={i18n.language as SupportedLanguage}>
-      {props.children}
+      <CubeUiLocaleProvider locale={i18n.language as SupportedLanguage}>
+        {props.children}
+      </CubeUiLocaleProvider>
     </LocaleProvider>
   )
 }

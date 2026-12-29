@@ -9,6 +9,7 @@ import '@fontsource/noto-sans-tc/400.css'
 import '@fontsource/noto-sans-tc/500.css'
 import '@fontsource/noto-sans-tc/600.css'
 import '@fontsource/noto-sans-tc/800.css'
+import { CubeThemeProvider } from '@bigstack-oss/cube-ui'
 import { CosToastProvider } from '@cube-frontend/ui-library'
 import { I18nProvider } from './i18n/I18nProvider'
 import { DataCenterProvider } from './context/DataCenterProvider'
@@ -19,28 +20,31 @@ import { NotificationsContextProvider } from './context/NotificationsContextProv
 import { CosRoutes } from './CosRoutes'
 import Layout from './layout/Layout'
 
+import '@bigstack-oss/cube-ui/styles.css'
 import './App.css'
 import './tailwind.css'
 
 function App() {
   return (
-    <I18nProvider>
-      <DataCenterProvider>
-        <UserContextProvider>
-          <ApplicationIntegrationsContextProvider>
-            <CosTimeZoneProvider>
-              <CosToastProvider>
-                <NotificationsContextProvider>
-                  <Layout>
-                    <CosRoutes />
-                  </Layout>
-                </NotificationsContextProvider>
-              </CosToastProvider>
-            </CosTimeZoneProvider>
-          </ApplicationIntegrationsContextProvider>
-        </UserContextProvider>
-      </DataCenterProvider>
-    </I18nProvider>
+    <CubeThemeProvider theme="cubeCOS">
+      <I18nProvider>
+        <DataCenterProvider>
+          <UserContextProvider>
+            <ApplicationIntegrationsContextProvider>
+              <CosTimeZoneProvider>
+                <CosToastProvider>
+                  <NotificationsContextProvider>
+                    <Layout>
+                      <CosRoutes />
+                    </Layout>
+                  </NotificationsContextProvider>
+                </CosToastProvider>
+              </CosTimeZoneProvider>
+            </ApplicationIntegrationsContextProvider>
+          </UserContextProvider>
+        </DataCenterProvider>
+      </I18nProvider>
+    </CubeThemeProvider>
   )
 }
 
