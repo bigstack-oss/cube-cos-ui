@@ -7,6 +7,7 @@ import {
   getSwitchOutcome,
   getSwitchOutput,
   isCutOffWhileSwitching,
+  isSwitchRefused,
   isSwitchUnrecorded,
   SWITCH_RECORD_TIMEOUT,
 } from './fqdnUtils'
@@ -26,6 +27,10 @@ export type FqdnSwitchState =
     }
   | { phase: 'switched'; target: string }
   | { phase: 'failed'; target: string; message: string; output?: string }
+  /**
+   * cube-cos-api refused the switch before it changed anything.
+   */
+  | { phase: 'refused'; target: string; message: string }
   /**
    * The call was cut off and cube-cos-api never recorded the switch, so the call
    * most likely never reached it.
@@ -65,10 +70,15 @@ export const useFqdnSwitch = (status: FqdnStatus | undefined) => {
         })
         return
       }
+      const message = parseErrorMessage(error) ?? ''
+      if (isSwitchRefused(error)) {
+        setState({ phase: 'refused', target, message })
+        return
+      }
       setState({
         phase: 'failed',
         target,
-        message: parseErrorMessage(error) ?? '',
+        message,
         output: getSwitchOutput(error),
       })
     }

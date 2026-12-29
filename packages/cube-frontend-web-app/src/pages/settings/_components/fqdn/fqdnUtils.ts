@@ -46,6 +46,25 @@ export const suggestFqdn = (certificate: FqdnCertificate | undefined) => {
   return getDnsNames(certificate).find((name) => !name.startsWith('*.')) ?? ''
 }
 
+/**
+ * Trims and lowercases a name, as cube-cos-api does before it checks one.
+ */
+export const normalizeFqdn = (name: string) => name.trim().toLowerCase()
+
+// The pattern cube-cos-api checks a name with: at least two labels, the last one
+// starting with a letter, so an IP address does not pass for a name.
+const FQDN_PATTERN =
+  /^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$/
+
+const FQDN_MAX_LENGTH = 253
+
+/**
+ * Whether cube-cos-api would take `name`, already normalized, as an FQDN.
+ */
+export const isValidFqdn = (name: string) => {
+  return name.length <= FQDN_MAX_LENGTH && FQDN_PATTERN.test(name)
+}
+
 export const toWebUiUrl = (host: string) => `https://${host}/`
 
 export type SwitchProgress = {
@@ -137,6 +156,21 @@ export const isCutOffWhileSwitching = (error: unknown) => {
     status === HttpStatusCode.BadGateway ||
     status === HttpStatusCode.ServiceUnavailable ||
     status === HttpStatusCode.GatewayTimeout
+  )
+}
+
+/**
+ * cube-cos-api checks a set or reset before it changes anything, and answers 4xx
+ * when it refuses one. A switch that stops part way answers 500.
+ */
+export const isSwitchRefused = (error: unknown) => {
+  if (!isAxiosError(error) || !isCosApiResponse(error.response)) {
+    return false
+  }
+  const { status } = error.response
+  return (
+    status >= HttpStatusCode.BadRequest &&
+    status < HttpStatusCode.InternalServerError
   )
 }
 

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FqdnStatus } from '@cube-frontend/api'
 import { CosInput, CosModal } from '@cube-frontend/ui-library'
-import { suggestFqdn } from './fqdnUtils'
+import { isValidFqdn, normalizeFqdn, suggestFqdn } from './fqdnUtils'
 
 export type SwitchFqdnMode = 'set' | 'reset'
 
@@ -32,7 +32,8 @@ export const SwitchFqdnModal = (props: SwitchFqdnModalProps) => {
   }, [mode])
 
   const isSet = mode === 'set'
-  const target = isSet ? fqdn.trim() : ''
+  const target = isSet ? normalizeFqdn(fqdn) : ''
+  const isTargetValid = isValidFqdn(target)
 
   const notices = isSet
     ? [
@@ -61,7 +62,7 @@ export const SwitchFqdnModal = (props: SwitchFqdnModalProps) => {
           ? t('settings.fqdn.setModal.confirm')
           : t('settings.fqdn.resetModal.confirm')
       }
-      actionButtonProps={{ disabled: isSet && !target }}
+      actionButtonProps={{ disabled: isSet && !isTargetValid }}
       onActionClick={() => onConfirm(target)}
       onCloseClick={onCloseClick}
     >
@@ -72,6 +73,11 @@ export const SwitchFqdnModal = (props: SwitchFqdnModalProps) => {
             placeholder="cos.example.com"
             value={fqdn}
             onChange={(e) => setFqdn(e.target.value)}
+            errorMessage={
+              target && !isTargetValid
+                ? t('settings.fqdn.setModal.invalid')
+                : undefined
+            }
           />
         )}
         <ul className="primary-body2 flex list-disc flex-col gap-y-2 pl-5 text-functional-text">

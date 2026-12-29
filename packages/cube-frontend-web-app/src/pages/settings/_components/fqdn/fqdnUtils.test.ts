@@ -16,6 +16,9 @@ import {
   isForbidden,
   isNodeRole,
   isSwitchComplete,
+  isSwitchRefused,
+  isValidFqdn,
+  normalizeFqdn,
   suggestFqdn,
 } from './fqdnUtils'
 
@@ -92,6 +95,54 @@ describe('suggestFqdn', () => {
   it('suggests nothing when the certificate has null names', () => {
     const certificate = { subject: 'CN=cos', dnsNames: null }
     expect(suggestFqdn(certificate as unknown as FqdnCertificate)).toBe('')
+  })
+})
+
+describe('isValidFqdn', () => {
+  it.each([
+    'cos.example.com',
+    ' COS.Example.com ',
+    'a-1.b2.example',
+    `${'a'.repeat(63)}.example.com`,
+  ])('takes %j', (name) => {
+    expect(isValidFqdn(normalizeFqdn(name))).toBe(true)
+  })
+
+  it.each([
+    '',
+    'cos',
+    'https://cos.example.com/',
+    'cos.example.com/',
+    'cos.example.com:443',
+    'cos example.com',
+    '*.example.com',
+    'cos..example.com',
+    'cos.example.com.',
+    '-cos.example.com',
+    'cos_1.example.com',
+    '10.32.150.120',
+    '::1',
+    `${'a'.repeat(64)}.example.com`,
+    `${'a.'.repeat(126)}com`,
+  ])('refuses %j', (name) => {
+    expect(isValidFqdn(normalizeFqdn(name))).toBe(false)
+  })
+})
+
+describe('isSwitchRefused', () => {
+  it.each([
+    { status: 400, want: true },
+    { status: 409, want: true },
+    { status: 500, want: false },
+  ])('is $want for a $status from cube-cos-api', ({ status, want }) => {
+    expect(isSwitchRefused(axiosError(status, cosBody(status, 'no')))).toBe(
+      want,
+    )
+  })
+
+  it('is false for an answer that is not from cube-cos-api', () => {
+    expect(isSwitchRefused(axiosError(404, '<html></html>'))).toBe(false)
+    expect(isSwitchRefused(axiosError())).toBe(false)
   })
 })
 

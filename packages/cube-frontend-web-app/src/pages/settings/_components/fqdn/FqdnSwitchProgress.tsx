@@ -76,6 +76,18 @@ export const FqdnSwitchProgress = (props: FqdnSwitchProgressProps) => {
     )
   }
 
+  if (state.phase === 'refused') {
+    return (
+      <CosInlineNotification
+        type="error"
+        title={t('settings.fqdn.progress.refused')}
+        onClose={onDismiss}
+      >
+        {state.message}
+      </CosInlineNotification>
+    )
+  }
+
   if (state.phase === 'unrecorded') {
     return (
       <CosInlineNotification
