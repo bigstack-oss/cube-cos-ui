@@ -7,23 +7,30 @@ import {
   getSwitchOutcome,
   getSwitchOutput,
   isCutOffWhileSwitching,
+  isSwitchUnrecorded,
+  SWITCH_RECORD_TIMEOUT,
 } from './fqdnUtils'
 
 export type FqdnSwitchState =
   | { phase: 'idle' }
   /**
-   * `isCutOff`: the call ended without an answer from cube-cos-api, so only the
-   * last switch that GET /fqdn records can tell how it ended. `previousId` is
-   * that record's id before this switch started.
+   * `cutOffAt`: when the call ended without an answer from cube-cos-api. From
+   * then on only the last switch that GET /fqdn records can tell how it ended.
+   * `previousId` is that record's id before this switch started.
    */
   | {
       phase: 'switching'
       target: string
-      isCutOff: boolean
+      cutOffAt: number | undefined
       previousId: string | undefined
     }
   | { phase: 'switched'; target: string }
   | { phase: 'failed'; target: string; message: string; output?: string }
+  /**
+   * The call was cut off and cube-cos-api never recorded the switch, so the call
+   * most likely never reached it.
+   */
+  | { phase: 'unrecorded'; target: string }
 
 /**
  * Runs a set (`target` an FQDN) or a reset (`target` ''), and follows it through
@@ -36,7 +43,7 @@ export const useFqdnSwitch = (status: FqdnStatus | undefined) => {
 
   const startSwitch = async (target: string) => {
     const previousId = status?.lastSwitch?.id
-    setState({ phase: 'switching', target, isCutOff: false, previousId })
+    setState({ phase: 'switching', target, cutOffAt: undefined, previousId })
 
     try {
       if (target) {
@@ -50,7 +57,12 @@ export const useFqdnSwitch = (status: FqdnStatus | undefined) => {
       setState({ phase: 'switched', target })
     } catch (error) {
       if (isCutOffWhileSwitching(error)) {
-        setState({ phase: 'switching', target, isCutOff: true, previousId })
+        setState({
+          phase: 'switching',
+          target,
+          cutOffAt: Date.now(),
+          previousId,
+        })
         return
       }
       setState({
@@ -64,9 +76,11 @@ export const useFqdnSwitch = (status: FqdnStatus | undefined) => {
 
   // Once the call is cut off, the switch is done when GET /fqdn records its end.
   // The nodes cannot tell: they switch before the cluster-wide steps run, and
-  // those can still fail. Before the cut, the call's own answer decides.
+  // those can still fail. Before the cut, the call's own answer decides. There is
+  // no limit on a recorded switch: it runs longer the more nodes there are, and
+  // cube-cos-api records it as failed if it stops part way.
   useEffect(() => {
-    if (state.phase !== 'switching' || !state.isCutOff || !status) {
+    if (state.phase !== 'switching' || !state.cutOffAt || !status) {
       return
     }
     const outcome = getSwitchOutcome(status, state.previousId)
@@ -79,6 +93,11 @@ export const useFqdnSwitch = (status: FqdnStatus | undefined) => {
         message: outcome.message,
         output: outcome.output,
       })
+    } else if (
+      isSwitchUnrecorded(status, state.previousId) &&
+      Date.now() - state.cutOffAt >= SWITCH_RECORD_TIMEOUT
+    ) {
+      setState({ phase: 'unrecorded', target: state.target })
     }
   }, [state, status])
 

@@ -574,6 +574,8 @@
   "settings.fqdn.progress.reset": "網頁介面已改由控制 VIP 提供",
   "settings.fqdn.progress.logInAgain": "單一登入可能還需要幾分鐘才會恢復，之後請從以下位址重新登入：",
   "settings.fqdn.progress.failed": "切換已停止",
+  "settings.fqdn.progress.unrecorded": "切換似乎尚未開始",
+  "settings.fqdn.progress.unrecordedHint": "連線中斷，且 cube-cos-api 沒有這次切換的紀錄。請先在控制節點上執行 {{command}} 查看狀態，再重試。",
   "events.tabs.events": "事件",
   "events.tabs.triggers": "事件觸發器",
   "events.tabs.chart": "圖表",

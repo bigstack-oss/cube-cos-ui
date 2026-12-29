@@ -93,6 +93,23 @@ export const getSwitchOutcome = (
 }
 
 /**
+ * How long after a cut-off call the page still waits for cube-cos-api to record
+ * the switch. It records one within seconds of the call, once its checks pass.
+ */
+export const SWITCH_RECORD_TIMEOUT = 60 * 1000
+
+/**
+ * Whether GET /fqdn still answers with the last switch from before this one. An
+ * answer without any, where there was one, only means the record was not read.
+ */
+export const isSwitchUnrecorded = (
+  status: FqdnStatus,
+  previousId: string | undefined,
+) => {
+  return status.lastSwitch?.id === previousId
+}
+
+/**
  * A set or reset runs for minutes. haproxy ends a call it has waited on for a
  * minute (504), and the switch restarts the services in front of cube-cos-api
  * (502, 503, or no answer at all), while the switch goes on on the node. Only an

@@ -76,6 +76,20 @@ export const FqdnSwitchProgress = (props: FqdnSwitchProgressProps) => {
     )
   }
 
+  if (state.phase === 'unrecorded') {
+    return (
+      <CosInlineNotification
+        type="warning"
+        title={t('settings.fqdn.progress.unrecorded')}
+        onClose={onDismiss}
+      >
+        {t('settings.fqdn.progress.unrecordedHint', {
+          command: FQDN_STATUS_COMMAND,
+        })}
+      </CosInlineNotification>
+    )
+  }
+
   return (
     <CosInlineNotification
       type="error"

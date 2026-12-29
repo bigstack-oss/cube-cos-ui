@@ -574,6 +574,8 @@
   "settings.fqdn.progress.reset": "The web UIs are served on the control VIP",
   "settings.fqdn.progress.logInAgain": "Single sign-on can take a few more minutes to come back. Then log in again at:",
   "settings.fqdn.progress.failed": "The switch stopped",
+  "settings.fqdn.progress.unrecorded": "The switch may not have started",
+  "settings.fqdn.progress.unrecordedHint": "The connection was lost, and cube-cos-api has no record of this switch. Check the status with {{command}} on a control node before you try again.",
   "events.tabs.events": "Events",
   "events.tabs.triggers": "Triggers",
   "events.tabs.chart": "Chart",
