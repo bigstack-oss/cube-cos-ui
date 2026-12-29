@@ -3,7 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { FqdnStatus } from '@cube-frontend/api'
 import { CosHyperlink, CosIconText } from '@cube-frontend/ui-library'
 import { formatLicenseDate } from '@cube-frontend/web-app/utils/date'
-import { getCertificateExpiryStatus, toWebUiUrl } from './fqdnUtils'
+import {
+  getCertificateExpiryStatus,
+  getDnsNames,
+  toWebUiUrl,
+} from './fqdnUtils'
 
 export type FqdnOverviewProps = {
   status: FqdnStatus
@@ -59,7 +63,7 @@ export const FqdnOverview = (props: FqdnOverviewProps) => {
       },
       {
         label: t('settings.fqdn.certificate.dnsNames'),
-        value: certificate.dnsNames.join(', '),
+        value: getDnsNames(certificate).join(', '),
       },
       {
         label: t('settings.fqdn.certificate.issuer'),

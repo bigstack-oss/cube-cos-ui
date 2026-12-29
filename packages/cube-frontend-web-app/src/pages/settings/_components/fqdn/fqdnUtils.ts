@@ -30,11 +30,20 @@ export const getCertificateExpiryStatus = (
 }
 
 /**
+ * The names a certificate covers. cube-cos-api would encode a missing list as
+ * null, whatever the type says.
+ */
+export const getDnsNames = (certificate: FqdnCertificate): string[] => {
+  return certificate.dnsNames ?? []
+}
+
+/**
  * The name a set most likely wants: the certificate's first name that is not a
  * wildcard.
  */
 export const suggestFqdn = (certificate: FqdnCertificate | undefined) => {
-  return certificate?.dnsNames.find((name) => !name.startsWith('*.')) ?? ''
+  if (!certificate) return ''
+  return getDnsNames(certificate).find((name) => !name.startsWith('*.')) ?? ''
 }
 
 export const toWebUiUrl = (host: string) => `https://${host}/`

@@ -1,4 +1,9 @@
-import { FqdnNode, FqdnStatus, FqdnSwitch } from '@cube-frontend/api'
+import {
+  FqdnCertificate,
+  FqdnNode,
+  FqdnStatus,
+  FqdnSwitch,
+} from '@cube-frontend/api'
 import { AxiosError, AxiosHeaders, AxiosResponse } from 'axios'
 import dayjs from 'dayjs'
 import { describe, expect, it } from 'vitest'
@@ -82,6 +87,11 @@ describe('suggestFqdn', () => {
 
   it('suggests nothing without a certificate', () => {
     expect(suggestFqdn(undefined)).toBe('')
+  })
+
+  it('suggests nothing when the certificate has null names', () => {
+    const certificate = { subject: 'CN=cos', dnsNames: null }
+    expect(suggestFqdn(certificate as unknown as FqdnCertificate)).toBe('')
   })
 })
 
