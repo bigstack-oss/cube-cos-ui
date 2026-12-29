@@ -24,10 +24,9 @@ import { isForbidden } from './fqdnUtils'
 import { InstallCertificateModal } from './InstallCertificateModal'
 import { SwitchFqdnModal, SwitchFqdnMode } from './SwitchFqdnModal'
 import { useFqdnSwitch } from './useFqdnSwitch'
+import { useRefreshAfterSwitch } from './useRefreshAfterSwitch'
 
 const STATUS_POLLING_INTERVAL = 5 * 1000
-// cube-cos-api restarts on every node a few seconds after a switch.
-const STATUS_REFRESH_DELAY = 10 * 1000
 
 export const FqdnSettings = () => {
   const { t } = useTranslation()
@@ -64,14 +63,7 @@ export const FqdnSettings = () => {
     }
   }, [isSwitching, startPolling, stopPolling])
 
-  const switchPhase = switchState.phase
-  useEffect(() => {
-    if (switchPhase !== 'switched' && switchPhase !== 'failed') return
-    const timeoutId = setTimeout(() => {
-      getStatus().catch(() => undefined)
-    }, STATUS_REFRESH_DELAY)
-    return () => clearTimeout(timeoutId)
-  }, [switchPhase, getStatus])
+  useRefreshAfterSwitch(switchState.phase, getStatus)
 
   const [isInstallModalOpen, setIsInstallModalOpen] = useState(false)
   const [installedCertificate, setInstalledCertificate] =
