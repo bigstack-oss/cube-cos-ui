@@ -1,7 +1,9 @@
 import { FunctionBarItem } from '@cube-frontend/ui-library'
-import LogoutIcon from '@cube-frontend/ui-library/icons/monochrome/logout.svg?react'
-import NotificationIcon from '@cube-frontend/ui-library/icons/monochrome/notification.svg?react'
-import NotificationClippedIcon from '@cube-frontend/ui-library/icons/monochrome/notification_clipped.svg?react'
+import {
+  MonochromeLogout,
+  MonochromeNotification,
+  MonochromeNotificationClipped,
+} from '@bigstack-oss/cube-ui/icons'
 import { Link, LinkProps } from 'react-router'
 import { logoutApi } from '../api/cosApi'
 import { UnreadNotificationDot } from '../components/UnreadNotificationDot'
@@ -15,7 +17,9 @@ export const useFunctionBarItems = (): FunctionBarItem[] => {
   const hasUnreadNotifications = useHasUnreadNotifications()
 
   const notification: FunctionBarItem<LinkProps> = {
-    Icon: hasUnreadNotifications ? NotificationClippedIcon : NotificationIcon,
+    Icon: hasUnreadNotifications
+      ? MonochromeNotificationClipped
+      : MonochromeNotification,
     hoverMessage: t('header.notifications'),
     container: {
       Component: Link,
@@ -32,7 +36,7 @@ export const useFunctionBarItems = (): FunctionBarItem[] => {
   }
 
   const logout: FunctionBarItem = {
-    Icon: LogoutIcon,
+    Icon: MonochromeLogout,
     hoverMessage: t('header.logout'),
     onClick: () => {
       logoutApi.logout()

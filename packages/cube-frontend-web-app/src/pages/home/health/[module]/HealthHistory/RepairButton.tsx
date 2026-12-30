@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { CosButton } from '@cube-frontend/ui-library'
+import { CubeButton } from '@bigstack-oss/cube-ui'
 import { ModuleMetadata } from '@cube-frontend/web-app/hooks/useServices/useServices'
 
 export type RepairButtonProps = {
@@ -17,8 +17,8 @@ export const RepairButton = (props: RepairButtonProps) => {
   if (!isRepairable) return null
 
   return (
-    <CosButton loading={isFixing} disabled={!module} onClick={onRepairClick}>
+    <CubeButton loading={isFixing} disabled={!module} onClick={onRepairClick}>
       {t('home.health.repair')}
-    </CosButton>
+    </CubeButton>
   )
 }

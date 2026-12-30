@@ -1,8 +1,11 @@
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CosButton, CosOverflowMenu } from '@cube-frontend/ui-library'
-import DeleteIcon from '@cube-frontend/ui-library/icons/monochrome/delete.svg?react'
-import OverflowMenuHorizontal from '@cube-frontend/ui-library/icons/monochrome/overflow_menu_horizontal.svg?react'
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import {
+  MonochromeDelete,
+  MonochromeOverflowMenuHorizontal,
+} from '@bigstack-oss/cube-ui/icons'
+import { CosOverflowMenu } from '@cube-frontend/ui-library'
 import {
   MODEL_UPLOAD_FILE_TYPE,
   StorageModelRow,
@@ -29,17 +32,18 @@ export const RowActions = (props: RowActionsProps) => {
 
   return (
     <div className="flex items-center justify-end gap-x-2">
-      <CosButton
+      <CubeButton
         type="ghost"
         usage="icon-only"
         size="md"
-        Icon={DeleteIcon}
+        Icon={MonochromeDelete}
+        aria-label={t('common.action.delete')}
         disabled={row.state.isProcessing}
         onClick={() => onRemove(row)}
       />
       <CosOverflowMenu
         triggerElement={
-          <OverflowMenuHorizontal className="icon-md cursor-pointer" />
+          <MonochromeOverflowMenuHorizontal className="icon-md cursor-pointer" />
         }
       >
         <CosOverflowMenu.Item

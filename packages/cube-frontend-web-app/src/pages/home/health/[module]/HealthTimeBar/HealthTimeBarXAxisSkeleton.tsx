@@ -1,4 +1,4 @@
-import { CosSkeleton } from '@cube-frontend/ui-library'
+import { CubeSkeleton } from '@bigstack-oss/cube-ui'
 import { range } from 'lodash'
 
 export const HealthTimeBarXAxisSkeleton = () => {
@@ -8,8 +8,8 @@ export const HealthTimeBarXAxisSkeleton = () => {
         <div key={index} className="flex flex-col items-center gap-y-0.5">
           <span className="h-1 w-px bg-functional-text" />
           <div className="flex flex-col items-center gap-y-0.5">
-            <CosSkeleton className="h-3 w-6" />
-            <CosSkeleton className="h-3 w-8" />
+            <CubeSkeleton className="h-3 w-6" />
+            <CubeSkeleton className="h-3 w-8" />
           </div>
         </div>
       ))}

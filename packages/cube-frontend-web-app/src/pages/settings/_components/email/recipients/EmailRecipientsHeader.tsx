@@ -1,11 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import {
-  CosButton,
-  CosTooltip,
-  CosTooltipInformation,
-} from '@cube-frontend/ui-library'
-import InformationCircleFilled from '@cube-frontend/ui-library/icons/monochrome/information_circle_filled.svg?react'
-import Plus from '@cube-frontend/ui-library/icons/monochrome/plus.svg?react'
+  CubeButton,
+  CubeTooltip,
+  CubeTooltipInformation,
+} from '@bigstack-oss/cube-ui'
+import {
+  MonochromeInformationCircleFilled,
+  MonochromePlus,
+} from '@bigstack-oss/cube-ui/icons'
 
 export type EmailRecipientsHeaderProps = {
   isCountLimitReached: boolean
@@ -18,7 +20,7 @@ export const EmailRecipientsHeader = (props: EmailRecipientsHeaderProps) => {
 
   const { t } = useTranslation()
 
-  const getAddButtonHoverInfo = (): CosTooltipInformation | undefined => {
+  const getAddButtonHoverInfo = (): CubeTooltipInformation | undefined => {
     if (!isCountLimitReached) {
       return undefined
     }
@@ -33,30 +35,30 @@ export const EmailRecipientsHeader = (props: EmailRecipientsHeaderProps) => {
         <p className="secondary-h5 text-functional-title">
           {t('settings.emailRecipients.title')}
         </p>
-        <CosTooltip
+        <CubeTooltip
           hoverContent={{
             message: t('settings.emailRecipients.title.tooltip', { count: 10 }),
           }}
         >
-          <InformationCircleFilled className="icon-md text-functional-border-divider" />
-        </CosTooltip>
+          <MonochromeInformationCircleFilled className="icon-md text-functional-border-divider" />
+        </CubeTooltip>
       </div>
-      <CosTooltip hoverContent={getAddButtonHoverInfo()}>
+      <CubeTooltip hoverContent={getAddButtonHoverInfo()}>
         {/* Wrap the button with a <span> because the hover event doesn't work
         when the button is disabled, but we still need it for the tooltip. */}
         <span>
-          <CosButton
+          <CubeButton
             type="secondary"
             usage="icon-left"
-            Icon={Plus}
+            Icon={MonochromePlus}
             size="sm"
             disabled={isCountLimitReached || isRowsLoading}
             onClick={onAddButtonClick}
           >
             {t('settings.emailRecipients.addEmailRecipient')}
-          </CosButton>
+          </CubeButton>
         </span>
-      </CosTooltip>
+      </CubeTooltip>
     </div>
   )
 }

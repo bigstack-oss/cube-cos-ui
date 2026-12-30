@@ -1,7 +1,7 @@
 import { PropsWithChildren } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ListTuningSpecResponseDataInnerLimitation } from '@cube-frontend/api'
-import { CosSkeleton } from '@cube-frontend/ui-library'
+import { CubeSkeleton } from '@bigstack-oss/cube-ui'
 import { formatLimitation } from './SelectKeyValue/formatLimitation'
 
 type SpecEntryProps = PropsWithChildren & {
@@ -25,7 +25,7 @@ export const SpecEntry = (props: SpecEntryProps) => {
 
   const { t } = useTranslation()
 
-  const skeleton = <CosSkeleton className="h-[38px] w-[170px]" />
+  const skeleton = <CubeSkeleton className="h-[38px] w-[170px]" />
 
   return (
     <div className="flex gap-x-4 px-4 py-3 text-functional-text">

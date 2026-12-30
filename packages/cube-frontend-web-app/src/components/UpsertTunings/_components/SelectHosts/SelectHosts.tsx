@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Node } from '@cube-frontend/api'
-import { CosButton, CosStroke } from '@cube-frontend/ui-library'
-import ChevronRight from '@cube-frontend/ui-library/icons/monochrome/chevron_right.svg?react'
+import { CubeButton, CubeStroke } from '@bigstack-oss/cube-ui'
+import { MonochromeChevronRight } from '@bigstack-oss/cube-ui/icons'
 import { HostWithRole, UpsertTuningsPayload } from '../../upsertTuningsUtils'
 import { SpecEntry } from '../SpecEntry'
 import { TuningsPreviousButton } from '../TuningsPreviousButton'
@@ -57,7 +57,7 @@ export const SelectHosts = (props: SelectHostsProps) => {
       >
         <p className="primary-body3 py-[9px]">{value!.toString()}</p>
       </SpecEntry>
-      <CosStroke type="dot" />
+      <CubeStroke type="dot" />
       <p className="primary-body3 text-functional-text">
         {t('maintenance.tunings.upsert.selectHostStepMessage')}
       </p>
@@ -76,17 +76,17 @@ export const SelectHosts = (props: SelectHostsProps) => {
         selectedHostNames={selectedHostNames}
         onChange={onChange}
       />
-      <CosStroke type="dot" />
+      <CubeStroke type="dot" />
       <div className="flex items-center gap-x-4">
         <TuningsPreviousButton />
-        <CosButton
+        <CubeButton
           usage="icon-right"
-          Icon={ChevronRight}
+          Icon={MonochromeChevronRight}
           disabled={!selectedHosts.length}
           onClick={onNextClick}
         >
           {t('maintenance.tunings.upsert.next')}
-        </CosButton>
+        </CubeButton>
       </div>
     </Board>
   )

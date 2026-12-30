@@ -1,5 +1,5 @@
 import { GetHealthsResponseDataServicesInner } from '@cube-frontend/api'
-import WarningFilled from '@cube-frontend/ui-library/icons/monochrome/warning_filled.svg?react'
+import { MonochromeWarningFilled } from '@bigstack-oss/cube-ui/icons'
 import { serviceNameToLabel } from '../../homeHealthPageUtils'
 
 export type NgServiceProps = {
@@ -24,7 +24,7 @@ export const NgService = (props: NgServiceProps) => {
       {/* Use an extra wrapper to align elements for the case where module
           text wraps to multiple lines. */}
       <div className="flex items-center gap-x-2">
-        <WarningFilled className="size-4 shrink-0 text-status-negative" />
+        <MonochromeWarningFilled className="size-4 shrink-0 text-status-negative" />
         <span className="primary-body3 font-semibold text-status-negative">
           {serviceNameToLabel(service.name)}
         </span>

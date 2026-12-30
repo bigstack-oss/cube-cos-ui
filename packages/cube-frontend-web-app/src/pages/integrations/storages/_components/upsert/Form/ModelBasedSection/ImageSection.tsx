@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { produce } from 'immer'
-import { CosCheckbox } from '@cube-frontend/ui-library'
+import { CubeCheckbox } from '@bigstack-oss/cube-ui'
 import { StorageForm } from '../../storageFormUtils'
 import { StorageFormState } from '../StorageDetailsForm'
 import { StorageFormSection } from '../StorageFormSection'
@@ -36,7 +36,7 @@ export const ImageSection = (props: ImageSectionProps) => {
   return (
     <StorageFormSection title={t('integrations.storages.upsert.imageSettings')}>
       <div className="flex gap-x-4">
-        <CosCheckbox
+        <CubeCheckbox
           color="primary"
           label="useMultipath"
           checked={imageSection.useMultipath}
@@ -46,7 +46,7 @@ export const ImageSection = (props: ImageSectionProps) => {
             handleImageFieldChange('useMultipath', e.target.checked)
           }
         />
-        <CosCheckbox
+        <CubeCheckbox
           color="primary"
           label="forceMultipath"
           checked={imageSection.forceMultipath}

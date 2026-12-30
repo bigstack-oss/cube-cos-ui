@@ -3,7 +3,7 @@ import {
   ListNodeDevicesResponseDataInnerOsdDaemonsInner,
   ListNodeDevicesResponseDataInnerOsdDaemonsInnerStatusCurrentEnum,
 } from '@cube-frontend/api'
-import { CosIconText, CosIconTextType } from '@cube-frontend/ui-library'
+import { CubeIconText, CubeIconTextType } from '@bigstack-oss/cube-ui'
 
 type DaemonsInfoProps = {
   daemons: ListNodeDevicesResponseDataInnerOsdDaemonsInner[]
@@ -11,7 +11,7 @@ type DaemonsInfoProps = {
 
 const iconTypeMap: Record<
   ListNodeDevicesResponseDataInnerOsdDaemonsInnerStatusCurrentEnum,
-  CosIconTextType
+  CubeIconTextType
 > = {
   up: 'positive',
   down: 'error',
@@ -31,9 +31,9 @@ export const DaemonsInfo = (props: DaemonsInfoProps) => {
           <span className="primary-body4 text-functional-text">
             {daemon.id}
           </span>
-          <CosIconText type={iconTypeMap[daemon.status.current]}>
+          <CubeIconText type={iconTypeMap[daemon.status.current]}>
             {t(`nodes.details.devices.osdStatus.${daemon.status.current}`)}
-          </CosIconText>
+          </CubeIconText>
         </div>
       ))}
     </div>

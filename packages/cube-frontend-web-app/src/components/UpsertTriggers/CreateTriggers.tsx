@@ -1,7 +1,7 @@
 import { ReactNode, useContext } from 'react'
 import { Navigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { CosStroke } from '@cube-frontend/ui-library'
+import { CubeStroke } from '@bigstack-oss/cube-ui'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -135,7 +135,7 @@ export const CreateTriggers = (props: CreateTriggersProps) => {
   return (
     <div className="flex flex-col gap-4">
       <UpsertTriggersSteps step={step} />
-      <CosStroke />
+      <CubeStroke />
       {renderContent()}
     </div>
   )

@@ -5,14 +5,12 @@ import {
   GetTriggerMaterialsResponseDataResponseSlacksInner,
   TriggerResponseScript,
 } from '@cube-frontend/api'
+import { CubeButton, CubeStroke } from '@bigstack-oss/cube-ui'
 import {
-  CosButton,
-  CosGeneralPanel,
-  CosStroke,
-  CosTableRow,
-} from '@cube-frontend/ui-library'
-import ChevronRight from '@cube-frontend/ui-library/icons/monochrome/chevron_right.svg?react'
-import AddSquare from '@cube-frontend/ui-library/icons/monochrome/add_square.svg?react'
+  MonochromeChevronRight,
+  MonochromeAddSquare,
+} from '@bigstack-oss/cube-ui/icons'
+import { CosGeneralPanel, CosTableRow } from '@cube-frontend/ui-library'
 import {
   isResponseValid,
   UpsertTriggersPayload,
@@ -148,49 +146,49 @@ export const SetResponse = (props: SetResponseProps) => {
         <div className="flex flex-col gap-y-6">
           <div className="flex flex-wrap items-center justify-between gap-x-4">
             <div className="flex flex-wrap items-center gap-x-4">
-              <CosButton
+              <CubeButton
                 type="ghost"
                 usage="icon-left"
-                Icon={AddSquare}
+                Icon={MonochromeAddSquare}
                 onClick={() => setIsSendNotificationOpen(true)}
               >
                 {t('events.triggers.upsert.sendNotification')}
-              </CosButton>
-              <CosButton
+              </CubeButton>
+              <CubeButton
                 type="ghost"
                 usage="icon-left"
-                Icon={AddSquare}
+                Icon={MonochromeAddSquare}
                 onClick={() => setIsPersonalizedScriptOpen(true)}
                 disabled={!!payload.script?.content || !!payload.script?.name}
               >
                 {t('events.triggers.upsert.personalizedScript')}
-              </CosButton>
+              </CubeButton>
             </div>
-            <CosButton
+            <CubeButton
               type="ghost"
               onClick={onResetClick}
               disabled={!isResponseChanged}
             >
               {t('events.triggers.upsert.reset')}
-            </CosButton>
+            </CubeButton>
           </div>
-          <CosStroke />
+          <CubeStroke />
           {renderNotificationStackCard()}
           {renderPersonalizedScriptStackCard()}
         </div>
       </CosGeneralPanel>
-      <CosStroke type="dot" />
+      <CubeStroke type="dot" />
       <div className="flex items-center gap-x-4">
         <TriggersPreviousButton />
-        <CosButton
+        <CubeButton
           className="self-start"
           usage="icon-right"
-          Icon={ChevronRight}
+          Icon={MonochromeChevronRight}
           disabled={!isValueValid}
           onClick={onNextClick}
         >
           {t('events.triggers.upsert.next')}
-        </CosButton>
+        </CubeButton>
       </div>
       <SendNotificationModal
         isLoading={isLoading}

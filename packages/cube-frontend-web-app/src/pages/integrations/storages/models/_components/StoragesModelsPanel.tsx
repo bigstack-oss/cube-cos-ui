@@ -1,10 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import {
-  CosButton,
-  CosGeneralPanel,
-  CosLoadingSpinner,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+import { CubeButton, CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel, GetCosBasicTable } from '@cube-frontend/ui-library'
 import { useStorageModelTable } from './StoragesModelsTable/useStorageModelTable'
 import { RowActions } from './StoragesModelsTable/RowActions'
 import { TableActions } from './StoragesModelsTable/TableActions'
@@ -35,7 +31,9 @@ export const StoragesModelsPanel = () => {
           {(vendor, row) => (
             <div className="flex items-center gap-x-2">
               <span className="whitespace-nowrap">{vendor}</span>
-              {row.state.isProcessing && <CosLoadingSpinner variant="dot120" />}
+              {row.state.isProcessing && (
+                <CubeLoadingSpinner variant="dot120" />
+              )}
             </div>
           )}
         </StorageModelsTable.Column>
@@ -48,13 +46,13 @@ export const StoragesModelsPanel = () => {
         </StorageModelsTable.Column>
         <StorageModelsTable.Column>
           {(_, row) => (
-            <CosButton
+            <CubeButton
               type="ghost"
               onClick={() => rowActions.view.openModal(row)}
               disabled={row.state.isProcessing}
             >
               {t('integrations.modelList.viewMore')}
-            </CosButton>
+            </CubeButton>
           )}
         </StorageModelsTable.Column>
         <StorageModelsTable.Column>

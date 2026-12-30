@@ -1,9 +1,9 @@
 import { MouseEventHandler, useRef } from 'react'
-import { CosButton, CosButtonProps } from '@cube-frontend/ui-library'
+import { CubeButton, CubeButtonProps } from '@bigstack-oss/cube-ui'
 import { UploadInput } from './UploadInput'
 import { MODEL_UPLOAD_FILE_TYPE } from '../../storagesModelsPageUtils'
 
-export type UploadButton = CosButtonProps & {
+export type UploadButton = CubeButtonProps & {
   accept?: string
   onFileSelect: (file: File) => void
 }
@@ -24,7 +24,7 @@ export const UploadButton = (props: UploadButton) => {
 
   return (
     <>
-      <CosButton {...buttonProps} onClick={handleClick} />
+      <CubeButton {...buttonProps} onClick={handleClick} />
       <UploadInput
         ref={inputRef}
         accept={MODEL_UPLOAD_FILE_TYPE}

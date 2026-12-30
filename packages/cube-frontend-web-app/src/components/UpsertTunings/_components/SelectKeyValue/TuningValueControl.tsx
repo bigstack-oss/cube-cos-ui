@@ -5,7 +5,8 @@ import {
   ListTuningSpecResponseDataInnerLimitation,
   TuningLimitationType,
 } from '@cube-frontend/api'
-import { CosRadioButton, CosTableInput } from '@cube-frontend/ui-library'
+import { CubeRadioButton } from '@bigstack-oss/cube-ui'
+import { CosTableInput } from '@cube-frontend/ui-library'
 
 type TuningValueControlProps = {
   limitation: ListTuningSpecResponseDataInnerLimitation
@@ -36,12 +37,12 @@ export const TuningValueControl = (props: TuningValueControlProps) => {
   const renderBoolControl = () => {
     return (
       <div className="mt-2 flex items-center gap-x-2">
-        <CosRadioButton
+        <CubeRadioButton
           label="True"
           checked={value === true}
           onChange={() => onChange(true)}
         />
-        <CosRadioButton
+        <CubeRadioButton
           label="False"
           checked={value === false}
           onChange={() => onChange(false)}

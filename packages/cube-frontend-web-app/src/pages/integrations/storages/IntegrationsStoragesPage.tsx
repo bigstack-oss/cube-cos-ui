@@ -2,18 +2,19 @@ import { useTranslation } from 'react-i18next'
 import dayjs from 'dayjs'
 import { upperFirst } from 'lodash'
 import {
-  CosButton,
-  CosGeneralPanel,
-  CosIconText,
-  CosLoadingSpinner,
-  CosTooltip,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+  CubeButton,
+  CubeIconText,
+  CubeLoadingSpinner,
+  CubeTooltip,
+} from '@bigstack-oss/cube-ui'
+import {
+  MonochromeCheckmarkCircleFill,
+  MonochromeCrossFill,
+} from '@bigstack-oss/cube-ui/icons'
+import { CosGeneralPanel, GetCosBasicTable } from '@cube-frontend/ui-library'
 import { StorageRowActions } from './_components/StorageRowActions'
 import { StorageTableActions } from './_components/StorageTableActions'
 import { useStorageTable } from './_components/useStorageTable'
-import CheckmarkCircleFill from '@cube-frontend/ui-library/icons/monochrome/checkmark_circle_fill.svg?react'
-import CrossFill from '@cube-frontend/ui-library/icons/monochrome/cross_fill.svg?react'
 import { DeleteConfirmModal } from './models/_components/DeleteConfirmModal'
 import { ProcessingType, StorageRow } from './storageUtils'
 
@@ -39,21 +40,21 @@ export const IntegrationsStoragesPage = () => {
       <div className="flex items-center gap-x-2">
         <span>{name}</span>
         {row.isDefault && (
-          <CosIconText type="primary">
+          <CubeIconText type="primary">
             {t('integrations.storages.default')}
-          </CosIconText>
+          </CubeIconText>
         )}
         {row.rowStates.showProcessing && !!row.rowStates.processingType && (
-          <CosTooltip
+          <CubeTooltip
             placement="top-left"
             hoverContent={{
               message: processingMessages[row.rowStates.processingType],
             }}
           >
             <div className="flex items-center justify-center">
-              <CosLoadingSpinner variant="dot120" />
+              <CubeLoadingSpinner variant="dot120" />
             </div>
-          </CosTooltip>
+          </CubeTooltip>
         )}
       </div>
     )
@@ -70,7 +71,7 @@ export const IntegrationsStoragesPage = () => {
     if (verifyStates.failed) {
       return (
         <div className="flex items-center gap-x-2 text-status-negative">
-          <CrossFill className="icon-md-sm" />
+          <MonochromeCrossFill className="icon-md-sm" />
           <span className="secondary-body3 font-semibold">
             {t('integrations.storages.failed')}
           </span>
@@ -81,14 +82,14 @@ export const IntegrationsStoragesPage = () => {
     if (row.isVerified) {
       return (
         <div className="flex items-center gap-x-2 text-status-positive">
-          <CheckmarkCircleFill className="icon-md-sm" />
+          <MonochromeCheckmarkCircleFill className="icon-md-sm" />
           <span>{t('integrations.storages.verified')}</span>
         </div>
       )
     }
 
     return (
-      <CosButton
+      <CubeButton
         type="secondary"
         size="md"
         usage="text-only"
@@ -97,7 +98,7 @@ export const IntegrationsStoragesPage = () => {
         onClick={() => rowActions.verify(row.name)}
       >
         {t('integrations.storages.verify')}
-      </CosButton>
+      </CubeButton>
     )
   }
 

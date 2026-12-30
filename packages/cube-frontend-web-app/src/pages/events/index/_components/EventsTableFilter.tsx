@@ -1,9 +1,9 @@
 import { isEmpty } from 'lodash'
-import XIcon from '@cube-frontend/ui-library/icons/monochrome/x.svg?react'
+import { CubeIconFrame } from '@bigstack-oss/cube-ui'
+import { MonochromeX } from '@bigstack-oss/cube-ui/icons'
 import { useEventsFilter } from '@cube-frontend/web-app/hooks/events/useEventsFilter'
 import {
   CosDatePicker,
-  CosIconFrame,
   CosSearchBarFilter,
   DatePickerDates,
   useDatePickerDisplayDates,
@@ -168,13 +168,13 @@ export const EventsTableFilter = (props: EventsTableFilterProps) => {
         {showAllFilterReset && (
           <>
             <div className="w-px self-stretch bg-functional-border-divider" />
-            <CosIconFrame
+            <CubeIconFrame
               className="cursor-pointer"
               size="md"
               onClick={onAllFilterReset}
             >
-              <XIcon className="icon-md-sm text-functional-text-light" />
-            </CosIconFrame>
+              <MonochromeX className="icon-md-sm text-functional-text-light" />
+            </CubeIconFrame>
           </>
         )}
       </div>

@@ -1,7 +1,7 @@
 import { range, unionBy } from 'lodash'
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CosCheckbox } from '@cube-frontend/ui-library'
+import { CubeCheckbox } from '@bigstack-oss/cube-ui'
 import { HostWithRole } from '../../upsertTuningsUtils'
 
 type HostListProps = {
@@ -46,7 +46,7 @@ export const HostList = (props: HostListProps) => {
     <div className="flex flex-wrap gap-x-6 gap-y-4 rounded-[5px] border border-functional-border-divider bg-grey-100 px-12 py-6">
       {isLoading ? (
         range(0, 21).map((index) => (
-          <CosCheckbox key={index} label="" isLoading={true} />
+          <CubeCheckbox key={index} label="" isLoading={true} />
         ))
       ) : !visibleHosts.length ? (
         <p className="primary-body2 text-functional-text-light">
@@ -54,13 +54,13 @@ export const HostList = (props: HostListProps) => {
         </p>
       ) : (
         <>
-          <CosCheckbox
+          <CubeCheckbox
             label={t('maintenance.tunings.upsert.selectAll')}
             checked={visibleHosts.length === selectedHostNames.size}
             onChange={onSelectAllChange}
           />
           {visibleHosts.map((host) => (
-            <CosCheckbox
+            <CubeCheckbox
               key={host.name}
               label={host.name}
               checked={selectedHostNames.has(host.name)}

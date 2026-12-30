@@ -3,11 +3,9 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { noop } from 'lodash'
 import { GetNodesResponseData } from '@cube-frontend/api'
+import { CubeHyperlink, CubeTag, CubeTooltip } from '@bigstack-oss/cube-ui'
 import {
-  CosHyperlink,
   CosResourceUsageBar,
-  CosTag,
-  CosTooltip,
   GetCosBatchActionTable,
 } from '@cube-frontend/ui-library'
 import { CopyButton } from '@cube-frontend/web-app/components/CopyButton'
@@ -49,9 +47,9 @@ export const NodeTable = (props: NodeTableProps) => {
               className="block w-fit"
               to={CosRoutesEnum.NODE_DETAIL_PAGE(hostname)}
             >
-              <CosHyperlink variant="text-only" onClick={noop}>
+              <CubeHyperlink variant="text-only" onClick={noop}>
                 {hostname}
-              </CosHyperlink>
+              </CubeHyperlink>
             </Link>
             {node.isVirtualIpOwner && <VipLabel />}
           </div>
@@ -67,17 +65,17 @@ export const NodeTable = (props: NodeTableProps) => {
         {(managementIP) => (
           <div className="flex items-center gap-x-1.5">
             <span className="w-[98px]">{managementIP}</span>
-            <CosTooltip clickContent={{ message: t('nodes.copied') }}>
+            <CubeTooltip clickContent={{ message: t('nodes.copied') }}>
               <CopyButton copyContent={managementIP} />
-            </CosTooltip>
+            </CubeTooltip>
           </div>
         )}
       </BatchActionNodeTable.Column>
       <BatchActionNodeTable.Column label={t('nodes.role')} property="role">
         {(role) => (
-          <CosTag color="blue" variant="filled">
+          <CubeTag color="color-3" variant="filled">
             {t(`common.node.roles.${role}`)}
-          </CosTag>
+          </CubeTag>
         )}
       </BatchActionNodeTable.Column>
       <BatchActionNodeTable.Column

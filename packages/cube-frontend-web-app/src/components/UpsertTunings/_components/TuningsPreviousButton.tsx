@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { CosButton } from '@cube-frontend/ui-library'
+import { CubeButton } from '@bigstack-oss/cube-ui'
 
 export const TuningsPreviousButton = () => {
   const { t } = useTranslation()
 
   return (
-    <CosButton
+    <CubeButton
       size="md"
       type="ghost"
       usage="text-only"
@@ -13,6 +13,6 @@ export const TuningsPreviousButton = () => {
       className="w-fit"
     >
       {t('maintenance.tunings.upsert.previous')}
-    </CosButton>
+    </CubeButton>
   )
 }

@@ -2,13 +2,9 @@ import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { produce } from 'immer'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
-import {
-  CosDropdown,
-  CosHyperlink,
-  CosInput,
-  CosTooltip,
-} from '@cube-frontend/ui-library'
-import InformationCircleFilled from '@cube-frontend/ui-library/icons/monochrome/information_circle_filled.svg?react'
+import { CubeHyperlink, CubeInput, CubeTooltip } from '@bigstack-oss/cube-ui'
+import { MonochromeInformationCircleFilled } from '@bigstack-oss/cube-ui/icons'
+import { CosDropdown } from '@cube-frontend/ui-library'
 import { UseVendorModel } from '../../../create/useVendorModel'
 import { StorageForm, StorageFormError } from '../storageFormUtils'
 import { StorageFormState } from './StorageDetailsForm'
@@ -55,10 +51,10 @@ export const CommonSection = (props: CommonSectionProps) => {
 
   return (
     <StorageFormSection>
-      <CosInput
+      <CubeInput
         label={t('integrations.storages.upsert.storageName')}
         tooltip={
-          <CosTooltip
+          <CubeTooltip
             hoverContent={{
               title: t('integrations.storages.upsert.storageName.tooltipTitle'),
               message: t(
@@ -67,8 +63,8 @@ export const CommonSection = (props: CommonSectionProps) => {
             }}
             placement="top-right"
           >
-            <InformationCircleFilled className="icon-md text-functional-border-divider" />
-          </CosTooltip>
+            <MonochromeInformationCircleFilled className="icon-md text-functional-border-divider" />
+          </CubeTooltip>
         }
         placeholder={t('integrations.storages.upsert.storageName')}
         value={storage.name}
@@ -105,7 +101,7 @@ export const CommonSection = (props: CommonSectionProps) => {
           </CosDropdown.Menu>
         </CosDropdown>
         {!formState.isInputLoading && (
-          <CosHyperlink
+          <CubeHyperlink
             variant="text-inline"
             onClick={() => {
               window.open(
@@ -115,7 +111,7 @@ export const CommonSection = (props: CommonSectionProps) => {
             }}
           >
             {t('integrations.storages.upsert.modelList')}
-          </CosHyperlink>
+          </CubeHyperlink>
         )}
       </div>
       <CosDropdown

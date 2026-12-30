@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isEmpty } from 'lodash'
-import { CosButton, CosSkeleton, CosStroke } from '@cube-frontend/ui-library'
-import AddSquare from '@cube-frontend/ui-library/icons/monochrome/add_square.svg?react'
+import { CubeButton, CubeSkeleton, CubeStroke } from '@bigstack-oss/cube-ui'
+import { MonochromeAddSquare } from '@bigstack-oss/cube-ui/icons'
 import { GetPredefinedEventsTypesEnum } from '@cube-frontend/api'
 import {
   EventCategory,
@@ -178,10 +178,10 @@ export const AttributePanel = (props: AttributePanelProps) => {
     if (isInitialDataLoading) {
       return (
         <div className="flex items-center gap-4">
-          <CosSkeleton className="h-[103px] w-full grow" />
+          <CubeSkeleton className="h-[103px] w-full grow" />
           <div className="flex items-center gap-2">
-            <CosSkeleton className="size-[34px]" />
-            <CosSkeleton className="size-[34px]" />
+            <CubeSkeleton className="size-[34px]" />
+            <CubeSkeleton className="size-[34px]" />
           </div>
         </div>
       )
@@ -202,10 +202,10 @@ export const AttributePanel = (props: AttributePanelProps) => {
   return (
     <div className="flex flex-col gap-y-4">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <CosButton
+        <CubeButton
           type="ghost"
           usage="icon-left"
-          Icon={AddSquare}
+          Icon={MonochromeAddSquare}
           onClick={onAddAttributeButtonClick}
           disabled={
             isInitialDataLoading ||
@@ -215,19 +215,19 @@ export const AttributePanel = (props: AttributePanelProps) => {
           }
         >
           {t('events.triggers.upsert.addAttributes.addAttributes')}
-        </CosButton>
+        </CubeButton>
 
         <div className="flex">
-          <CosButton
+          <CubeButton
             type="ghost"
             onClick={onResetClick}
             disabled={isInitialDataLoading || isBuiltIn || !isAttributeChanged}
           >
             {t('events.triggers.upsert.addAttributes.reset')}
-          </CosButton>
+          </CubeButton>
         </div>
       </div>
-      <CosStroke />
+      <CubeStroke />
       {renderStackCards()}
       {!!payload && (
         <AddAttributeModal

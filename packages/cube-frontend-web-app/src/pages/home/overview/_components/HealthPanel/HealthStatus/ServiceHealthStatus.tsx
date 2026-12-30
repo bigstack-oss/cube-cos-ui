@@ -1,7 +1,9 @@
 import { GetHealthsResponseDataServicesInner } from '@cube-frontend/api'
-import { CosLoadingSpinner } from '@cube-frontend/ui-library'
-import CheckmarkCircleFillIcon from '@cube-frontend/ui-library/icons/monochrome/checkmark_circle_fill.svg?react'
-import WarningFilledIcon from '@cube-frontend/ui-library/icons/monochrome/warning_filled.svg?react'
+import { CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
+import {
+  MonochromeCheckmarkCircleFill,
+  MonochromeWarningFilled,
+} from '@bigstack-oss/cube-ui/icons'
 import { serviceNameToLabel } from '@cube-frontend/web-app/pages/home/health/homeHealthPageUtils'
 
 type ServiceHealthStatusProps = {
@@ -14,11 +16,11 @@ export const ServiceHealthStatus = (props: ServiceHealthStatusProps) => {
   return (
     <div className="flex w-[150px] items-center gap-x-2 text-functional-text">
       {service.status.isFixing ? (
-        <CosLoadingSpinner variant="dot45" />
+        <CubeLoadingSpinner variant="dot45" />
       ) : service.status.current === 'ok' ? (
-        <CheckmarkCircleFillIcon className="icon-md text-status-positive" />
+        <MonochromeCheckmarkCircleFill className="icon-md text-status-positive" />
       ) : (
-        <WarningFilledIcon className="icon-md text-status-negative" />
+        <MonochromeWarningFilled className="icon-md text-status-negative" />
       )}
       <div
         className={

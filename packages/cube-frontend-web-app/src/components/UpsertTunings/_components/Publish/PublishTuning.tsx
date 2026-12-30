@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ListTuningSpecResponseDataInner } from '@cube-frontend/api'
-import { CosButton, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import {
   hostToPreviewRow,
   NonNullableUpsertTuningsPayload,
@@ -97,13 +98,13 @@ export const PublishTuning = (props: PublishTuningProps) => {
       )}
       <div className="flex items-center gap-x-4">
         <TuningsPreviousButton />
-        <CosButton
+        <CubeButton
           usage="text-only"
           loading={isLoading}
           onClick={onPublishClick}
         >
           {t('maintenance.tunings.upsert.publish')}
-        </CosButton>
+        </CubeButton>
       </div>
     </Board>
   )

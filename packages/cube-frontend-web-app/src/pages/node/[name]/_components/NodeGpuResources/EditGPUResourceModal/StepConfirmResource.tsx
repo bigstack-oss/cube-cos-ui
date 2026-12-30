@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import ChevronLeft from '@cube-frontend/ui-library/icons/monochrome/chevron_left.svg?react'
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import { MonochromeChevronLeft } from '@bigstack-oss/cube-ui/icons'
 import { GPUSupportResourceType } from '@cube-frontend/api'
-import { CosButton, CosInlineNotification } from '@cube-frontend/ui-library'
+import { CosInlineNotification } from '@cube-frontend/ui-library'
 import { ConfirmTable } from './tables/ConfirmTable'
 import { ConfirmTableData } from './editGPUResourceUtils'
 
@@ -34,15 +35,15 @@ export const StepConfirmResource = (props: StepConfirmResourceProps) => {
         </CosInlineNotification>
       )}
       <ConfirmTable confirmTableData={confirmTableData} />
-      <CosButton
+      <CubeButton
         type="ghost"
         size="md"
         usage="icon-left"
-        Icon={ChevronLeft}
+        Icon={MonochromeChevronLeft}
         onClick={onGoBackToEditClick}
       >
         {t('nodes.details.editGpuType.backToEdit')}
-      </CosButton>
+      </CubeButton>
     </div>
   )
 }

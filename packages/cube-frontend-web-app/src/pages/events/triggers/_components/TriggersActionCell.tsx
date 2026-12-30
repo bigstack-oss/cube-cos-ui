@@ -1,9 +1,8 @@
 import { Link } from 'react-router'
 import { cva } from 'class-variance-authority'
 import { twMerge } from 'tailwind-merge'
-import { CosTooltip } from '@cube-frontend/ui-library'
-import EditIcon from '@cube-frontend/ui-library/icons/monochrome/edit.svg?react'
-import DeleteIcon from '@cube-frontend/ui-library/icons/monochrome/delete.svg?react'
+import { CubeTooltip } from '@bigstack-oss/cube-ui'
+import { MonochromeEdit, MonochromeDelete } from '@bigstack-oss/cube-ui/icons'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import { TriggerRow } from '../utils'
 import { useTranslation } from 'react-i18next'
@@ -31,7 +30,9 @@ export const TriggersActionCell = (props: TriggersActionCellProps) => {
 
   const renderEditButton = () => {
     const iconElement = (
-      <EditIcon className={twMerge(button({ disabled: isRowProcessing }))} />
+      <MonochromeEdit
+        className={twMerge(button({ disabled: isRowProcessing }))}
+      />
     )
 
     if (isRowProcessing) return iconElement
@@ -46,17 +47,19 @@ export const TriggersActionCell = (props: TriggersActionCellProps) => {
   const renderDeleteButton = () => {
     const disabled = isBuiltIn || isRowProcessing
 
-    const deleteIcon = <DeleteIcon className={twMerge(button({ disabled }))} />
+    const deleteIcon = (
+      <MonochromeDelete className={twMerge(button({ disabled }))} />
+    )
 
     if (isBuiltIn)
       return (
-        <CosTooltip
+        <CubeTooltip
           hoverContent={{
             message: t('events.triggers.deleteTooltip.builtInCannotBeDeleted'),
           }}
         >
           {deleteIcon}
-        </CosTooltip>
+        </CubeTooltip>
       )
 
     return (

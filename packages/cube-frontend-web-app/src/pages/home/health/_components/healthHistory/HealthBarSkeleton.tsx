@@ -1,4 +1,5 @@
-import { CosSegmentedBarSkeleton, CosSkeleton } from '@cube-frontend/ui-library'
+import { CubeSkeleton } from '@bigstack-oss/cube-ui'
+import { CosSegmentedBarSkeleton } from '@cube-frontend/ui-library'
 import { range } from 'lodash'
 
 export const HealthBarSkeleton = () => {
@@ -7,7 +8,7 @@ export const HealthBarSkeleton = () => {
       <CosSegmentedBarSkeleton />
       <div className="flex items-center justify-between">
         {range(0, 5).map((index) => (
-          <CosSkeleton key={index} className="h-[26px] w-16" />
+          <CubeSkeleton key={index} className="h-[26px] w-16" />
         ))}
       </div>
     </div>

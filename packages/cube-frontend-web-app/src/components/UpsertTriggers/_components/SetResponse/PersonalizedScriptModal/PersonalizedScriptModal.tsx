@@ -4,14 +4,8 @@ import {
   GetTriggerMaterialsResponseDataResponseScriptType,
   TriggerResponseScript,
 } from '@cube-frontend/api'
-import {
-  CosButton,
-  CosHyperlink,
-  CosLogConsole,
-  CosModal,
-  CosStroke,
-  CosUpload,
-} from '@cube-frontend/ui-library'
+import { CubeButton, CubeHyperlink, CubeStroke } from '@bigstack-oss/cube-ui'
+import { CosLogConsole, CosModal, CosUpload } from '@cube-frontend/ui-library'
 import { UpsertTriggersPayload } from '../../../upsertTriggersUtils'
 import { useUploadScript } from './useUploadScript'
 
@@ -109,13 +103,13 @@ export const PersonalizedScriptModal = (
   }
 
   const hyperlink = (
-    <CosHyperlink
+    <CubeHyperlink
       variant="text-inline"
       href="https://bigstack-oss.github.io/bigstack-document/docs/knowledge-base/cubecos/custom-scripts-for-triggers#sample-script-and-enviornment-information"
       target="_blank"
     >
       {t('events.triggers.upsert.personalizedScript.viewExample')}
-    </CosHyperlink>
+    </CubeHyperlink>
   )
 
   const osHint = (
@@ -148,8 +142,8 @@ export const PersonalizedScriptModal = (
           {renderFilePath()}
           {!!errorMessage && <CosUpload.Error message={errorMessage} />}
         </CosUpload>
-        <CosStroke type="dot" />
-        <CosButton
+        <CubeStroke type="dot" />
+        <CubeButton
           size="lg"
           loading={isValidating}
           disabled={!scriptInfo}
@@ -157,7 +151,7 @@ export const PersonalizedScriptModal = (
           className="w-fit"
         >
           {t('events.triggers.upsert.personalizedScript.testRunning')}
-        </CosButton>
+        </CubeButton>
         {renderTestResult()}
       </div>
     </CosModal>

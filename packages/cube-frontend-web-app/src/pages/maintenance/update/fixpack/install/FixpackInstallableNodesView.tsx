@@ -4,11 +4,8 @@ import {
   FixpacksApiListFixpackUpdatableNodesRequest,
   ListFixpackUpdatableNodesResponseDataInner,
 } from '@cube-frontend/api'
-import {
-  CosCheckbox,
-  CosTableRow,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+import { CubeCheckbox } from '@bigstack-oss/cube-ui'
+import { CosTableRow, GetCosBasicTable } from '@cube-frontend/ui-library'
 import { fixpacksApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -93,7 +90,7 @@ export const FixpackInstallableNodesView = (
       <InstallableNodeTable isLoading={isLoading} rows={rows}>
         <InstallableNodeTable.Column fitContent={true}>
           {(_, row) => (
-            <CosCheckbox
+            <CubeCheckbox
               aria-label={row.name}
               checked={selectedNodes.includes(row.name)}
               disabled={row.installed}
@@ -127,7 +124,7 @@ export const FixpackInstallableNodesView = (
         />
       </InstallableNodeTable>
       {!fixpack.status.isRollbackable && (
-        <CosCheckbox
+        <CubeCheckbox
           labelClassName="max-w-none"
           label={t(
             'maintenance.update.fixpack.installModal.rollbackDisclaimer',

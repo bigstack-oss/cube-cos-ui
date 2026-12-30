@@ -1,4 +1,4 @@
-import { CosHyperlink } from '@cube-frontend/ui-library'
+import { CubeHyperlink } from '@bigstack-oss/cube-ui'
 import { joinHostNames, maxHostsDisplayCount } from './utils'
 
 export type HostPreviewTableCellProps = {
@@ -15,9 +15,9 @@ export const HostPreviewTableCell = (props: HostPreviewTableCellProps) => {
     return (
       <>
         {`${previewHosts},`}
-        <CosHyperlink variant="text-only" onClick={onShowAllClick}>
+        <CubeHyperlink variant="text-only" onClick={onShowAllClick}>
           [...]
-        </CosHyperlink>
+        </CubeHyperlink>
       </>
     )
   }

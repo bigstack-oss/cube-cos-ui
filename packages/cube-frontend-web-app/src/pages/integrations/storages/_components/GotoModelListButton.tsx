@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { CosButton } from '@cube-frontend/ui-library'
+import { CubeButton } from '@bigstack-oss/cube-ui'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 
 export const GotoModelListButton = () => {
@@ -8,9 +8,9 @@ export const GotoModelListButton = () => {
 
   return (
     <Link to={CosRoutesEnum.INTEGRATIONS_STORAGES_MODELS_PAGE}>
-      <CosButton type="secondary" usage="text-only" size="sm">
+      <CubeButton type="secondary" usage="text-only" size="sm">
         {t('integrations.storages.modelList')}
-      </CosButton>
+      </CubeButton>
     </Link>
   )
 }

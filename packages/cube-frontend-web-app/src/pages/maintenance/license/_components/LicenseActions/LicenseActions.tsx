@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CosButton } from '@cube-frontend/ui-library'
-import CheckIcon from '@cube-frontend/ui-library/icons/monochrome/checkmark.svg?react'
-import WarningFilledIcon from '@cube-frontend/ui-library/icons/monochrome/warning_filled.svg?react'
-import UploadIcon from '@cube-frontend/ui-library/icons/monochrome/upload.svg?react'
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import {
+  MonochromeCheckmark,
+  MonochromeWarningFilled,
+  MonochromeUpload,
+} from '@bigstack-oss/cube-ui/icons'
 import { HardwareSerialNumberModal } from './HardwareSerialNumberModal/HardwareSerialNumberModal'
 import { ImportLicenseModal } from './ImportLicenseModal/ImportLicenseModal'
 import { useImportLicense } from './useImportLicense'
@@ -41,18 +43,18 @@ export const LicenseActions = (props: LicenseActionsProps) => {
     <>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-x-4">
-          <CosButton
+          <CubeButton
             usage="icon-left"
             type="secondary"
-            Icon={UploadIcon}
+            Icon={MonochromeUpload}
             loading={isVerifyingLicenseFile}
             onClick={handleImportLicenseButtonClick}
           >
             {t('maintenance.license.importLicense')}
-          </CosButton>
+          </CubeButton>
           {showImportSuccessText && (
             <div className="flex items-center gap-x-2 text-status-positive-text">
-              <CheckIcon className="icon-lg" />
+              <MonochromeCheckmark className="icon-lg" />
               <span className="primary-body3">
                 {t('maintenance.license.importLicenseSuccessfully')}
               </span>
@@ -67,16 +69,16 @@ export const LicenseActions = (props: LicenseActionsProps) => {
           />
           {(verifyLicenseErrorState || importLicenseErrorState) && (
             <div className="flex gap-x-2">
-              <WarningFilledIcon className="icon-md-sm text-status-negative" />
+              <MonochromeWarningFilled className="icon-md-sm text-status-negative" />
               <span className="primary-body4 text-functional-text">
                 {t('maintenance.license.invalidFiles')}
               </span>
             </div>
           )}
         </div>
-        <CosButton onClick={() => setIsHardwareSerialModalOpen(true)}>
+        <CubeButton onClick={() => setIsHardwareSerialModalOpen(true)}>
           {t('maintenance.license.getHardwareSerials')}
-        </CosButton>
+        </CubeButton>
       </div>
       <HardwareSerialNumberModal
         isOpen={isHardwareSerialModalOpen}

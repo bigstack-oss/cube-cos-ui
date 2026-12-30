@@ -4,7 +4,7 @@ import {
   GrafanaApiGetGrafanaNetworkDevicesRequest,
   GrafanaApiGetGrafanaNetworksRequest,
 } from '@cube-frontend/api'
-import { CosButton } from '@cube-frontend/ui-library'
+import { CubeButton } from '@bigstack-oss/cube-ui'
 import { grafanaApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -30,13 +30,13 @@ export const ExtraInformationPanel = () => {
 
   const renderNetworkLink = () => {
     const buttonElement = (
-      <CosButton
+      <CubeButton
         size="sm"
         usage="text-only"
         loading={!networkGrafanaLinkResponse}
       >
         {t('home.chart.extraMonitor.network')}
-      </CosButton>
+      </CubeButton>
     )
 
     if (!networkGrafanaLinkResponse) {
@@ -59,13 +59,13 @@ export const ExtraInformationPanel = () => {
 
   const renderDeviceLink = () => {
     const buttonElement = (
-      <CosButton
+      <CubeButton
         size="sm"
         usage="text-only"
         loading={!deviceGrafanaLinkResponse}
       >
         {t('home.chart.extraMonitor.device')}
-      </CosButton>
+      </CubeButton>
     )
 
     if (!deviceGrafanaLinkResponse) {

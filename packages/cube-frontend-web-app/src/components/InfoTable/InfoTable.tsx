@@ -8,7 +8,7 @@ import {
   useMemo,
 } from 'react'
 import { twMerge } from 'tailwind-merge'
-import { CosLoadingSpinner } from '@cube-frontend/ui-library'
+import { CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
 import { InfoTableRow, isInfoTableColumn } from './_components/infoTableUtils'
 import {
   CreateInfoTableColumn,
@@ -54,7 +54,7 @@ const InfoTable = <Row extends InfoTableRow>(props: InfoTableProps<Row>) => {
     return (
       <div className="w-fit border border-functional-border-divider bg-primary-0 p-4">
         <div className="flex min-w-[400px] items-center justify-center">
-          <CosLoadingSpinner variant="dot120" className="size-4" />
+          <CubeLoadingSpinner variant="dot120" className="size-4" />
         </div>
       </div>
     )

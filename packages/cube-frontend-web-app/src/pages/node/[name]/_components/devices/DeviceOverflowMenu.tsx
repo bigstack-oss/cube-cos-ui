@@ -4,7 +4,7 @@ import {
   CosOverflowMenu,
   type CosOverflowMenuItemProps,
 } from '@cube-frontend/ui-library'
-import OverflowMenuHorizontal from '@cube-frontend/ui-library/icons/monochrome/overflow_menu_horizontal.svg?react'
+import { MonochromeOverflowMenuHorizontal } from '@bigstack-oss/cube-ui/icons'
 import { DeviceRow } from './nodeDevicesUtils'
 
 type DeviceOverflowMenuProps = {
@@ -81,7 +81,7 @@ export const DeviceOverflowMenu = (props: DeviceOverflowMenuProps) => {
   return (
     <CosOverflowMenu
       triggerElement={
-        <OverflowMenuHorizontal className="icon-md cursor-pointer" />
+        <MonochromeOverflowMenuHorizontal className="icon-md cursor-pointer" />
       }
     >
       {diskActions.map((itemProps) => (

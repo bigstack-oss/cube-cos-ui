@@ -1,12 +1,9 @@
 import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatHealthDetailTime } from '@cube-frontend/web-app/utils/date'
-import InformationCircle from '@cube-frontend/ui-library/icons/monochrome/information_circle.svg?react'
-import {
-  CosButton,
-  CosCollapsiblePanelLayout,
-  CosSkeleton,
-} from '@cube-frontend/ui-library'
+import { CubeButton, CubeSkeleton } from '@bigstack-oss/cube-ui'
+import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
+import { CosCollapsiblePanelLayout } from '@cube-frontend/ui-library'
 import { useOpenState } from '@cube-frontend/web-app/hooks/useOpenState/useOpenState'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
 import { useTimeRange } from '@cube-frontend/web-app/components/TimeRangeDropdown/useTimeRange'
@@ -112,7 +109,7 @@ export const HealthDetails = (props: HealthDetailsProps) => {
 
     return (
       <>
-        {!module && <CosSkeleton className="h-6 w-16" />}
+        {!module && <CubeSkeleton className="h-6 w-16" />}
         {isRepairable && (
           <RepairButton
             module={module}
@@ -135,11 +132,12 @@ export const HealthDetails = (props: HealthDetailsProps) => {
         topic={module && moduleNameToLabel(module.name)}
         leftSlot={renderHeaderLeftSlot()}
         customToggleButton={
-          <CosButton
+          <CubeButton
             className="rounded-full"
             type="ghost"
             usage="icon-only"
-            Icon={InformationCircle}
+            Icon={MonochromeInformationCircle}
+            aria-label={t('home.health.details')}
             disabled={!module}
           />
         }

@@ -1,11 +1,11 @@
 import { MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  CosButton,
-  CosTooltip,
-  CosTooltipInformation,
-} from '@cube-frontend/ui-library'
-import Trash from '@cube-frontend/ui-library/icons/monochrome/delete.svg?react'
+  CubeButton,
+  CubeTooltip,
+  CubeTooltipInformation,
+} from '@bigstack-oss/cube-ui'
+import { MonochromeDelete } from '@bigstack-oss/cube-ui/icons'
 import { RemoveActionState } from '../computeFixpacksActionState'
 
 type RemoveActionProps = {
@@ -23,7 +23,7 @@ export const RemoveAction = (props: RemoveActionProps) => {
 
   const { t } = useTranslation()
 
-  const getHoverTooltipContent = (): CosTooltipInformation | undefined => {
+  const getHoverTooltipContent = (): CubeTooltipInformation | undefined => {
     if (isBlockedByInstalling) {
       return {
         message: t(
@@ -66,14 +66,15 @@ export const RemoveAction = (props: RemoveActionProps) => {
   }
 
   return (
-    <CosTooltip hoverContent={getHoverTooltipContent()}>
+    <CubeTooltip hoverContent={getHoverTooltipContent()}>
       {/* Wrap the button with a <span> because the hover event doesn't work
       when the button is disabled. */}
       <span>
-        <CosButton
+        <CubeButton
           type="ghost"
           usage="icon-only"
-          Icon={Trash}
+          Icon={MonochromeDelete}
+          aria-label={t('common.action.delete')}
           disabled={
             isBlockedByInstalling ||
             isBlockedByRollingBack ||
@@ -83,6 +84,6 @@ export const RemoveAction = (props: RemoveActionProps) => {
           onClick={onClick}
         />
       </span>
-    </CosTooltip>
+    </CubeTooltip>
   )
 }

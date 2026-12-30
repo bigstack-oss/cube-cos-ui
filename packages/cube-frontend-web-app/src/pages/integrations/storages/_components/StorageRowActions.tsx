@@ -1,9 +1,12 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { CosButton, CosOverflowMenu } from '@cube-frontend/ui-library'
-import DeleteIcon from '@cube-frontend/ui-library/icons/monochrome/delete.svg?react'
-import EditIcon from '@cube-frontend/ui-library/icons/monochrome/edit.svg?react'
-import OverflowMenuHorizontal from '@cube-frontend/ui-library/icons/monochrome/overflow_menu_horizontal.svg?react'
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import {
+  MonochromeDelete,
+  MonochromeEdit,
+  MonochromeOverflowMenuHorizontal,
+} from '@bigstack-oss/cube-ui/icons'
+import { CosOverflowMenu } from '@cube-frontend/ui-library'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import { StorageRow } from '../storageUtils'
 import { UseStorageTable } from './useStorageTable'
@@ -29,21 +32,23 @@ export const StorageRowActions = (props: StorageRowActionsProps) => {
       <div className="flex items-center justify-end">
         {!editStatus.hidden && (
           <Link to={CosRoutesEnum.INTEGRATIONS_STORAGES_EDIT_PAGE(row.name)}>
-            <CosButton
+            <CubeButton
               type="ghost"
               usage="icon-only"
               size="md"
               disabled={editStatus.disabled}
-              Icon={EditIcon}
+              Icon={MonochromeEdit}
+              aria-label={t('common.action.edit')}
             />
           </Link>
         )}
         {!deleteStatus.hidden && (
-          <CosButton
+          <CubeButton
             type="ghost"
             usage="icon-only"
             size="md"
-            Icon={DeleteIcon}
+            Icon={MonochromeDelete}
+            aria-label={t('common.action.delete')}
             disabled={deleteStatus.disabled}
             loading={deleteStatus.loading}
             onClick={() => rowActions.delete.openConfirmModal(row.name)}
@@ -52,7 +57,7 @@ export const StorageRowActions = (props: StorageRowActionsProps) => {
       </div>
       <CosOverflowMenu
         triggerElement={
-          <OverflowMenuHorizontal className="icon-md cursor-pointer" />
+          <MonochromeOverflowMenuHorizontal className="icon-md cursor-pointer" />
         }
       >
         <CosOverflowMenu.Item

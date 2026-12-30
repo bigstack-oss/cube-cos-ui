@@ -1,4 +1,5 @@
-import { CosSkeleton, CosProgressBarChart } from '@cube-frontend/ui-library'
+import { CubeSkeleton } from '@bigstack-oss/cube-ui'
+import { CosProgressBarChart } from '@cube-frontend/ui-library'
 import { useTranslation } from 'react-i18next'
 
 type UsageMetricsItemProps = {
@@ -17,7 +18,7 @@ export const UsageMetricsItem = (props: UsageMetricsItemProps) => {
 
   const renderNodeCount = () => {
     if (nodeCount === undefined) return null
-    if (isLoading) return <CosSkeleton className="h-[18px] w-[48px]" />
+    if (isLoading) return <CubeSkeleton className="h-[18px] w-[48px]" />
 
     return (
       <span className="primary-body3 text-functional-text">{nodeCount}</span>

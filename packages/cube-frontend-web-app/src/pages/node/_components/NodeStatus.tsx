@@ -1,5 +1,5 @@
 import { NodeStatusEnum } from '@cube-frontend/api'
-import { CosStatus } from '@cube-frontend/ui-library'
+import { CubeStatus } from '@bigstack-oss/cube-ui'
 import { nodeStatusTranslationKeys } from '@cube-frontend/web-app/utils/node'
 import { useTranslation } from 'react-i18next'
 
@@ -13,6 +13,9 @@ export const NodeStatus = (props: NodeStatusProps) => {
   const { t } = useTranslation()
 
   return (
-    <CosStatus status={status} message={t(nodeStatusTranslationKeys[status])} />
+    <CubeStatus
+      status={status}
+      message={t(nodeStatusTranslationKeys[status])}
+    />
   )
 }

@@ -3,7 +3,7 @@ import {
   GPUResourceType,
   ListNodeGPUCardsResponseDataInnerAttachedInstancesInnerLinks,
 } from '@cube-frontend/api'
-import { CosHyperlink, CosTooltip } from '@cube-frontend/ui-library'
+import { CubeHyperlink, CubeTooltip } from '@bigstack-oss/cube-ui'
 import { noop } from 'lodash'
 import { ParseKeys } from 'i18next'
 import { getInstanceHistoryLinks } from './utils'
@@ -21,30 +21,35 @@ const InstanceHistoryLink = (props: InstanceHistoryLinkProps) => {
 
   if (href) {
     return (
-      <CosHyperlink size="sm" variant="text-inline" href={href} target="_blank">
+      <CubeHyperlink
+        size="sm"
+        variant="text-inline"
+        href={href}
+        target="_blank"
+      >
         {label}
-      </CosHyperlink>
+      </CubeHyperlink>
     )
   }
 
   return (
-    <CosTooltip
+    <CubeTooltip
       hoverContent={{ message: t(disabledReasonKey) }}
       placement="top-left"
     >
       {/* CosHyperlink drops the handlers CosTooltip injects, so the tooltip
           needs an element of its own to hang off. */}
       <span>
-        <CosHyperlink
+        <CubeHyperlink
           size="sm"
           variant="text-inline"
           disabled={true}
           onClick={noop}
         >
           {label}
-        </CosHyperlink>
+        </CubeHyperlink>
       </span>
-    </CosTooltip>
+    </CubeTooltip>
   )
 }
 

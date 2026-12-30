@@ -3,16 +3,18 @@ import { useTranslation } from 'react-i18next'
 import dayjs from 'dayjs'
 import { ListTuningResponseDataTuningsInnerStatus } from '@cube-frontend/api'
 import {
-  CosButton,
+  CubeButton,
+  CubeLoadingSpinner,
+  CubeStroke,
+} from '@bigstack-oss/cube-ui'
+import { MonochromePlus } from '@bigstack-oss/cube-ui/icons'
+import {
   CosGeneralPanel,
   CosInlineNotification,
-  CosLoadingSpinner,
   CosModal,
   CosPagination,
-  CosStroke,
   GetCosBasicTable,
 } from '@cube-frontend/ui-library'
-import Plus from '@cube-frontend/ui-library/icons/monochrome/plus.svg?react'
 import { HostListModal } from '@cube-frontend/web-app/components/HostPreviewTableCell/HostListModal'
 import { HostPreviewTableCell } from '@cube-frontend/web-app/components/HostPreviewTableCell/HostPreviewTableCell'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
@@ -89,9 +91,9 @@ export const MaintenanceTuningsPage = () => {
           className="self-start"
           to={CosRoutesEnum.MAINTENANCE_TUNINGS_CREATE_PAGE}
         >
-          <CosButton usage="icon-left" Icon={Plus}>
+          <CubeButton usage="icon-left" Icon={MonochromePlus}>
             {t('maintenance.tunings.createTuning')}
-          </CosButton>
+          </CubeButton>
         </Link>
         {operationErrors.map((error, index) => (
           <CosInlineNotification
@@ -102,7 +104,7 @@ export const MaintenanceTuningsPage = () => {
             {error.message}
           </CosInlineNotification>
         ))}
-        <CosStroke type="dot" />
+        <CubeStroke type="dot" />
         <TuningsFilter
           query={query}
           onKeywordChange={onKeywordChange}
@@ -122,7 +124,7 @@ export const MaintenanceTuningsPage = () => {
               <div className="flex gap-x-2">
                 <span>{name}</span>
                 {row.status.isUpdating && (
-                  <CosLoadingSpinner className="ml-2" variant="dot45" />
+                  <CubeLoadingSpinner className="ml-2" variant="dot45" />
                 )}
               </div>
             )}

@@ -1,10 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { HealthApiGetHealthsRequest } from '@cube-frontend/api'
-import {
-  CosButton,
-  CosGeneralPanel,
-  CosLoadingSpinner,
-} from '@cube-frontend/ui-library'
+import { CubeButton, CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { healthApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -79,7 +76,7 @@ export const HealthCheck = () => {
   }
 
   const healthCheckStatus = isLoadingHealth ? (
-    <CosLoadingSpinner variant="dot45" />
+    <CubeLoadingSpinner variant="dot45" />
   ) : (
     <HealthStatusBadge status={overallHealth.overall.status.current} />
   )
@@ -91,14 +88,14 @@ export const HealthCheck = () => {
     >
       <div className="flex flex-col gap-y-4">
         {renderNgServices()}
-        <CosButton
+        <CubeButton
           className="self-start"
           loading={overallHealth?.overall.status.isFixing || isCallingRepairApi}
           disabled={isLoadingHealth}
           onClick={onRepairClick}
         >
           {t('home.health.repair')}
-        </CosButton>
+        </CubeButton>
       </div>
     </CosGeneralPanel>
   )

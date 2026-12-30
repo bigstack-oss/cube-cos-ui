@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { CosButton } from '@cube-frontend/ui-library'
+import { CubeButton } from '@bigstack-oss/cube-ui'
 
 export const TriggersPreviousButton = () => {
   const { t } = useTranslation()
 
   return (
-    <CosButton
+    <CubeButton
       size="md"
       type="ghost"
       usage="text-only"
@@ -13,6 +13,6 @@ export const TriggersPreviousButton = () => {
       className="w-fit"
     >
       {t('events.triggers.upsert.previous')}
-    </CosButton>
+    </CubeButton>
   )
 }

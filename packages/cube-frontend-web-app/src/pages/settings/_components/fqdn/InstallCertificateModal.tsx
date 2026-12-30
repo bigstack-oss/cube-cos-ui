@@ -1,11 +1,8 @@
 import { ChangeEvent, useContext, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FqdnCertificate } from '@cube-frontend/api'
-import {
-  CosButton,
-  CosInlineNotification,
-  CosModal,
-} from '@cube-frontend/ui-library'
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import { CosInlineNotification, CosModal } from '@cube-frontend/ui-library'
 import { fqdnApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { parseErrorMessage } from '@cube-frontend/web-app/utils/errorMessage'
@@ -109,14 +106,14 @@ export const InstallCertificateModal = (
               {fieldLabels[field]}
             </span>
             <div className="flex items-center gap-x-3">
-              <CosButton
+              <CubeButton
                 type="secondary"
                 size="sm"
                 disabled={isInstalling}
                 onClick={() => inputRefs.current[field]?.click()}
               >
                 {t('settings.fqdn.installModal.chooseFile')}
-              </CosButton>
+              </CubeButton>
               <span className="primary-body2 truncate text-functional-text">
                 {files[field]?.name ?? t('settings.fqdn.installModal.noFile')}
               </span>

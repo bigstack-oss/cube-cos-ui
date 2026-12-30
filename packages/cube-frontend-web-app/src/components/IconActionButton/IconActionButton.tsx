@@ -1,8 +1,8 @@
 import {
-  CosLoadingSpinner,
-  CosTooltip,
+  CubeLoadingSpinner,
+  CubeTooltip,
   SvgComponent,
-} from '@cube-frontend/ui-library'
+} from '@bigstack-oss/cube-ui'
 import { cva } from 'class-variance-authority'
 
 type IconActionButtonProps = {
@@ -46,14 +46,14 @@ export const IconActionButton = (props: IconActionButtonProps) => {
   const iconElement = <Icon className={icon({ disabled })} onClick={onClick} />
 
   if (isLoading) {
-    return <CosLoadingSpinner variant="dot45" />
+    return <CubeLoadingSpinner variant="dot45" />
   }
 
   if (hoverMessage) {
     return (
-      <CosTooltip hoverContent={{ message: hoverMessage }}>
+      <CubeTooltip hoverContent={{ message: hoverMessage }}>
         {iconElement}
-      </CosTooltip>
+      </CubeTooltip>
     )
   }
 

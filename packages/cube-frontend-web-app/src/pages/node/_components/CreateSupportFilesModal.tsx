@@ -1,12 +1,8 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Node } from '@cube-frontend/api'
-import {
-  CosInput,
-  CosModal,
-  CosTag,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+import { CubeInput, CubeTag } from '@bigstack-oss/cube-ui'
+import { CosModal, GetCosBasicTable } from '@cube-frontend/ui-library'
 import { supportFilesApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
@@ -83,13 +79,13 @@ export const CreateSupportFilesModal = (
             property="role"
           >
             {(role) => (
-              <CosTag color="blue" variant="filled">
+              <CubeTag color="color-3" variant="filled">
                 {t(`common.node.roles.${role}`)}
-              </CosTag>
+              </CubeTag>
             )}
           </SelectedHostsTable.Column>
         </SelectedHostsTable>
-        <CosInput
+        <CubeInput
           label={t('nodes.createSupportFiles.addComments')}
           value={comments}
           onChange={(e) => onCommentsChange(e.target.value)}

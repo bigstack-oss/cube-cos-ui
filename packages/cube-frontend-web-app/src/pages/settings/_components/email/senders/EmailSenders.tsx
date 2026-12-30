@@ -1,10 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import {
-  CosIconText,
-  CosLoadingSpinner,
-  CosTableInput,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+import { CubeIconText, CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
+import { CosTableInput, GetCosBasicTable } from '@cube-frontend/ui-library'
 import { noop } from 'lodash'
 import { EmailSendersHeader } from './EmailSendersHeader'
 import { EmailSenderRow } from './emailSendersUtils'
@@ -78,12 +74,12 @@ export const EmailSenders = (props: EmailSendersProps) => {
                 <div className="flex items-center gap-2">
                   {from}
                   {!row.isNew && !row.accessVerified && (
-                    <CosIconText type="warning">
+                    <CubeIconText type="warning">
                       {t('settings.emailSender.unverified')}
-                    </CosIconText>
+                    </CubeIconText>
                   )}
                   {row.status.isUpdating && (
-                    <CosLoadingSpinner variant="dot120" />
+                    <CubeLoadingSpinner variant="dot120" />
                   )}
                 </div>
               )}

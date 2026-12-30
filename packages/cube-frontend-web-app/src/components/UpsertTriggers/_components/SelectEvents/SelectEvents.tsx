@@ -1,9 +1,6 @@
-import ChevronRight from '@cube-frontend/ui-library/icons/monochrome/chevron_right.svg?react'
-import {
-  CosButton,
-  CosCollapsiblePanelLayout,
-  CosStroke,
-} from '@cube-frontend/ui-library'
+import { CubeButton, CubeStroke } from '@bigstack-oss/cube-ui'
+import { MonochromeChevronRight } from '@bigstack-oss/cube-ui/icons'
+import { CosCollapsiblePanelLayout } from '@cube-frontend/ui-library'
 import {
   GetPredefinedEventFilterResponseDataInner,
   GetPredefinedEventsTypesEnum,
@@ -93,16 +90,16 @@ export const SelectEvents = (props: SelectEventsProps) => {
           />
         </CosCollapsiblePanelLayout.RightPanel>
       </CosCollapsiblePanelLayout>
-      <CosStroke type="dot" />
-      <CosButton
+      <CubeStroke type="dot" />
+      <CubeButton
         className="self-start"
         usage="icon-right"
-        Icon={ChevronRight}
+        Icon={MonochromeChevronRight}
         disabled={isInitialDataLoading || !isValueValid}
         onClick={onNextClick}
       >
         {t('events.triggers.upsert.next')}
-      </CosButton>
+      </CubeButton>
     </div>
   )
 }

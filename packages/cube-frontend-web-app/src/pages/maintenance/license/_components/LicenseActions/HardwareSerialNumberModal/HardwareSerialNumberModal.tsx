@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { twMerge } from 'tailwind-merge'
 import { CosModal } from '@cube-frontend/ui-library'
-import CheckIcon from '@cube-frontend/ui-library/icons/monochrome/checkmark.svg?react'
+import { MonochromeCheckmark } from '@bigstack-oss/cube-ui/icons'
 import { LicenseAttachmentFilters } from './LicenseAttachmentFilters'
 import { LicenseAttachmentTable } from './LicenseAttachmentTable'
 import { ProductDropdown } from './ProductDropdown'
@@ -60,7 +60,7 @@ export const HardwareSerialNumberModal = (
         showCopySuccess && (
           <div className="flex flex-1 items-center justify-end">
             <div className="flex items-center gap-x-1 text-status-positive-text">
-              <CheckIcon className="icon-md" />
+              <MonochromeCheckmark className="icon-md" />
               <span className="primary-body4">
                 {t(
                   'maintenance.license.hardwareSerialsModal.copiedToClipboard',

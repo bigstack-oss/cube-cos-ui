@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { CosButton } from '@cube-frontend/ui-library'
-import Edit from '@cube-frontend/ui-library/icons/monochrome/edit.svg?react'
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import { MonochromeEdit } from '@bigstack-oss/cube-ui/icons'
 import { IconActionButton } from '@cube-frontend/web-app/components/IconActionButton/IconActionButton'
 import { EmailSenderRow } from '../emailSendersUtils'
 
@@ -34,12 +34,12 @@ export const NonEditingActions = (props: NonEditingActionsProps) => {
   return (
     <div className="flex items-center justify-end gap-x-4">
       <IconActionButton
-        Icon={Edit}
+        Icon={MonochromeEdit}
         disabled={isUpdating || isVerifying}
         onClick={() => onEditClick(row.id)}
       />
       {!isNew && !accessVerified && (
-        <CosButton
+        <CubeButton
           type="secondary"
           size="sm"
           usage="text-only"
@@ -48,7 +48,7 @@ export const NonEditingActions = (props: NonEditingActionsProps) => {
           onClick={() => onVerifyClick(row.id)}
         >
           {t('settings.emailSender.verify')}
-        </CosButton>
+        </CubeButton>
       )}
     </div>
   )

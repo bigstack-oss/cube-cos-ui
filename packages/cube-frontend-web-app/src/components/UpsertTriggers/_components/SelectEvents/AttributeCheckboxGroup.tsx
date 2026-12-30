@@ -1,4 +1,4 @@
-import { CosCheckbox, CosCheckboxGrid } from '@cube-frontend/ui-library'
+import { CubeCheckbox } from '@bigstack-oss/cube-ui'
 import { upperFirst } from 'lodash'
 
 type AttributeCheckboxGroupProps<T extends string> = {
@@ -24,21 +24,21 @@ export const AttributeCheckboxGroup = <T extends string>(
 
   return (
     <div className="flex flex-col gap-y-6">
-      <CosCheckbox
+      <CubeCheckbox
         label={selectAllLabel}
         checked={isAllChecked}
         onChange={onAllAttributesChange}
       />
-      <CosCheckboxGrid direction="wrap" className="col-span-3">
+      <CubeCheckbox.Grid direction="wrap" className="col-span-3">
         {attributes.map((attribute) => (
-          <CosCheckbox
+          <CubeCheckbox
             key={attribute.value}
             label={upperFirst(attribute.label)}
             checked={selectedAttributes.includes(attribute.value)}
             onChange={() => onAttributesChange(attribute.value)}
           />
         ))}
-      </CosCheckboxGrid>
+      </CubeCheckbox.Grid>
     </div>
   )
 }

@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { CosIconText } from '@cube-frontend/ui-library'
+import { CubeIconText } from '@bigstack-oss/cube-ui'
 
 export const VipLabel = () => {
   const { t } = useTranslation()
 
-  return <CosIconText type="secondary">{t('nodes.vip')}</CosIconText>
+  return <CubeIconText type="secondary">{t('nodes.vip')}</CubeIconText>
 }

@@ -5,15 +5,16 @@ import {
   ListNodeDevicesResponseDataInnerStatusCurrentEnum,
 } from '@cube-frontend/api'
 import {
-  CosButton,
-  CosGeneralPanel,
-  CosLoadingSpinner,
-  CosStatus,
-  CosTableInput,
-} from '@cube-frontend/ui-library'
-import Edit from '@cube-frontend/ui-library/icons/monochrome/edit.svg?react'
-import WarningFilled from '@cube-frontend/ui-library/icons/monochrome/warning_filled.svg?react'
-import X from '@cube-frontend/ui-library/icons/monochrome/x.svg?react'
+  CubeButton,
+  CubeLoadingSpinner,
+  CubeStatus,
+} from '@bigstack-oss/cube-ui'
+import {
+  MonochromeEdit,
+  MonochromeWarningFilled,
+  MonochromeX,
+} from '@bigstack-oss/cube-ui/icons'
+import { CosGeneralPanel, CosTableInput } from '@cube-frontend/ui-library'
 import { toReadableSizeString } from '@cube-frontend/web-app/utils/byte'
 import { isEmpty } from 'lodash'
 import { twMerge } from 'tailwind-merge'
@@ -78,7 +79,7 @@ export const NodeDevices = (props: NodeDevicesProps) => {
           <span className="primary-body4 font-medium text-status-positive-text">
             {t('nodes.details.devices.canBeAdded')}
           </span>
-          <WarningFilled className="icon-md text-status-positive" />
+          <MonochromeWarningFilled className="icon-md text-status-positive" />
         </div>
       )
     }
@@ -131,10 +132,10 @@ export const NodeDevices = (props: NodeDevicesProps) => {
     return (
       <div className="flex items-center gap-x-2">
         {isProcessing ? (
-          <CosLoadingSpinner variant="dot120" />
+          <CubeLoadingSpinner variant="dot120" />
         ) : (
           <>
-            <CosButton
+            <CubeButton
               type="ghost"
               usage="text-only"
               loading={row.isSaving}
@@ -142,9 +143,9 @@ export const NodeDevices = (props: NodeDevicesProps) => {
               onClick={() => onSaveClick(row)}
             >
               {t('nodes.details.devices.save')}
-            </CosButton>
+            </CubeButton>
             {!row.isSaving && (
-              <X
+              <MonochromeX
                 className={twMerge(
                   'icon-md cursor-pointer text-functional-title',
                 )}
@@ -165,11 +166,11 @@ export const NodeDevices = (props: NodeDevicesProps) => {
     return (
       <div className="flex items-center gap-x-4">
         {isProcessing ? (
-          <CosLoadingSpinner variant="dot120" />
+          <CubeLoadingSpinner variant="dot120" />
         ) : (
           <>
             {canEdit && (
-              <Edit
+              <MonochromeEdit
                 className="icon-md cursor-pointer text-functional-text"
                 onClick={() => onEditClick(row)}
               />
@@ -283,7 +284,7 @@ export const NodeDevices = (props: NodeDevicesProps) => {
           property="status"
         >
           {(status) => (
-            <CosStatus
+            <CubeStatus
               status={status.current}
               message={deviceStatusTranslations[status.current]}
             />

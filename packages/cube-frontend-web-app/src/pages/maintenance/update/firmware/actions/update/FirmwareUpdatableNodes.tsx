@@ -1,7 +1,8 @@
 import { ChangeEventHandler, useContext, useMemo } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { FirmwaresApiListFirmwareUpdatableNodesRequest } from '@cube-frontend/api'
-import { CosCheckbox, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeCheckbox } from '@bigstack-oss/cube-ui'
+import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import { firmwaresApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -75,7 +76,7 @@ export const FirmwareUpdatableNodes = (props: FirmwareUpdatableNodesProps) => {
         </UpdatableNodeTable.Column>
       </UpdatableNodeTable>
       <div className="flex items-start gap-x-2">
-        <CosCheckbox
+        <CubeCheckbox
           containerClassName="items-start"
           label={t(
             'maintenance.update.firmware.updateModal.rollingUpdateCheckbox',

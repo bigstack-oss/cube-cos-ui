@@ -1,6 +1,6 @@
 import { GPUResourceType } from '@cube-frontend/api'
-import { CosTooltip } from '@cube-frontend/ui-library'
-import InformationCircle from '@cube-frontend/ui-library/icons/monochrome/information_circle.svg?react'
+import { CubeTooltip } from '@bigstack-oss/cube-ui'
+import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
 import { useTranslation } from 'react-i18next'
 import { getUnmeasurableReasonKey } from './utils'
 
@@ -21,12 +21,12 @@ export const UnmeasurableValue = (props: UnmeasurableValueProps) => {
   return (
     <div className="flex items-center gap-x-2 text-functional-text-light">
       <span>{t('nodes.details.gpuList.unmeasurable.label')}</span>
-      <CosTooltip
+      <CubeTooltip
         hoverContent={{ message: t(getUnmeasurableReasonKey(resourceType)) }}
         placement="top-left"
       >
-        <InformationCircle className="icon-md shrink-0" />
-      </CosTooltip>
+        <MonochromeInformationCircle className="icon-md shrink-0" />
+      </CubeTooltip>
     </div>
   )
 }
