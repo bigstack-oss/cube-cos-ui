@@ -1,4 +1,4 @@
-import { ItemsPerPage } from '@cube-frontend/ui-library'
+import { ItemsPerPage } from '@bigstack-oss/cube-ui'
 
 export const getItemsInView = <T>(
   items: T[],

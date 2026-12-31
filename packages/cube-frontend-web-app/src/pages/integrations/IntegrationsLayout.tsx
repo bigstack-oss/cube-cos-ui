@@ -1,6 +1,6 @@
 import { Link, Outlet, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { CosTabs } from '@cube-frontend/ui-library'
+import { CubeTabs } from '@bigstack-oss/cube-ui'
 import { links } from './links'
 
 export const IntegrationsLayout = () => {
@@ -10,18 +10,18 @@ export const IntegrationsLayout = () => {
 
   return (
     <div className="flex flex-col gap-y-4">
-      <CosTabs>
+      <CubeTabs>
         <Link to={links.application}>
-          <CosTabs.Tab isActive={location.pathname === links.application}>
+          <CubeTabs.Tab isActive={location.pathname === links.application}>
             {t('integrations.applications.title')}
-          </CosTabs.Tab>
+          </CubeTabs.Tab>
         </Link>
         <Link to={links.storage}>
-          <CosTabs.Tab isActive={location.pathname.startsWith(links.storage)}>
+          <CubeTabs.Tab isActive={location.pathname.startsWith(links.storage)}>
             {t('integrations.storages.title')}
-          </CosTabs.Tab>
+          </CubeTabs.Tab>
         </Link>
-      </CosTabs>
+      </CubeTabs>
       <Outlet />
     </div>
   )

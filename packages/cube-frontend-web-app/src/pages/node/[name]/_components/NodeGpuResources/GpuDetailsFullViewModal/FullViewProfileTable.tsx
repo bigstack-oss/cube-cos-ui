@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  GetCosBasicTable,
   ItemsPerPage,
-  CosPagination,
+  CubePagination,
   DEFAULT_ITEMS_PER_PAGE,
-} from '@cube-frontend/ui-library'
+} from '@bigstack-oss/cube-ui'
+import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import { toReadableSizeString } from '@cube-frontend/web-app/utils/byte'
 import { GPUProfileRow } from '../utils'
 import { getItemsInView } from './utils'
@@ -73,7 +73,7 @@ export const FullViewProfileTable = (props: FullViewProfileTableProps) => {
           label={t('nodes.details.profilesIdList.aliasName')}
         />
       </ProfileTable>
-      <CosPagination
+      <CubePagination
         totalItems={profiles.length}
         currentPage={currentPage}
         itemsPerPage={itemPerPage}

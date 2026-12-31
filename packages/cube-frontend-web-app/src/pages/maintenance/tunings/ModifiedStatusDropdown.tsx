@@ -1,4 +1,4 @@
-import { CosDropdown } from '@cube-frontend/ui-library'
+import { CubeDropdown } from '@bigstack-oss/cube-ui'
 import { modifiedOptions } from './tuningsUtils'
 import { useTranslation } from 'react-i18next'
 
@@ -18,7 +18,7 @@ export const ModifiedStatusDropdown = (props: ModifiedStatusDropdownProps) => {
   }
 
   return (
-    <CosDropdown
+    <CubeDropdown
       size="sm"
       type="checkbox"
       variant="withFilter"
@@ -26,17 +26,17 @@ export const ModifiedStatusDropdown = (props: ModifiedStatusDropdownProps) => {
       onAllCheckChange={onAllCheckChange}
       onClearSelection={onClearSelection}
     >
-      <CosDropdown.Trigger
+      <CubeDropdown.Trigger
         className="w-[168px]"
         placeholder={t('maintenance.tunings.modifyStatuses')}
       >
         {selectedModified.length
           ? t('maintenance.tunings.modifyStatuses')
           : undefined}
-      </CosDropdown.Trigger>
-      <CosDropdown.Menu>
+      </CubeDropdown.Trigger>
+      <CubeDropdown.Menu>
         {modifiedOptions.map((modified) => (
-          <CosDropdown.Item
+          <CubeDropdown.Item
             key={modified.toString()}
             item={modified}
             onClick={() => onItemClick(modified)}
@@ -44,9 +44,9 @@ export const ModifiedStatusDropdown = (props: ModifiedStatusDropdownProps) => {
             {modified
               ? t('maintenance.tunings.modifyStatus.modified')
               : t('maintenance.tunings.modifyStatus.unmodified')}
-          </CosDropdown.Item>
+          </CubeDropdown.Item>
         ))}
-      </CosDropdown.Menu>
-    </CosDropdown>
+      </CubeDropdown.Menu>
+    </CubeDropdown>
   )
 }

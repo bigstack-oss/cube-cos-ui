@@ -5,9 +5,9 @@ import {
   GetEventsTypeEnum,
 } from '@cube-frontend/api'
 import {
-  DatePickerDates,
+  CubeDatePickerDates,
   DEFAULT_ITEMS_PER_PAGE,
-} from '@cube-frontend/ui-library'
+} from '@bigstack-oss/cube-ui'
 import { paginationQuerySchema } from '@cube-frontend/web-app/utils/pagination'
 import { transformDate } from '@cube-frontend/web-app/utils/date'
 
@@ -170,7 +170,7 @@ export const queryToSearchParams = (query: EventsQuery): URLSearchParams => {
 }
 
 export const datesToRequestParams = (
-  dates: DatePickerDates,
+  dates: CubeDatePickerDates,
 ): Pick<EventsApiGetEventsRequest, 'start' | 'stop'> => {
   const { start: selectedStartDate, end: selectedEndDate } = dates
 

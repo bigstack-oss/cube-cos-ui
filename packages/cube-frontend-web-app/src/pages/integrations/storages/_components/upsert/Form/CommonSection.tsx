@@ -2,9 +2,13 @@ import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { produce } from 'immer'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
-import { CubeHyperlink, CubeInput, CubeTooltip } from '@bigstack-oss/cube-ui'
+import {
+  CubeHyperlink,
+  CubeInput,
+  CubeTooltip,
+  CubeDropdown,
+} from '@bigstack-oss/cube-ui'
 import { MonochromeInformationCircleFilled } from '@bigstack-oss/cube-ui/icons'
-import { CosDropdown } from '@cube-frontend/ui-library'
 import { UseVendorModel } from '../../../create/useVendorModel'
 import { StorageForm, StorageFormError } from '../storageFormUtils'
 import { StorageFormState } from './StorageDetailsForm'
@@ -74,7 +78,7 @@ export const CommonSection = (props: CommonSectionProps) => {
         onChange={(e) => updateStorageCommonField('name', e.target.value)}
       />
       <div className="flex items-center justify-between">
-        <CosDropdown
+        <CubeDropdown
           label={t('integrations.storages.upsert.vendor')}
           size="md"
           type="radio"
@@ -83,23 +87,23 @@ export const CommonSection = (props: CommonSectionProps) => {
           isLoading={formState.isInputLoading}
           disabled={formState.isInputDisabled || formState.isEdit}
         >
-          <CosDropdown.Trigger
+          <CubeDropdown.Trigger
             placeholder={t('integrations.storages.upsert.selectAnItem')}
           >
             {selectedVendor || t('integrations.storages.upsert.selectAnItem')}
-          </CosDropdown.Trigger>
-          <CosDropdown.Menu>
+          </CubeDropdown.Trigger>
+          <CubeDropdown.Menu>
             {vendorOptions.map((vendor) => (
-              <CosDropdown.Item
+              <CubeDropdown.Item
                 key={vendor}
                 item={vendor}
                 onClick={() => onVendorChange(vendor)}
               >
                 {vendor}
-              </CosDropdown.Item>
+              </CubeDropdown.Item>
             ))}
-          </CosDropdown.Menu>
-        </CosDropdown>
+          </CubeDropdown.Menu>
+        </CubeDropdown>
         {!formState.isInputLoading && (
           <CubeHyperlink
             variant="text-inline"
@@ -114,7 +118,7 @@ export const CommonSection = (props: CommonSectionProps) => {
           </CubeHyperlink>
         )}
       </div>
-      <CosDropdown
+      <CubeDropdown
         label={t('integrations.storages.upsert.name')}
         size="md"
         type="radio"
@@ -123,21 +127,21 @@ export const CommonSection = (props: CommonSectionProps) => {
         isLoading={formState.isInputLoading}
         disabled={formState.isInputDisabled || formState.isEdit}
       >
-        <CosDropdown.Trigger className="max-w-full">
+        <CubeDropdown.Trigger className="max-w-full">
           {selectedModelName}
-        </CosDropdown.Trigger>
-        <CosDropdown.Menu className="max-w-full">
+        </CubeDropdown.Trigger>
+        <CubeDropdown.Menu className="max-w-full">
           {modelOptions.map((item) => (
-            <CosDropdown.Item
+            <CubeDropdown.Item
               key={item.driver}
               item={item.driver}
               onClick={() => onModelNameChange(item.driver)}
             >
               {item.driver}
-            </CosDropdown.Item>
+            </CubeDropdown.Item>
           ))}
-        </CosDropdown.Menu>
-      </CosDropdown>
+        </CubeDropdown.Menu>
+      </CubeDropdown>
     </StorageFormSection>
   )
 }

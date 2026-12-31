@@ -1,11 +1,11 @@
 import { Dayjs } from 'dayjs'
-import { CubeIconFrame } from '@bigstack-oss/cube-ui'
-import { MonochromeX } from '@bigstack-oss/cube-ui/icons'
 import {
-  CosDatePicker,
-  CosSearchBarFilter,
-  useDatePickerDisplayDates,
-} from '@cube-frontend/ui-library'
+  CubeIconFrame,
+  CubeDatePicker,
+  CubeSearchBarFilter,
+  useCubeDatePickerDisplayDates,
+} from '@bigstack-oss/cube-ui'
+import { MonochromeX } from '@bigstack-oss/cube-ui/icons'
 import { RoleFilter } from '@cube-frontend/web-app/components/RoleFilter'
 import { NodeRole } from '@cube-frontend/api'
 
@@ -39,7 +39,7 @@ export const SupportFilesFilters = (props: SupportFilesFiltersProps) => {
     onChange,
     onCancel,
     onReset: onDisplayDatesReset,
-  } = useDatePickerDisplayDates({
+  } = useCubeDatePickerDisplayDates({
     initialStartDate: startDate,
     initialEndDate: endDate,
   })
@@ -74,7 +74,7 @@ export const SupportFilesFilters = (props: SupportFilesFiltersProps) => {
   return (
     <div className="flex items-center gap-x-3">
       <div className="flex items-center gap-x-2">
-        <CosSearchBarFilter
+        <CubeSearchBarFilter
           className="w-[320px]"
           value={keyword}
           onChange={(e) => handleSearchKeywordChange(e.target.value)}
@@ -84,7 +84,7 @@ export const SupportFilesFilters = (props: SupportFilesFiltersProps) => {
           selectedRoles={roles}
           handleRolesSelect={handleRolesSelect}
         />
-        <CosDatePicker
+        <CubeDatePicker
           displayDates={displayDates}
           onChange={onChange}
           onCancel={onCancel}

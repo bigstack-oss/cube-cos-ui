@@ -1,4 +1,4 @@
-import { CosUpload } from '@cube-frontend/ui-library'
+import { CubeUpload } from '@bigstack-oss/cube-ui'
 import { fileToBase64 } from '@cube-frontend/web-app/utils/file'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -44,15 +44,15 @@ export const ConfigFileUpload = (props: ConfigFileUploadProps) => {
   }
 
   return (
-    <CosUpload
+    <CubeUpload
       buttonText={buttonText}
       onFileChange={handleFieldChange}
       disabled={disabled}
     >
-      {errorMessage && <CosUpload.Error message={errorMessage} />}
+      {errorMessage && <CubeUpload.Error message={errorMessage} />}
       {fileName && (
-        <CosUpload.File onCancel={onCancel}>{fileName}</CosUpload.File>
+        <CubeUpload.File onCancel={onCancel}>{fileName}</CubeUpload.File>
       )}
-    </CosUpload>
+    </CubeUpload>
   )
 }

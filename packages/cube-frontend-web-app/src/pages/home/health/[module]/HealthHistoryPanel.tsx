@@ -1,5 +1,4 @@
-import { CubeStroke } from '@bigstack-oss/cube-ui'
-import { DEFAULT_ITEMS_PER_PAGE } from '@cube-frontend/ui-library'
+import { CubeStroke, DEFAULT_ITEMS_PER_PAGE } from '@bigstack-oss/cube-ui'
 import { GetModuleHealthHistoryResponseData } from '@cube-frontend/api'
 import { DateTimeRange } from '@cube-frontend/web-app/components/HealthSegmentedBar/BrushFilter'
 import { useDebounce } from '@cube-frontend/web-app/hooks/useDebounce'

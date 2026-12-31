@@ -1,5 +1,5 @@
 import { Node } from '@cube-frontend/api'
-import { CosSearchBarFilter } from '@cube-frontend/ui-library'
+import { CubeSearchBarFilter } from '@bigstack-oss/cube-ui'
 import { ChangeEvent } from 'react'
 import { HostDropdown } from './HostDropdown'
 import { ModifiedStatusDropdown } from './ModifiedStatusDropdown'
@@ -28,7 +28,7 @@ export const TuningsFilter = (props: TuningsFilterProps) => {
 
   return (
     <div className="flex items-center gap-x-2">
-      <CosSearchBarFilter
+      <CubeSearchBarFilter
         value={query.keyword}
         onChange={onKeywordChange}
         onInputClear={onKeywordClear}

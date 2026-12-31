@@ -7,13 +7,10 @@ import {
   CubeStroke,
   CubeInlineNotification,
   CubeModal,
+  CubePagination,
 } from '@bigstack-oss/cube-ui'
 import { MonochromePlus } from '@bigstack-oss/cube-ui/icons'
-import {
-  CosGeneralPanel,
-  CosPagination,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+import { CosGeneralPanel, GetCosBasicTable } from '@cube-frontend/ui-library'
 import { useOperationErrors } from '@cube-frontend/web-app/hooks/useOperationErrors/useOperationErrors'
 import { useTriggerRows } from './useTriggerRows'
 import { useListTriggerQuery } from './useListTriggerQuery'
@@ -118,7 +115,7 @@ export const EventsTriggersPage = () => {
             )}
           </TriggersTable.Column>
         </TriggersTable>
-        <CosPagination
+        <CubePagination
           totalItems={page?.totalItemCount ?? 0}
           currentPage={query.currentPage}
           itemsPerPage={query.itemsPerPage}

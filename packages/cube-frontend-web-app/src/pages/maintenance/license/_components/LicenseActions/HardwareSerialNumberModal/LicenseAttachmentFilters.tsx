@@ -1,7 +1,6 @@
 import { NodeRole, NodeLicenseCurrentStatus } from '@cube-frontend/api'
-import { CubeIconFrame } from '@bigstack-oss/cube-ui'
+import { CubeIconFrame, CubeSearchBarFilter } from '@bigstack-oss/cube-ui'
 import { MonochromeX } from '@bigstack-oss/cube-ui/icons'
-import { CosSearchBarFilter } from '@cube-frontend/ui-library'
 import { RoleFilter } from '@cube-frontend/web-app/components/RoleFilter'
 import { NodeLicenseStatusFilter } from './NodeLicenseStatusFilter'
 
@@ -52,7 +51,7 @@ export const LicenseAttachmentFilters = (
   return (
     <div className="flex items-center gap-x-3">
       <div className="flex items-center gap-x-2">
-        <CosSearchBarFilter
+        <CubeSearchBarFilter
           className="w-[320px]"
           value={searchKeyword}
           onChange={(e) => handleSearchKeywordChange(e.target.value)}

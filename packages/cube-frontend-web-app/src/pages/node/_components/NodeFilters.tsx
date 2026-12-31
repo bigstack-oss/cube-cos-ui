@@ -1,6 +1,5 @@
-import { CubeIconFrame } from '@bigstack-oss/cube-ui'
+import { CubeIconFrame, CubeSearchBarFilter } from '@bigstack-oss/cube-ui'
 import { MonochromeX } from '@bigstack-oss/cube-ui/icons'
-import { CosSearchBarFilter } from '@cube-frontend/ui-library'
 import { RoleFilter } from '@cube-frontend/web-app/components/RoleFilter'
 import { NodeRole } from '@cube-frontend/api'
 
@@ -31,7 +30,7 @@ export const NodeFilters = (props: NodeFiltersProps) => {
   return (
     <div className="flex items-center gap-x-3">
       <div className="flex items-center gap-x-2">
-        <CosSearchBarFilter
+        <CubeSearchBarFilter
           className="w-[320px]"
           value={keyword}
           onChange={(e) => handleKeywordChange(e.target.value)}

@@ -2,8 +2,8 @@ import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { uniqueId } from 'lodash'
 import { Node, NodesApiGetNodesRequest } from '@cube-frontend/api'
-import { CubeButton } from '@bigstack-oss/cube-ui'
-import { CosGeneralPanel, CosPagination } from '@cube-frontend/ui-library'
+import { CubeButton, CubePagination } from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { nodesApi } from '@cube-frontend/web-app/api/cosApi'
 import { useDebounce } from '@cube-frontend/web-app/hooks/useDebounce'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
@@ -118,7 +118,7 @@ export const NodeListPage = () => {
             showHeaderCheckbox={false}
             onCheckChange={handleRowCheckChange}
           />
-          <CosPagination
+          <CubePagination
             isLoading={isLoading}
             totalItems={nodesData?.page.totalItemCount ?? 0}
             currentPage={query.currentPage}

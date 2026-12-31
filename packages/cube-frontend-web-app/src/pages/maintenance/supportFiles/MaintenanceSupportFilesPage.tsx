@@ -2,13 +2,13 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { noop } from 'lodash'
 import { SupportFileSet } from '@cube-frontend/api'
-import { CubeHyperlink, CubeStroke } from '@bigstack-oss/cube-ui'
-import { MonochromeChevronRight } from '@bigstack-oss/cube-ui/icons'
 import {
-  CosGeneralPanel,
-  CosPagination,
-  CosTableRow,
-} from '@cube-frontend/ui-library'
+  CubeHyperlink,
+  CubeStroke,
+  CubePagination,
+} from '@bigstack-oss/cube-ui'
+import { MonochromeChevronRight } from '@bigstack-oss/cube-ui/icons'
+import { CosGeneralPanel, CosTableRow } from '@cube-frontend/ui-library'
 import { SupportFilesFilters } from './_components/SupportFilesFilters'
 import { DownloadSupportFilesModal } from './_components/DownloadSupportFilesModal'
 import { SupportFilesTable } from './_components/SupportFilesTable'
@@ -72,7 +72,7 @@ export const MaintenanceSupportFilesPage = () => {
                 onDeleteClick={deleteModal.open}
               />
             </div>
-            <CosPagination
+            <CubePagination
               isLoading={showLoading}
               totalItems={supportFilesData?.page.totalItemCount ?? 0}
               currentPage={query.currentPage}

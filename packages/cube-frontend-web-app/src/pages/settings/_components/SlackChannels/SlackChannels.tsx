@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { SlackChannelPostRequest } from '@cube-frontend/api'
-import { CubeModal } from '@bigstack-oss/cube-ui'
-import { CosTableInput, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeModal, CubeTableInput } from '@bigstack-oss/cube-ui'
+import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import { SlackChannelsHeader } from './SlackChannelsHeader'
 import { SlackChannelRow } from './slackChannelsUtils'
 import { ActionCell } from './tableCells/ActionCell'
@@ -62,7 +62,7 @@ export const SlackChannels = (props: SlackChannelsProps) => {
         >
           {(name, row) =>
             row.isEditing ? (
-              <CosTableInput
+              <CubeTableInput
                 className="w-32"
                 name="name"
                 placeholder={t('settings.slackChannels.name')}
@@ -82,7 +82,7 @@ export const SlackChannels = (props: SlackChannelsProps) => {
         >
           {(url, row) =>
             row.isEditing ? (
-              <CosTableInput
+              <CubeTableInput
                 name="url"
                 placeholder={t('settings.slackChannels.url')}
                 value={url}
@@ -101,7 +101,7 @@ export const SlackChannels = (props: SlackChannelsProps) => {
         >
           {(description, row) =>
             row.isEditing ? (
-              <CosTableInput
+              <CubeTableInput
                 className="w-60"
                 name="description"
                 placeholder={t('settings.slackChannels.description')}

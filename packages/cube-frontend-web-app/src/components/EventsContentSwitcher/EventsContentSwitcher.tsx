@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { GetEventsTypeEnum } from '@cube-frontend/api'
-import { CosContentSwitcher } from '@cube-frontend/ui-library'
+import { CubeContentSwitcher } from '@bigstack-oss/cube-ui'
 
 type EventsContentSwitcherProps = {
   activeTab: GetEventsTypeEnum
@@ -13,16 +13,16 @@ export const EventsContentSwitcher = (props: EventsContentSwitcherProps) => {
   const { t } = useTranslation()
 
   return (
-    <CosContentSwitcher variant="radius" className="rounded-full bg-white">
+    <CubeContentSwitcher variant="radius" className="rounded-full bg-white">
       {Object.values(GetEventsTypeEnum).map((tab) => (
-        <CosContentSwitcher.Item
+        <CubeContentSwitcher.Item
           key={tab}
           isActive={tab === activeTab}
           onClick={() => handleTabChange(tab)}
         >
           {t(`events.${tab}`)}
-        </CosContentSwitcher.Item>
+        </CubeContentSwitcher.Item>
       ))}
-    </CosContentSwitcher>
+    </CubeContentSwitcher>
   )
 }

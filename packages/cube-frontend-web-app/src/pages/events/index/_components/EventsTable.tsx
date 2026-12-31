@@ -3,11 +3,8 @@ import {
   GetEventsResponseData,
   GetEventsResponseDataEventsInner,
 } from '@cube-frontend/api'
-import {
-  CosPagination,
-  GetCosBasicTable,
-  ItemsPerPage,
-} from '@cube-frontend/ui-library'
+import { CubePagination, ItemsPerPage } from '@bigstack-oss/cube-ui'
+import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import { formatEventTime } from '@cube-frontend/web-app/utils/date'
 import { useEventTableColumns } from './useEventTableColumns'
 
@@ -83,7 +80,7 @@ export const EventsTable = (props: EventsTableSelectionProps) => {
           {(metadata) => `${JSON.stringify(metadata)}`}
         </EventTable.Column>
       </EventTable>
-      <CosPagination
+      <CubePagination
         isLoading={isEventsLoading}
         currentPage={currentPage}
         itemsPerPage={itemsPerPage}

@@ -1,5 +1,5 @@
 import { GetNodesProductsEnum } from '@cube-frontend/api'
-import { CosDropdown } from '@cube-frontend/ui-library'
+import { CubeDropdown } from '@bigstack-oss/cube-ui'
 
 export type ProductDropdownProps = {
   selectedProduct: GetNodesProductsEnum | undefined
@@ -10,21 +10,21 @@ export const ProductDropdown = (props: ProductDropdownProps) => {
   const { selectedProduct, handleProductSelect } = props
 
   return (
-    <CosDropdown type="radio" selectedItems={[selectedProduct]}>
-      <CosDropdown.Trigger placeholder="Product">
+    <CubeDropdown type="radio" selectedItems={[selectedProduct]}>
+      <CubeDropdown.Trigger placeholder="Product">
         {selectedProduct ? `${selectedProduct}` : 'Select a Product'}
-      </CosDropdown.Trigger>
-      <CosDropdown.Menu>
+      </CubeDropdown.Trigger>
+      <CubeDropdown.Menu>
         {Object.values(GetNodesProductsEnum).map((product) => (
-          <CosDropdown.Item
+          <CubeDropdown.Item
             key={product}
             item={product}
             onClick={() => handleProductSelect(product)}
           >
             {product}
-          </CosDropdown.Item>
+          </CubeDropdown.Item>
         ))}
-      </CosDropdown.Menu>
-    </CosDropdown>
+      </CubeDropdown.Menu>
+    </CubeDropdown>
   )
 }

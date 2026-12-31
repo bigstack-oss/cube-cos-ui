@@ -8,13 +8,10 @@ import {
   CubeStroke,
   CubeInlineNotification,
   CubeModal,
+  CubePagination,
 } from '@bigstack-oss/cube-ui'
 import { MonochromePlus } from '@bigstack-oss/cube-ui/icons'
-import {
-  CosGeneralPanel,
-  CosPagination,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+import { CosGeneralPanel, GetCosBasicTable } from '@cube-frontend/ui-library'
 import { HostListModal } from '@cube-frontend/web-app/components/HostPreviewTableCell/HostListModal'
 import { HostPreviewTableCell } from '@cube-frontend/web-app/components/HostPreviewTableCell/HostPreviewTableCell'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
@@ -165,7 +162,7 @@ export const MaintenanceTuningsPage = () => {
             )}
           </TuningTable.Column>
         </TuningTable>
-        <CosPagination
+        <CubePagination
           totalItems={page?.totalItemCount ?? 0}
           currentPage={query.currentPage}
           itemsPerPage={query.itemsPerPage}

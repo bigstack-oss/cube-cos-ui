@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { NodeRole } from '@cube-frontend/api'
-import { DEFAULT_ITEMS_PER_PAGE } from '@cube-frontend/ui-library'
+import { DEFAULT_ITEMS_PER_PAGE } from '@bigstack-oss/cube-ui'
 import { paginationQuerySchema } from '@cube-frontend/web-app/utils/pagination'
 import { transformDate } from '@cube-frontend/web-app/utils/date'
 

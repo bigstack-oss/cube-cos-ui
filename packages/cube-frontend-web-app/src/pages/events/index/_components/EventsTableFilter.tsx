@@ -1,13 +1,13 @@
 import { isEmpty } from 'lodash'
-import { CubeIconFrame } from '@bigstack-oss/cube-ui'
+import {
+  CubeIconFrame,
+  CubeDatePicker,
+  CubeSearchBarFilter,
+  CubeDatePickerDates,
+  useCubeDatePickerDisplayDates,
+} from '@bigstack-oss/cube-ui'
 import { MonochromeX } from '@bigstack-oss/cube-ui/icons'
 import { useEventsFilter } from '@cube-frontend/web-app/hooks/events/useEventsFilter'
-import {
-  CosDatePicker,
-  CosSearchBarFilter,
-  DatePickerDates,
-  useDatePickerDisplayDates,
-} from '@cube-frontend/ui-library'
 import { GetEventsTypeEnum } from '@cube-frontend/api'
 import { EventsContentSwitcher } from './EventsContentSwitcher'
 import { FilterDropdown } from './FilterDropdown'
@@ -29,7 +29,7 @@ type EventsTableFilterProps = {
   eventsQuery: EventsQuery
   onTypeChange: (type: GetEventsTypeEnum) => void
   onKeywordChange: (keyword: string) => void
-  onDatesChange: (dates: DatePickerDates) => void
+  onDatesChange: (dates: CubeDatePickerDates) => void
   onFieldChange: <Key extends keyof FilterOptions>(
     key: Key,
     value: string,
@@ -70,7 +70,7 @@ export const EventsTableFilter = (props: EventsTableFilterProps) => {
     onChange,
     onCancel,
     onReset: onDisplayDatesReset,
-  } = useDatePickerDisplayDates({
+  } = useCubeDatePickerDisplayDates({
     initialStartDate: startDate,
     initialEndDate: endDate,
   })
@@ -133,7 +133,7 @@ export const EventsTableFilter = (props: EventsTableFilterProps) => {
       />
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2">
-          <CosSearchBarFilter
+          <CubeSearchBarFilter
             isLoading={isEventsFilterLoading}
             value={keyword}
             onChange={(e) => onKeywordChange(e.target.value)}
@@ -158,7 +158,7 @@ export const EventsTableFilter = (props: EventsTableFilterProps) => {
               />
             )
           })}
-        <CosDatePicker
+        <CubeDatePicker
           displayDates={displayDates}
           onChange={onChange}
           onCancel={onCancel}

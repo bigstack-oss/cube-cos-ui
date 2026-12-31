@@ -43,19 +43,20 @@ Breadcrumb, Message, and Information are in the ticket, but the web app does not
 
 ### What a user can notice
 
-| Where                                            | Before                                           | After                                                                                        | Source                       |
-| ------------------------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------------------------------- | ---------------------------- |
-| Overflow menu                                    | 36 px items, 14 px text                          | 32 px items, 13 px text. The menu is a little shorter                                        | cube-ui 0.5.0                |
-| Overflow menu, dropdown, search bar, date picker | Mouse only, or partly                            | Work with the keyboard                                                                       | cube-ui 0.7.0                |
-| `...` menu buttons                               | Tab skips them, and a screen reader says nothing | Tab reaches them, and they have a name                                                       | This batch                   |
-| Dialog                                           | Focus stays on the page behind it                | Focus moves into the dialog, Tab stays in it, and focus returns to the button that opened it | cube-ui 0.4.0                |
-| Open dropdown in a dialog, Escape                | Closes the dialog                                | Closes the dropdown first, then the dialog                                                   | cube-ui 0.7.0                |
-| Nagging                                          | Red or yellow border                             | No border. 2 px less high                                                                    | cube-ui 0.4.0                |
-| Inline notification                              | No shadow                                        | Light shadow                                                                                 | cube-ui 0.4.0                |
-| Dropdown with a label: storage vendor, GPU type  | 8 px under the label (6 px when small)           | 4 px                                                                                         | cube-ui 0.5.0                |
-| Date picker, zh-TW                               | 重置                                             | 重設                                                                                         | cube-ui 0.5.0                |
-| Calendar opened after the page scrolls           | Can open above the top of the window             | Opens below its button                                                                       | cube-ui 0.8.0                |
-| **Dropdown with checkboxes**                     | The text is level with the box                   | The text is 1 to 2 px higher than the box                                                    | No changelog entry. Accepted |
+| Where                                             | Before                                           | After                                                                                        | Source                                      |
+| ------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| Overflow menu                                     | 36 px items, 14 px text                          | 32 px items, 13 px text. The menu is a little shorter                                        | cube-ui 0.5.0                               |
+| Overflow menu, dropdown, search bar, date picker  | Mouse only, or partly                            | Work with the keyboard                                                                       | cube-ui 0.7.0                               |
+| `...` menu buttons                                | Tab skips them, and a screen reader says nothing | Tab reaches them, and they have a name                                                       | This batch                                  |
+| Dialog                                            | Focus stays on the page behind it                | Focus moves into the dialog, Tab stays in it, and focus returns to the button that opened it | cube-ui 0.4.0                               |
+| Open dropdown in a dialog, Escape                 | Closes the dialog                                | Closes the dropdown first, then the dialog                                                   | cube-ui 0.7.0                               |
+| Nagging                                           | Red or yellow border                             | No border. 2 px less high                                                                    | cube-ui 0.4.0                               |
+| Inline notification                               | No shadow                                        | Light shadow                                                                                 | cube-ui 0.4.0                               |
+| Dropdown with a label: storage vendor, GPU type   | 8 px under the label (6 px when small)           | 4 px                                                                                         | cube-ui 0.5.0                               |
+| Dropdown as wide as its text, such as the filters | 12 px between the text and the arrow             | 8 px, so the button is 4 px narrower                                                         | cube-ui 0.7.0. No changelog entry. Accepted |
+| Date picker, zh-TW                                | 重置                                             | 重設                                                                                         | cube-ui 0.5.0                               |
+| Calendar opened after the page scrolls            | Can open above the top of the window             | Opens below its button                                                                       | cube-ui 0.8.0                               |
+| **Dropdown with checkboxes**                      | The text is level with the box                   | The text is 1 to 2 px higher than the box                                                    | No changelog entry. Accepted                |
 
 The checkbox text moves because `CubeCheckbox` lines up the top of the box with the top of the text. Batch 1 accepted this for labels of several lines. In a dropdown the text has one line and is smaller than the box, so it looks slightly off. This was accepted on 2026-12-30, so cube-ui does not change.
 
@@ -90,7 +91,6 @@ Between PR 1 and PR 2, legacy dropdowns sit inside cube-ui dialogs: Add Attribut
 
 - A real upload, and cancelling it.
 - Toasts from real notifications.
-- Date ranges in a data center whose time zone is not the browser's.
 
 ### Review
 

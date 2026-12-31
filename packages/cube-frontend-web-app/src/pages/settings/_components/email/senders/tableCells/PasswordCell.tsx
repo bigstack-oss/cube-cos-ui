@@ -1,8 +1,7 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CubeTooltip } from '@bigstack-oss/cube-ui'
+import { CubeTooltip, CubeTableInput } from '@bigstack-oss/cube-ui'
 import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
-import { CosTableInput } from '@cube-frontend/ui-library'
 import { EmailSenderRow } from '../emailSendersUtils'
 
 type PasswordCellProps = {
@@ -34,7 +33,7 @@ export const PasswordCell = (props: PasswordCellProps) => {
 
   return (
     <div className="flex items-center gap-x-2">
-      <CosTableInput
+      <CubeTableInput
         name={'password' satisfies keyof EmailSenderRow}
         type="password"
         className="w-20"

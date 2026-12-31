@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation } from 'react-router'
-import { CosTabs } from '@cube-frontend/ui-library'
+import { CubeTabs } from '@bigstack-oss/cube-ui'
 import { links } from './links'
 
 export const EventsLayout = () => {
@@ -10,23 +10,23 @@ export const EventsLayout = () => {
 
   return (
     <div className="flex flex-col gap-y-4 px-2 py-1">
-      <CosTabs>
+      <CubeTabs>
         <Link to={links.events}>
-          <CosTabs.Tab isActive={location.pathname === links.events}>
+          <CubeTabs.Tab isActive={location.pathname === links.events}>
             {t('events.tabs.events')}
-          </CosTabs.Tab>
+          </CubeTabs.Tab>
         </Link>
         <Link to={links.triggers}>
-          <CosTabs.Tab isActive={location.pathname === links.triggers}>
+          <CubeTabs.Tab isActive={location.pathname === links.triggers}>
             {t('events.tabs.triggers')}
-          </CosTabs.Tab>
+          </CubeTabs.Tab>
         </Link>
         <Link to={links.chart}>
-          <CosTabs.Tab isActive={location.pathname === links.chart}>
+          <CubeTabs.Tab isActive={location.pathname === links.chart}>
             {t('events.tabs.chart')}
-          </CosTabs.Tab>
+          </CubeTabs.Tab>
         </Link>
-      </CosTabs>
+      </CubeTabs>
       <Outlet />
     </div>
   )

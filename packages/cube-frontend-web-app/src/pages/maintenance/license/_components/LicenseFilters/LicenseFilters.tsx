@@ -1,6 +1,5 @@
-import { CubeIconFrame } from '@bigstack-oss/cube-ui'
+import { CubeIconFrame, CubeSearchBarFilter } from '@bigstack-oss/cube-ui'
 import { MonochromeX } from '@bigstack-oss/cube-ui/icons'
-import { CosSearchBarFilter } from '@cube-frontend/ui-library'
 import {
   GetLicensesProductsEnum,
   GetLicensesTypesEnum,
@@ -63,7 +62,7 @@ export const LicenseFilters = (props: LicenseFiltersProps) => {
   return (
     <div className="flex items-center gap-x-3">
       <div className="flex items-center gap-x-2">
-        <CosSearchBarFilter
+        <CubeSearchBarFilter
           className="w-[320px]"
           value={searchKeyword}
           onChange={(e) => handleSearchKeywordChange(e.target.value)}

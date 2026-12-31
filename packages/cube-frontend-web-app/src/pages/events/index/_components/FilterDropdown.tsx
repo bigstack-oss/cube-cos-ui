@@ -1,4 +1,4 @@
-import { CosDropdown } from '@cube-frontend/ui-library'
+import { CubeDropdown } from '@bigstack-oss/cube-ui'
 import { FilterOptions } from './useEventsQuery'
 import { useTranslation } from 'react-i18next'
 
@@ -48,7 +48,7 @@ export const FilterDropdown = <Key extends keyof FilterOptions>(
   }
 
   return (
-    <CosDropdown
+    <CubeDropdown
       size="sm"
       type="checkbox"
       variant="withFilter"
@@ -57,20 +57,20 @@ export const FilterDropdown = <Key extends keyof FilterOptions>(
       onAllCheckChange={onAllCheckChange}
       onClearSelection={onClearSelection}
     >
-      <CosDropdown.Trigger placeholder={filterLabel}>
+      <CubeDropdown.Trigger placeholder={filterLabel}>
         {filterLabel}
-      </CosDropdown.Trigger>
-      <CosDropdown.Menu>
+      </CubeDropdown.Trigger>
+      <CubeDropdown.Menu>
         {options.map((option) => (
-          <CosDropdown.Item
+          <CubeDropdown.Item
             key={option}
             item={option}
             onClick={() => onFieldChange(filterKey, option)}
           >
             {option}
-          </CosDropdown.Item>
+          </CubeDropdown.Item>
         ))}
-      </CosDropdown.Menu>
-    </CosDropdown>
+      </CubeDropdown.Menu>
+    </CubeDropdown>
   )
 }

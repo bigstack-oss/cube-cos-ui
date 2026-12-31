@@ -1,11 +1,10 @@
 import { useContext, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import dayjs from 'dayjs'
-import { CubeButton } from '@bigstack-oss/cube-ui'
+import { CubeButton, CubePagination } from '@bigstack-oss/cube-ui'
 import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
 import {
   CosCollapsiblePanelLayout,
-  CosPagination,
   GetCosBasicTable,
 } from '@cube-frontend/ui-library'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
@@ -172,7 +171,7 @@ export const MaintenanceUpdateFirmwarePage = () => {
                 }}
               </FirmwareTable.Column>
             </FirmwareTable>
-            <CosPagination
+            <CubePagination
               isLoading={showLoading}
               totalItems={totalItemCount}
               currentPage={query.page}

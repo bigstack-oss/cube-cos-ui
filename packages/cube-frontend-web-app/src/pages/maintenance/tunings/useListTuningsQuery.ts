@@ -1,7 +1,7 @@
 import { ChangeEvent } from 'react'
 import { z } from 'zod'
 import { Node } from '@cube-frontend/api'
-import { ItemsPerPage } from '@cube-frontend/ui-library'
+import { ItemsPerPage } from '@bigstack-oss/cube-ui'
 import { useSearchParamsQuery } from '@cube-frontend/web-app/hooks/useSearchParamsQuery'
 import { useDebounce } from '@cube-frontend/web-app/hooks/useDebounce'
 import {

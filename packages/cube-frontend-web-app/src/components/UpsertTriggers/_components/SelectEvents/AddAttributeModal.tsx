@@ -1,7 +1,6 @@
 import { ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
 import xor from 'lodash/xor'
-import { CubeModal } from '@bigstack-oss/cube-ui'
-import { CosDropdown } from '@cube-frontend/ui-library'
+import { CubeModal, CubeDropdown } from '@bigstack-oss/cube-ui'
 import { GetPredefinedEventsTypesEnum } from '@cube-frontend/api'
 import {
   EventCategory,
@@ -272,7 +271,7 @@ export const AddAttributeModal = (props: AddAttributeModalProps) => {
       onCloseClick={onModelClose}
     >
       <div className="mb-8 w-[186px]">
-        <CosDropdown
+        <CubeDropdown
           size="md"
           type="radio"
           variant="regular"
@@ -280,23 +279,23 @@ export const AddAttributeModal = (props: AddAttributeModalProps) => {
           disabled={false}
           selectedItems={[activeType]}
         >
-          <CosDropdown.Trigger>
+          <CubeDropdown.Trigger>
             {activeType
               ? attributeLabelMap[activeType]
               : t('events.triggers.upsert.addAttributes.chooseAttribute')}
-          </CosDropdown.Trigger>
-          <CosDropdown.Menu>
+          </CubeDropdown.Trigger>
+          <CubeDropdown.Menu>
             {dropdownOptions.map((option) => (
-              <CosDropdown.Item
+              <CubeDropdown.Item
                 key={option}
                 item={option}
                 onClick={() => onActiveTypeChange(option)}
               >
                 {attributeLabelMap[option]}
-              </CosDropdown.Item>
+              </CubeDropdown.Item>
             ))}
-          </CosDropdown.Menu>
-        </CosDropdown>
+          </CubeDropdown.Menu>
+        </CubeDropdown>
       </div>
       {renderContent()}
     </CubeModal>

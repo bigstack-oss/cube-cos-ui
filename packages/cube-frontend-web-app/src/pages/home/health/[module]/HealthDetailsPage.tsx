@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useParams } from 'react-router'
-import { CubeToggle } from '@bigstack-oss/cube-ui'
-import { CosBackButton } from '@cube-frontend/ui-library'
+import { CubeToggle, CubeBackButton } from '@bigstack-oss/cube-ui'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import {
   ModuleMetadata,
@@ -41,7 +40,7 @@ export const HealthDetailsPage = () => {
   return (
     <div className="mt-4 flex flex-col gap-y-3">
       <div className="flex items-center justify-between">
-        <CosBackButton
+        <CubeBackButton
           isLoading={!module}
           backButtonContainer={{
             Component: Link,
@@ -53,7 +52,7 @@ export const HealthDetailsPage = () => {
           onClick={noop}
         >
           {`${moduleNameToLabel(moduleName)} ${t('home.health.details')}`}
-        </CosBackButton>
+        </CubeBackButton>
         <CubeToggle
           label={t('home.health.autoRefresh')}
           checked={autoRefresh}

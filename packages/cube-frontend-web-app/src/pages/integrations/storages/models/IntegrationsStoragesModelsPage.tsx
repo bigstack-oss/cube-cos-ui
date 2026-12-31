@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { CosBackButton } from '@cube-frontend/ui-library'
+import { CubeBackButton } from '@bigstack-oss/cube-ui'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import { StoragesModelsPanel } from './_components/StoragesModelsPanel'
 
@@ -9,7 +9,7 @@ export const IntegrationsStoragesModelsPage = () => {
 
   return (
     <div className="flex flex-col gap-y-4">
-      <CosBackButton
+      <CubeBackButton
         backButtonContainer={{
           Component: Link,
           props: {
@@ -18,7 +18,7 @@ export const IntegrationsStoragesModelsPage = () => {
         }}
       >
         {t('integrations.modelList.title')}
-      </CosBackButton>
+      </CubeBackButton>
       <StoragesModelsPanel />
     </div>
   )

@@ -1,4 +1,4 @@
-import { CosSearchBarFilter } from '@cube-frontend/ui-library'
+import { CubeSearchBarFilter } from '@bigstack-oss/cube-ui'
 import { MonochromeX } from '@bigstack-oss/cube-ui/icons'
 import { ChangeEvent, useMemo } from 'react'
 import { IpRangeInputs } from './IpRangeInputs'
@@ -37,7 +37,7 @@ export const HostFilter = (props: HostFilterProps) => {
   return (
     <div className="flex items-center gap-x-2">
       <div className="w-[288px]">
-        <CosSearchBarFilter
+        <CubeSearchBarFilter
           value={keyword}
           onChange={onKeywordChange}
           onInputClear={onKeywordClear}

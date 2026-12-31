@@ -1,8 +1,6 @@
 import { useMemo } from 'react'
-import {
-  CosTableInput,
-  GetCosBatchActionTable,
-} from '@cube-frontend/ui-library'
+import { CubeTableInput } from '@bigstack-oss/cube-ui'
+import { GetCosBatchActionTable } from '@cube-frontend/ui-library'
 import { toReadableSizeString } from '@cube-frontend/web-app/utils/byte'
 import { ProfileTableRow } from '../editGPUResourceUtils'
 import { ProfileTableLimitHint } from './ProfileTableLimitHint'
@@ -78,7 +76,7 @@ export const SriovVgpuTable = (props: SriovVgpuTableProps) => {
           property="count"
         >
           {(counts, row) => (
-            <CosTableInput
+            <CubeTableInput
               className="max-w-[59px]"
               value={counts}
               onChange={(e) => handleProfileCountsChange(e, row.id)}

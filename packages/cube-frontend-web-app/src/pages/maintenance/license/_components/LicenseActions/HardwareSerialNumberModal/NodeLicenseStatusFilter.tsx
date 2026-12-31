@@ -1,5 +1,5 @@
 import { NodeLicenseCurrentStatus } from '@cube-frontend/api'
-import { CosDropdown } from '@cube-frontend/ui-library'
+import { CubeDropdown } from '@bigstack-oss/cube-ui'
 import { useTranslation } from 'react-i18next'
 import { useNodeLicenseStatusTranslations } from '../../useNodeLicenseStatusTranslations'
 
@@ -50,7 +50,7 @@ export const NodeLicenseStatusFilter = (props: LicenseStatusFilterProps) => {
   }
 
   return (
-    <CosDropdown
+    <CubeDropdown
       size="sm"
       type="checkbox"
       variant="withFilter"
@@ -58,22 +58,22 @@ export const NodeLicenseStatusFilter = (props: LicenseStatusFilterProps) => {
       onAllCheckChange={handleSelectAllLicenseStatuses}
       onClearSelection={handleClearNodeLicenseStatusesClick}
     >
-      <CosDropdown.Trigger placeholder={t('maintenance.license.nodeStatuses')}>
+      <CubeDropdown.Trigger placeholder={t('maintenance.license.nodeStatuses')}>
         {selectedLicenseStatuses.length > 0
           ? t('maintenance.license.nodeStatuses')
           : undefined}
-      </CosDropdown.Trigger>
-      <CosDropdown.Menu>
+      </CubeDropdown.Trigger>
+      <CubeDropdown.Menu>
         {nodeLicenseStatuses.map((licenseStatus) => (
-          <CosDropdown.Item
+          <CubeDropdown.Item
             key={licenseStatus}
             item={licenseStatus}
             onClick={() => handleNodeLicenseStatusClick(licenseStatus)}
           >
             {nodeLicenseStatusTranslations[licenseStatus]}
-          </CosDropdown.Item>
+          </CubeDropdown.Item>
         ))}
-      </CosDropdown.Menu>
-    </CosDropdown>
+      </CubeDropdown.Menu>
+    </CubeDropdown>
   )
 }

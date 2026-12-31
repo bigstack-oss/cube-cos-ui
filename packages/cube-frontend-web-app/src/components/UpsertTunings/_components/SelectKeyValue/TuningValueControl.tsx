@@ -5,8 +5,7 @@ import {
   ListTuningSpecResponseDataInnerLimitation,
   TuningLimitationType,
 } from '@cube-frontend/api'
-import { CubeRadioButton } from '@bigstack-oss/cube-ui'
-import { CosTableInput } from '@cube-frontend/ui-library'
+import { CubeRadioButton, CubeTableInput } from '@bigstack-oss/cube-ui'
 
 type TuningValueControlProps = {
   limitation: ListTuningSpecResponseDataInnerLimitation
@@ -22,7 +21,7 @@ export const TuningValueControl = (props: TuningValueControlProps) => {
 
   const renderInput = () => {
     return (
-      <CosTableInput
+      <CubeTableInput
         className="w-[280px]"
         placeholder={t('maintenance.tunings.upsert.value')}
         value={value?.toString() ?? ''}
