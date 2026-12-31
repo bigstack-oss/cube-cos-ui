@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import YAML from 'yaml'
-import { CosLogConsole, CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
+import { CosLogConsole } from '@cube-frontend/ui-library'
 import { StorageModelRow } from '../../storagesModelsPageUtils'
 
 export type ViewModalProps = {
@@ -19,7 +20,7 @@ export const ViewModal = (props: ViewModalProps) => {
   const { t } = useTranslation()
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={isOpen}
       title={t('integrations.modelList.detailsModal.title')}
       size="md"
@@ -31,6 +32,6 @@ export const ViewModal = (props: ViewModalProps) => {
           {formatModel(row)}
         </CosLogConsole>
       )}
-    </CosModal>
+    </CubeModal>
   )
 }

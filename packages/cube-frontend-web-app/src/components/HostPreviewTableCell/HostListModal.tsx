@@ -1,4 +1,4 @@
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 import { joinHostNames } from './utils'
 
 export type HostListModalProps = {
@@ -10,7 +10,7 @@ export type HostListModalProps = {
 export const HostListModal = (props: HostListModalProps) => {
   const { isOpen, hostNames, onCloseClick } = props
   return (
-    <CosModal
+    <CubeModal
       title="Hosts"
       size="sm"
       isOpen={isOpen}
@@ -20,6 +20,6 @@ export const HostListModal = (props: HostListModalProps) => {
       <div className="primary-body4 text-functional-text">
         {joinHostNames(hostNames)}
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

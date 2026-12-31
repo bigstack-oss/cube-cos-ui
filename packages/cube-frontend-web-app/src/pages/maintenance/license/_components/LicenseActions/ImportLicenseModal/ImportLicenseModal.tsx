@@ -1,5 +1,5 @@
 import { VerifyLicenseResponseData } from '@cube-frontend/api'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 import { EffectNodeTable } from './EffectNodeTable'
 import { ImportLicenseTable } from './ImportLicenseTable'
 import { useTranslation } from 'react-i18next'
@@ -27,7 +27,7 @@ export const ImportLicenseModal = (props: ImportLicenseModalProps) => {
   }))
 
   return (
-    <CosModal
+    <CubeModal
       className="h-[780px] max-h-screen"
       isOpen={!!licenseVerifyInfo}
       title={t('maintenance.license.importLicense')}
@@ -46,6 +46,6 @@ export const ImportLicenseModal = (props: ImportLicenseModalProps) => {
         </p>
         <EffectNodeTable rows={effectNodeRows} />
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

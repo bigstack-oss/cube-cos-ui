@@ -1,8 +1,8 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Node } from '@cube-frontend/api'
-import { CubeInput, CubeTag } from '@bigstack-oss/cube-ui'
-import { CosModal, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeInput, CubeTag, CubeModal } from '@bigstack-oss/cube-ui'
+import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import { supportFilesApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
@@ -56,7 +56,7 @@ export const CreateSupportFilesModal = (
   }
 
   return (
-    <CosModal
+    <CubeModal
       title={t('nodes.createSupportFiles')}
       size="sm"
       isOpen={isOpen}
@@ -91,6 +91,6 @@ export const CreateSupportFilesModal = (
           onChange={(e) => onCommentsChange(e.target.value)}
         />
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

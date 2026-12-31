@@ -5,7 +5,7 @@ import {
   GetFixpackUpdateProgressResponseDataProgressesInnerStatus,
   GetFixpackUpdateProgressResponseDataProgressesInnerStatusCurrentEnum as ProgressStatus,
 } from '@cube-frontend/api'
-import { CosInlineNotification } from '@cube-frontend/ui-library'
+import { CubeInlineNotification } from '@bigstack-oss/cube-ui'
 import {
   MonochromeCheckmarkCircleFill,
   MonochromeCircleFill,
@@ -168,11 +168,11 @@ export const FixpackRollbackProgressView = (
     }
 
     return (
-      <CosInlineNotification type="warning" isClosable={false}>
+      <CubeInlineNotification type="warning" isClosable={false}>
         {t(
           'maintenance.update.fixpack.rollbackModal.bottomMessage.resolveHint',
         )}
-      </CosInlineNotification>
+      </CubeInlineNotification>
     )
   }
 

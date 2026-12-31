@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 
 export type ReplaceConfirmModalProps = {
   isOpen: boolean
@@ -14,7 +14,7 @@ export const ReplaceConfirmModal = (props: ReplaceConfirmModalProps) => {
   const { t } = useTranslation()
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={isOpen}
       title={t('integrations.modelList.replaceConfirmModal.title')}
       actionText={t('integrations.modelList.replaceConfirmModal.yesConfirm')}
@@ -24,6 +24,6 @@ export const ReplaceConfirmModal = (props: ReplaceConfirmModalProps) => {
       onCloseClick={onCancel}
     >
       {t('integrations.modelList.replaceConfirmModal.message')}
-    </CosModal>
+    </CubeModal>
   )
 }

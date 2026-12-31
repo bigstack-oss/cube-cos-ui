@@ -4,7 +4,7 @@ import {
   ListFirmwaresResponseDataFirmwaresInnerStatusCurrentEnum as FirmwareStatus,
   ListFirmwaresResponseDataFirmwaresInner,
 } from '@cube-frontend/api'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 import { updatingStatuses } from '../../computeFirmwaresActionState'
 import { SyncingStatus } from '../../../_components/SyncingStatus'
 import { AbortButton } from './AbortButton'
@@ -86,7 +86,7 @@ export const UpdateFirmwareModal = (props: UpdateFirmwareModalProps) => {
   }
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={!!firmware}
       title={getTitle()}
       onCloseClick={onCloseClick}
@@ -102,6 +102,6 @@ export const UpdateFirmwareModal = (props: UpdateFirmwareModalProps) => {
       }
     >
       {renderContent()}
-    </CosModal>
+    </CubeModal>
   )
 }

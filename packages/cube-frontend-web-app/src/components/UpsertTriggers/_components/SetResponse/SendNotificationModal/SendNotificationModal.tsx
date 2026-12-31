@@ -1,7 +1,8 @@
 import { ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
 import { isEqual } from 'lodash'
 import xor from 'lodash/xor'
-import { CosContentSwitcher, CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
+import { CosContentSwitcher } from '@cube-frontend/ui-library'
 import { UpsertTriggersPayload } from '../../../upsertTriggersUtils'
 import { EmailRecipientTableRow, SlackChannelTableRow } from '../SetResponse'
 import { EmailBatchActionTable } from './EmailBatchActionTable'
@@ -130,7 +131,7 @@ export const SendNotificationModal = (props: SendNotificationModalProps) => {
   const renderContent = renderContentFnMap[activeTab]
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={isModalOpen}
       title={t('events.triggers.upsert.sendNotification')}
       actionText={t('events.triggers.upsert.sendNotification.setResponse')}
@@ -157,6 +158,6 @@ export const SendNotificationModal = (props: SendNotificationModalProps) => {
         </CosContentSwitcher>
         {renderContent()}
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

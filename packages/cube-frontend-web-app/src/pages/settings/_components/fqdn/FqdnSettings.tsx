@@ -9,11 +9,9 @@ import {
   CubeButton,
   CubeLoadingSpinner,
   CubeStroke,
+  CubeInlineNotification,
 } from '@bigstack-oss/cube-ui'
-import {
-  CosGeneralPanel,
-  CosInlineNotification,
-} from '@cube-frontend/ui-library'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { fqdnApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -129,9 +127,9 @@ export const FqdnSettings = () => {
     }
     if (errorState) {
       return (
-        <CosInlineNotification type="error" isClosable={false}>
+        <CubeInlineNotification type="error" isClosable={false}>
           {parseErrorMessage(errorState) ?? ''}
-        </CosInlineNotification>
+        </CubeInlineNotification>
       )
     }
     return <CubeLoadingSpinner variant="dot45" />
@@ -148,13 +146,13 @@ export const FqdnSettings = () => {
           {t('settings.fqdn.description')}
         </p>
         {installedCertificate && (
-          <CosInlineNotification
+          <CubeInlineNotification
             type="positive"
             title={t('settings.fqdn.installed')}
             onClose={() => setInstalledCertificate(undefined)}
           >
             {installedCertificate.subject}
-          </CosInlineNotification>
+          </CubeInlineNotification>
         )}
         <FqdnSwitchProgress
           state={switchState}

@@ -9,8 +9,7 @@ import '@fontsource/noto-sans-tc/400.css'
 import '@fontsource/noto-sans-tc/500.css'
 import '@fontsource/noto-sans-tc/600.css'
 import '@fontsource/noto-sans-tc/800.css'
-import { CubeThemeProvider } from '@bigstack-oss/cube-ui'
-import { CosToastProvider } from '@cube-frontend/ui-library'
+import { CubeThemeProvider, CubeToastProvider } from '@bigstack-oss/cube-ui'
 import { I18nProvider } from './i18n/I18nProvider'
 import { DataCenterProvider } from './context/DataCenterProvider'
 import { ApplicationIntegrationsContextProvider } from './context/ApplicationIntegrationsContextProvider'
@@ -32,13 +31,13 @@ function App() {
           <UserContextProvider>
             <ApplicationIntegrationsContextProvider>
               <CosTimeZoneProvider>
-                <CosToastProvider>
+                <CubeToastProvider>
                   <NotificationsContextProvider>
                     <Layout>
                       <CosRoutes />
                     </Layout>
                   </NotificationsContextProvider>
-                </CosToastProvider>
+                </CubeToastProvider>
               </CosTimeZoneProvider>
             </ApplicationIntegrationsContextProvider>
           </UserContextProvider>

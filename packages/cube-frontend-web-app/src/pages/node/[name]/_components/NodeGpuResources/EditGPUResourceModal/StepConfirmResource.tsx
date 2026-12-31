@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { CubeButton } from '@bigstack-oss/cube-ui'
+import { CubeButton, CubeInlineNotification } from '@bigstack-oss/cube-ui'
 import { MonochromeChevronLeft } from '@bigstack-oss/cube-ui/icons'
 import { GPUSupportResourceType } from '@cube-frontend/api'
-import { CosInlineNotification } from '@cube-frontend/ui-library'
 import { ConfirmTable } from './tables/ConfirmTable'
 import { ConfirmTableData } from './editGPUResourceUtils'
 
@@ -30,9 +29,9 @@ export const StepConfirmResource = (props: StepConfirmResourceProps) => {
         vGPU, so a combination that passes can still fail to apply.
       */}
       {confirmTableData.resourceType === GPUSupportResourceType.SriovVgpu && (
-        <CosInlineNotification type="warning" isClosable={false}>
+        <CubeInlineNotification type="warning" isClosable={false}>
           {t('nodes.details.editGpuType.sriovVgpuCapacityWarning')}
-        </CosInlineNotification>
+        </CubeInlineNotification>
       )}
       <ConfirmTable confirmTableData={confirmTableData} />
       <CubeButton

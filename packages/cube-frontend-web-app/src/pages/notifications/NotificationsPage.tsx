@@ -1,10 +1,10 @@
 import { Notification } from '@cube-frontend/api'
+import { renderCubeNotificationLink } from '@bigstack-oss/cube-ui'
 import {
   CosGeneralPanel,
   CosPagination,
   CosSearchBarGlobal,
   GetCosViewDetailsTable,
-  renderCosNotificationLink,
   useExpandedRowIdSet,
 } from '@cube-frontend/ui-library'
 import { TimeRangeDropdown } from '@cube-frontend/web-app/components/TimeRangeDropdown/TimeRangeDropdown'
@@ -109,7 +109,7 @@ export const NotificationsPage = () => {
           components={{ bold: <strong /> }}
         />
         {!!linkProps &&
-          renderCosNotificationLink({
+          renderCubeNotificationLink({
             ...linkProps,
             className: twMerge(linkProps.className, 'ml-2'),
           })}

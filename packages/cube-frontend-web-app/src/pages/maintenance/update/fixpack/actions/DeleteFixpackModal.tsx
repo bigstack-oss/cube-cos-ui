@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 import { fixpacksApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
@@ -38,7 +38,7 @@ export const DeleteFixpackModal = (props: DeleteFixpackModalProps) => {
   const { t } = useTranslation()
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={!!fixpack}
       title={t('maintenance.update.fixpack.deleteModal.title')}
       size="sm"
@@ -52,6 +52,6 @@ export const DeleteFixpackModal = (props: DeleteFixpackModalProps) => {
           fixpack: fixpack?.display,
         })}
       </p>
-    </CosModal>
+    </CubeModal>
   )
 }

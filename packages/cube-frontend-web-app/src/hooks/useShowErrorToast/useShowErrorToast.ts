@@ -1,4 +1,4 @@
-import { useToast } from '@cube-frontend/ui-library'
+import { useCubeToast } from '@bigstack-oss/cube-ui'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { parseErrorMessage } from '@cube-frontend/web-app/utils/errorMessage'
 import dayjs from 'dayjs'
@@ -12,7 +12,7 @@ type UseShowErrorToast = (error: unknown) => void
  * Do not use it outside of `<Content>`.
  */
 export const useShowErrorToast = (): UseShowErrorToast => {
-  const { addToast, removeToast } = useToast()
+  const { addToast } = useCubeToast()
 
   const { dataCenter } = useContext(DataCenterContext)
 
@@ -22,15 +22,13 @@ export const useShowErrorToast = (): UseShowErrorToast => {
       // TODO: i18n.
       'Unknown error occurred, please try again.'
 
-    const toastId = uniqueId('error-toast')
     const now = dayjs.utc().utcOffset(dataCenter!.utcTimeZone)
 
     addToast({
-      id: toastId,
+      id: uniqueId('error-toast'),
       type: 'error',
       message: errorMessage,
       time: now.format('YYYY/MM/DD HH:mm'),
-      onClose: () => removeToast(toastId),
     })
   }
 

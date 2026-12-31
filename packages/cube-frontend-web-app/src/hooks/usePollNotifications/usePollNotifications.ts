@@ -2,7 +2,7 @@ import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { uniqueId } from 'lodash'
 import { DataCenter, Notification } from '@cube-frontend/api'
-import { MAX_VISIBLE_TOASTS_AMOUNT, useToast } from '@cube-frontend/ui-library'
+import { MAX_VISIBLE_TOASTS_AMOUNT, useCubeToast } from '@bigstack-oss/cube-ui'
 import { UserContext } from '@cube-frontend/web-app/context/UserContext'
 import { notificationToToastArgs } from '@cube-frontend/web-app/utils/notification'
 import { notificationsApi } from '../../api/cosApi'
@@ -23,7 +23,7 @@ export const usePollNotifications = (): void => {
   const { userInfo } = useContext(UserContext)
   const { dataCenter } = useContext(DataCenterContext)
 
-  const { addToast } = useToast()
+  const { addToast } = useCubeToast()
 
   const pollAndShow = async (): Promise<void> => {
     const username = userInfo?.name

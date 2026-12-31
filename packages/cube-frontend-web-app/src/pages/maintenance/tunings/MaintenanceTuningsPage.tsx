@@ -6,12 +6,12 @@ import {
   CubeButton,
   CubeLoadingSpinner,
   CubeStroke,
+  CubeInlineNotification,
+  CubeModal,
 } from '@bigstack-oss/cube-ui'
 import { MonochromePlus } from '@bigstack-oss/cube-ui/icons'
 import {
   CosGeneralPanel,
-  CosInlineNotification,
-  CosModal,
   CosPagination,
   GetCosBasicTable,
 } from '@cube-frontend/ui-library'
@@ -96,13 +96,13 @@ export const MaintenanceTuningsPage = () => {
           </CubeButton>
         </Link>
         {operationErrors.map((error, index) => (
-          <CosInlineNotification
+          <CubeInlineNotification
             key={error.id}
             type="error"
             onClose={() => onOperationErrorClose(index)}
           >
             {error.message}
-          </CosInlineNotification>
+          </CubeInlineNotification>
         ))}
         <CubeStroke type="dot" />
         <TuningsFilter
@@ -177,7 +177,7 @@ export const MaintenanceTuningsPage = () => {
           hostNames={rowForHostModal?.hosts.map((h) => h.name) ?? []}
           onCloseClick={onHostsModalClose}
         />
-        <CosModal
+        <CubeModal
           title={t('maintenance.tunings.resetTuningModal.title')}
           size="sm"
           isOpen={isResetModalOpen}
@@ -188,7 +188,7 @@ export const MaintenanceTuningsPage = () => {
           <div className="primary-body2 text-functional-text">
             {t('maintenance.tunings.resetTuningModal.resetConfirmation')}
           </div>
-        </CosModal>
+        </CubeModal>
       </div>
     </CosGeneralPanel>
   )

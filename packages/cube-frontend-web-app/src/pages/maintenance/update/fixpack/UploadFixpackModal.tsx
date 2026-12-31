@@ -1,5 +1,5 @@
-import { CubeStroke } from '@bigstack-oss/cube-ui'
-import { CosModal, CosUpload } from '@cube-frontend/ui-library'
+import { CubeStroke, CubeModal } from '@bigstack-oss/cube-ui'
+import { CosUpload } from '@cube-frontend/ui-library'
 import { fixpacksApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { HttpStatusCode, isAxiosError } from 'axios'
@@ -270,7 +270,7 @@ export const UploadFixpackModal = (props: UploadFixpackModalProps) => {
   }
 
   return (
-    <CosModal
+    <CubeModal
       title={t('maintenance.update.fixpack.uploadModal.title')}
       isOpen={isOpen}
       actionText={t('maintenance.update.fixpack.uploadModal.done')}
@@ -294,6 +294,6 @@ export const UploadFixpackModal = (props: UploadFixpackModalProps) => {
           />
         )}
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

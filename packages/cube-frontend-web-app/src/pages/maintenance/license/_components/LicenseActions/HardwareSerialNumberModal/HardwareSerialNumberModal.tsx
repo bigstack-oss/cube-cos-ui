@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { twMerge } from 'tailwind-merge'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 import { MonochromeCheckmark } from '@bigstack-oss/cube-ui/icons'
 import { LicenseAttachmentFilters } from './LicenseAttachmentFilters'
 import { LicenseAttachmentTable } from './LicenseAttachmentTable'
@@ -53,7 +53,7 @@ export const HardwareSerialNumberModal = (
   }
 
   return (
-    <CosModal
+    <CubeModal
       className="min-w-[min(1000px,_100dvw)]"
       title={t('maintenance.license.hardwareSerialsModal.title')}
       footerMessage={
@@ -107,6 +107,6 @@ export const HardwareSerialNumberModal = (
           />
         </div>
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

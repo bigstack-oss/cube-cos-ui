@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FqdnStatus } from '@cube-frontend/api'
-import { CubeInput } from '@bigstack-oss/cube-ui'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeInput, CubeModal } from '@bigstack-oss/cube-ui'
 import { isValidFqdn, normalizeFqdn, suggestFqdn } from './fqdnUtils'
 
 export type SwitchFqdnMode = 'set' | 'reset'
@@ -51,7 +50,7 @@ export const SwitchFqdnModal = (props: SwitchFqdnModalProps) => {
       ]
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={!!mode}
       title={
         isSet
@@ -87,6 +86,6 @@ export const SwitchFqdnModal = (props: SwitchFqdnModalProps) => {
           ))}
         </ul>
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

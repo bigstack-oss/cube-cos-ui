@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Node, OperateNodeIpmiOperationEnum } from '@cube-frontend/api'
-import { CubeButton } from '@bigstack-oss/cube-ui'
+import { CubeButton, CubeModal } from '@bigstack-oss/cube-ui'
 import { MonochromePower } from '@bigstack-oss/cube-ui/icons'
-import { CosModal, CosOverflowMenu } from '@cube-frontend/ui-library'
+import { CosOverflowMenu } from '@cube-frontend/ui-library'
 import { canCreateSupportFile } from '@cube-frontend/web-app/utils/node'
 import { useConfirmOperationModal } from './useConfirmOperationModal'
 import { useIPMIOperations } from './useIPMIOperations'
@@ -103,7 +103,7 @@ export const ActionMenu = (props: ActionMenuProps) => {
           )}
         </>
       )}
-      <CosModal
+      <CubeModal
         title={confirmationTitle}
         size="sm"
         isOpen={!!desiredOperation}
@@ -112,7 +112,7 @@ export const ActionMenu = (props: ActionMenuProps) => {
         onCloseClick={onConfirmModalClose}
       >
         <p className="primary-body2 text-functional-text">{confirmationText}</p>
-      </CosModal>
+      </CubeModal>
     </CosOverflowMenu>
   )
 }

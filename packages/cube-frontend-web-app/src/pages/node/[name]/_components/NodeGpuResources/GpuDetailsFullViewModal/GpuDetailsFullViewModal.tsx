@@ -1,6 +1,7 @@
 import { ReactNode, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CosContentSwitcher, CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
+import { CosContentSwitcher } from '@cube-frontend/ui-library'
 import { GPUResourceType } from '@cube-frontend/api'
 import {
   GpuResourceRow,
@@ -96,7 +97,7 @@ export const GpuDetailsFullViewModal = (
   const tableContent = tableContentMap[activeTab]
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={isModalOpen}
       title={`${resource?.name} ${t('nodes.details.fullViewModal.details')}`}
       isCancelButtonVisible={false}
@@ -122,6 +123,6 @@ export const GpuDetailsFullViewModal = (
         </CosContentSwitcher>
         {tableContent()}
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

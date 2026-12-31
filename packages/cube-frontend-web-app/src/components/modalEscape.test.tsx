@@ -1,6 +1,10 @@
 // @vitest-environment jsdom
-import { CubeCheckbox, CubeInput, CubeRadioButton } from '@bigstack-oss/cube-ui'
-import { CosModal } from '@cube-frontend/ui-library'
+import {
+  CubeCheckbox,
+  CubeInput,
+  CubeRadioButton,
+  CubeModal,
+} from '@bigstack-oss/cube-ui'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { ReactNode } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -12,9 +16,9 @@ const renderModal = (children: ReactNode) => {
   const onCloseClick = vi.fn()
   render(
     <I18nProvider>
-      <CosModal isOpen title="Nodes" onCloseClick={onCloseClick}>
+      <CubeModal isOpen title="Nodes" onCloseClick={onCloseClick}>
         {children}
-      </CosModal>
+      </CubeModal>
     </I18nProvider>,
   )
   return onCloseClick

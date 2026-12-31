@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 import { nodesApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { DeviceRow } from './nodeDevicesUtils'
@@ -42,7 +42,7 @@ export const RemoveOSDsModal = (props: RemoveOSDsModalProps) => {
   }
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={isOpen}
       size="sm"
       title={t('nodes.details.devices.removeOSDModal.title')}
@@ -56,6 +56,6 @@ export const RemoveOSDsModal = (props: RemoveOSDsModalProps) => {
       <p className="primary-body2 text-functional-text">
         {t('nodes.details.devices.removeOSDModal.message')}
       </p>
-    </CosModal>
+    </CubeModal>
   )
 }

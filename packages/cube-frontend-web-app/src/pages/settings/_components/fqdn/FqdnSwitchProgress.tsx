@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { FqdnStatus } from '@cube-frontend/api'
-import { CosInlineNotification, CosLogConsole } from '@cube-frontend/ui-library'
+import { CubeInlineNotification } from '@bigstack-oss/cube-ui'
+import { CosLogConsole } from '@cube-frontend/ui-library'
 import {
   FQDN_STATUS_COMMAND,
   getSwitchProgress,
@@ -28,7 +29,7 @@ export const FqdnSwitchProgress = (props: FqdnSwitchProgressProps) => {
   if (state.phase === 'switching') {
     const progress = status && getSwitchProgress(status, state.target)
     return (
-      <CosInlineNotification
+      <CubeInlineNotification
         type="neutral"
         isClosable={false}
         title={
@@ -53,13 +54,13 @@ export const FqdnSwitchProgress = (props: FqdnSwitchProgressProps) => {
             {t('settings.fqdn.progress.hint', { command: FQDN_STATUS_COMMAND })}
           </span>
         </div>
-      </CosInlineNotification>
+      </CubeInlineNotification>
     )
   }
 
   if (state.phase === 'switched') {
     return (
-      <CosInlineNotification
+      <CubeInlineNotification
         type="positive"
         title={
           state.target
@@ -72,25 +73,25 @@ export const FqdnSwitchProgress = (props: FqdnSwitchProgressProps) => {
         onClose={onDismiss}
       >
         {t('settings.fqdn.progress.logInAgain')}
-      </CosInlineNotification>
+      </CubeInlineNotification>
     )
   }
 
   if (state.phase === 'refused') {
     return (
-      <CosInlineNotification
+      <CubeInlineNotification
         type="error"
         title={t('settings.fqdn.progress.refused')}
         onClose={onDismiss}
       >
         {state.message}
-      </CosInlineNotification>
+      </CubeInlineNotification>
     )
   }
 
   if (state.phase === 'unrecorded') {
     return (
-      <CosInlineNotification
+      <CubeInlineNotification
         type="warning"
         title={t('settings.fqdn.progress.unrecorded')}
         onClose={onDismiss}
@@ -98,12 +99,12 @@ export const FqdnSwitchProgress = (props: FqdnSwitchProgressProps) => {
         {t('settings.fqdn.progress.unrecordedHint', {
           command: FQDN_STATUS_COMMAND,
         })}
-      </CosInlineNotification>
+      </CubeInlineNotification>
     )
   }
 
   return (
-    <CosInlineNotification
+    <CubeInlineNotification
       type="error"
       title={t('settings.fqdn.progress.failed')}
       onClose={onDismiss}
@@ -112,6 +113,6 @@ export const FqdnSwitchProgress = (props: FqdnSwitchProgressProps) => {
         <span>{state.message}</span>
         {state.output && <CosLogConsole>{state.output}</CosLogConsole>}
       </div>
-    </CosInlineNotification>
+    </CubeInlineNotification>
   )
 }
