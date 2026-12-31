@@ -15,7 +15,7 @@
     "predeploy-dev": "pnpm build"
   },
   "dependencies": {
-    "@bigstack-oss/cube-ui": "^0.10.0",
+    "@bigstack-oss/cube-ui": "^0.11.0",
     "@cube-frontend/api": "workspace:*",
     "@cube-frontend/ui-library": "workspace:*",
     "@cube-frontend/ui-theme": "workspace:*",

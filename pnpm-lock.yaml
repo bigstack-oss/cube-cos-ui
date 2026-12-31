@@ -352,8 +352,8 @@ importers:
   packages/cube-frontend-web-app:
     dependencies:
       '@bigstack-oss/cube-ui':
-        specifier: ^0.10.0
-        version: 0.10.0(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@6.0.3)
+        specifier: ^0.11.0
+        version: 0.11.0(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@6.0.3)
       '@cube-frontend/api':
         specifier: workspace:*
         version: link:../cube-frontend-api
@@ -569,8 +569,8 @@ packages:
     resolution: {integrity: sha512-LwdZHpScM4Qz8Xw2iKSzS+cfglZzJGvofQICy7W7v4caru4EaAmyUuO6BGrbyQ2mYV11W0U8j5mBhd14dd3B0A==}
     engines: {node: '>=6.9.0'}
 
-  '@bigstack-oss/cube-ui@0.10.0':
-    resolution: {integrity: sha512-9EO2DahHLrMu4ehucYMjU0O4FAV++MLpu+/vS0b0wdNSmXw2+hyHtbhcrK28yR5HpoU1+1uqNli6keK+pcjL7g==}
+  '@bigstack-oss/cube-ui@0.11.0':
+    resolution: {integrity: sha512-tmGBo6h7l0401MxABNCmqJtsS4zS5cnS2U1MfLEr6JZUTwmpIRkxWWdmStXIyeXQNbeuf6q8DBreY2thEMW2dQ==}
     peerDependencies:
       react: ^19.2.5
       react-dom: ^19.2.5
@@ -4619,7 +4619,7 @@ snapshots:
       '@babel/helper-string-parser': 7.27.1
       '@babel/helper-validator-identifier': 7.28.5
 
-  '@bigstack-oss/cube-ui@0.10.0(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@6.0.3)':
+  '@bigstack-oss/cube-ui@0.11.0(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@6.0.3)':
     dependencies:
       chart.js: 4.5.1
       class-variance-authority: 0.7.1
