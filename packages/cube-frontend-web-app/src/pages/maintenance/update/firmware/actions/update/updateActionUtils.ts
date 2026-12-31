@@ -2,10 +2,10 @@ import {
   GetFirmwareUpgradeProgressResponseDataProgressesInner,
   ListFirmwareUpdatableNodesResponseDataInner,
 } from '@cube-frontend/api'
-import { CosTableRow } from '@cube-frontend/ui-library'
+import { CubeTableRow } from '@bigstack-oss/cube-ui'
 
 export type UpdatableNodeRow = ListFirmwareUpdatableNodesResponseDataInner &
-  CosTableRow
+  CubeTableRow
 
 export const toUpdatableNodeRow = (
   node: ListFirmwareUpdatableNodesResponseDataInner,
@@ -15,7 +15,7 @@ export const toUpdatableNodeRow = (
 })
 
 export type UpdateProgressRow =
-  GetFirmwareUpgradeProgressResponseDataProgressesInner & CosTableRow
+  GetFirmwareUpgradeProgressResponseDataProgressesInner & CubeTableRow
 
 export const toProgressRow = (
   progress: GetFirmwareUpgradeProgressResponseDataProgressesInner,

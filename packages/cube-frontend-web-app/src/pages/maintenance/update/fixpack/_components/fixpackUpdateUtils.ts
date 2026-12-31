@@ -3,10 +3,10 @@ import {
   ListFixpacksResponseDataFixpacksInner,
   GetFixpackUpdateProgressResponseDataProgressesInnerStatusCurrentEnum as ProgressStatus,
 } from '@cube-frontend/api'
-import { CosTableRow } from '@cube-frontend/ui-library'
+import { CubeTableRow } from '@bigstack-oss/cube-ui'
 import dayjs from 'dayjs'
 
-export type ProgressTableRow = CosTableRow &
+export type ProgressTableRow = CubeTableRow &
   GetFixpackUpdateProgressResponseDataProgressesInner
 
 export const toProgressTableRow = (

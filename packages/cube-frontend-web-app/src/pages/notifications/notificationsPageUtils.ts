@@ -1,6 +1,5 @@
 import { Notification } from '@cube-frontend/api'
-import { DEFAULT_ITEMS_PER_PAGE } from '@bigstack-oss/cube-ui'
-import { CosTableRow } from '@cube-frontend/ui-library'
+import { DEFAULT_ITEMS_PER_PAGE, CubeTableRow } from '@bigstack-oss/cube-ui'
 import { ListNotificationsPastEnum } from '@cube-frontend/web-app/utils/notification'
 import { paginationQuerySchema } from '@cube-frontend/web-app/utils/pagination'
 import { z } from 'zod'
@@ -82,7 +81,7 @@ const computeTableRowId = (notification: Notification): string => {
   return [nodeName, id, time].join('-')
 }
 
-export type NotificationRow = CosTableRow &
+export type NotificationRow = CubeTableRow &
   // Omit the original `id` from notifications because they're not unique.
   Omit<Notification, 'id'> & {
     eventId: Notification['id']

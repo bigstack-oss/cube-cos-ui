@@ -3,8 +3,11 @@ import {
   GetModuleHealthHistoryResponseDataHistoryInner,
   GetModuleHealthHistoryResponseDataHistoryInnerStatusEnum,
 } from '@cube-frontend/api'
-import { CubePagination, ItemsPerPage } from '@bigstack-oss/cube-ui'
-import { GetCosBasicTable } from '@cube-frontend/ui-library'
+import {
+  CubePagination,
+  ItemsPerPage,
+  GetCubeBasicTable,
+} from '@bigstack-oss/cube-ui'
 import { cva } from 'class-variance-authority'
 import { formatHealthHistoryTimestamp } from '@cube-frontend/web-app/utils/date'
 import { upperCase, upperFirst } from 'lodash'
@@ -22,7 +25,7 @@ export type HealthHistoryTableSectionProps = {
   onItemsPerPageChange: (itemsPerPage: ItemsPerPage) => void
 }
 
-const HistoryTable = GetCosBasicTable<HistoryRow>()
+const HistoryTable = GetCubeBasicTable<HistoryRow>()
 
 const tableRow = cva('cursor-pointer', {
   variants: {

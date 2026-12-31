@@ -1,11 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { twMerge } from 'tailwind-merge'
-import { CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
+import { CubeLoadingSpinner, cubeTableStyles } from '@bigstack-oss/cube-ui'
 import {
   MonochromeCheckmarkCircleFill,
   MonochromeCrossFill,
 } from '@bigstack-oss/cube-ui/icons'
-import { cosTableStyles } from '@cube-frontend/ui-library'
 import {
   Md5VerificationState,
   PkgAndChecksumInfo,
@@ -62,12 +61,12 @@ export const Md5Verification = (props: Md5VerificationProps) => {
       <div className="primary-body2 text-functional-text">
         {getDescription()}
       </div>
-      <table className={cosTableStyles.table()}>
+      <table className={cubeTableStyles.table()}>
         <thead>
           <tr>
             <th
               className={twMerge(
-                cosTableStyles.th({ isTableEmpty: false }),
+                cubeTableStyles.th({ isTableEmpty: false }),
                 'whitespace-nowrap',
               )}
             >
@@ -75,24 +74,24 @@ export const Md5Verification = (props: Md5VerificationProps) => {
             </th>
             <th
               className={twMerge(
-                cosTableStyles.th({ isTableEmpty: false }),
+                cubeTableStyles.th({ isTableEmpty: false }),
                 'whitespace-nowrap',
               )}
             >
               {t('maintenance.update.md5Verification.md5Checksum')}
             </th>
-            <th className={cosTableStyles.th({ isTableEmpty: false })} />
+            <th className={cubeTableStyles.th({ isTableEmpty: false })} />
           </tr>
         </thead>
         <tbody>
           <tr
             className={twMerge(
-              cosTableStyles.bodyTr({ isHoverable: false }),
+              cubeTableStyles.bodyTr({ isHoverable: false }),
               '[&>td:not(:last-of-type)]:hover:bg-functional-hover-grey',
             )}
           >
             <td
-              className={cosTableStyles.td({
+              className={cubeTableStyles.td({
                 emphasize: true,
                 fitContent: true,
               })}
@@ -101,14 +100,14 @@ export const Md5Verification = (props: Md5VerificationProps) => {
             </td>
             <td
               className={twMerge(
-                cosTableStyles.td(),
+                cubeTableStyles.td(),
                 'border-r border-functional-border-divider',
               )}
             >
               {pkgAndChecksumInfo?.pkg.md5Checksum}
             </td>
             <td
-              className={twMerge(cosTableStyles.td(), 'rounded-br-[5px]')}
+              className={twMerge(cubeTableStyles.td(), 'rounded-br-[5px]')}
               rowSpan={2}
             >
               {renderResult()}
@@ -116,19 +115,19 @@ export const Md5Verification = (props: Md5VerificationProps) => {
           </tr>
           <tr
             className={twMerge(
-              cosTableStyles.bodyTr(),
+              cubeTableStyles.bodyTr(),
               '[&:last-of-type>td:last-of-type]:rounded-br-none',
             )}
           >
             <td
-              className={cosTableStyles.td({
+              className={cubeTableStyles.td({
                 emphasize: true,
                 fitContent: true,
               })}
             >
               {pkgAndChecksumInfo?.checksum.fileName}
             </td>
-            <td className={cosTableStyles.td()}>
+            <td className={cubeTableStyles.td()}>
               {pkgAndChecksumInfo?.checksum.md5Checksum}
             </td>
           </tr>

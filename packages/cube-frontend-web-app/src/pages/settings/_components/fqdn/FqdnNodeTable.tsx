@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { FqdnNode } from '@cube-frontend/api'
-import { CosTableRow, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeTableRow, GetCubeBasicTable } from '@bigstack-oss/cube-ui'
 import { INSTALLED_CERTIFICATE_DIR, isNodeRole } from './fqdnUtils'
 
-type FqdnNodeRow = FqdnNode & CosTableRow
+type FqdnNodeRow = FqdnNode & CubeTableRow
 
-const FqdnNodeBasicTable = GetCosBasicTable<FqdnNodeRow>()
+const FqdnNodeBasicTable = GetCubeBasicTable<FqdnNodeRow>()
 
 export type FqdnNodeTableProps = {
   nodes: FqdnNode[]

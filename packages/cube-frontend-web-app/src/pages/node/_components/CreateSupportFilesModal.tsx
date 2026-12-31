@@ -1,13 +1,17 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Node } from '@cube-frontend/api'
-import { CubeInput, CubeTag, CubeModal } from '@bigstack-oss/cube-ui'
-import { GetCosBasicTable } from '@cube-frontend/ui-library'
+import {
+  CubeInput,
+  CubeTag,
+  CubeModal,
+  GetCubeBasicTable,
+} from '@bigstack-oss/cube-ui'
 import { supportFilesApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
 
-const SelectedHostsTable = GetCosBasicTable<NodeForCreateSupportFiles>()
+const SelectedHostsTable = GetCubeBasicTable<NodeForCreateSupportFiles>()
 
 export type CreateSupportFilesModalProps = {
   isOpen: boolean

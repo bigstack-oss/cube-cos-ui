@@ -6,19 +6,20 @@ import {
   CubeIconText,
   CubeLoadingSpinner,
   CubeTooltip,
+  GetCubeBasicTable,
 } from '@bigstack-oss/cube-ui'
 import {
   MonochromeCheckmarkCircleFill,
   MonochromeCrossFill,
 } from '@bigstack-oss/cube-ui/icons'
-import { CosGeneralPanel, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { StorageRowActions } from './_components/StorageRowActions'
 import { StorageTableActions } from './_components/StorageTableActions'
 import { useStorageTable } from './_components/useStorageTable'
 import { DeleteConfirmModal } from './models/_components/DeleteConfirmModal'
 import { ProcessingType, StorageRow } from './storageUtils'
 
-const StorageTable = GetCosBasicTable<StorageRow>()
+const StorageTable = GetCubeBasicTable<StorageRow>()
 
 export const IntegrationsStoragesPage = () => {
   const { rows, showLoading, rowActions } = useStorageTable()

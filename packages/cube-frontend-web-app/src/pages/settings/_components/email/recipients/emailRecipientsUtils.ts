@@ -2,7 +2,7 @@ import {
   EmailRecipientResponse,
   SettingStatusCurrentEnum,
 } from '@cube-frontend/api'
-import { CosTableRow } from '@cube-frontend/ui-library'
+import { CubeTableRow } from '@bigstack-oss/cube-ui'
 import { uniqueId } from 'lodash'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
@@ -13,7 +13,7 @@ export type EmailRecipientResponseWithoutStatus = Omit<
 >
 
 export type EmailRecipientRow = EmailRecipientResponse &
-  CosTableRow & {
+  CubeTableRow & {
     originalState: EmailRecipientResponseWithoutStatus
     isNew: boolean
     isEditing: boolean

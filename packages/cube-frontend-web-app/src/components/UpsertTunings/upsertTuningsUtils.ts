@@ -5,7 +5,7 @@ import {
   NodeRole,
   TuningLimitationType,
 } from '@cube-frontend/api'
-import { CosTableRow } from '@cube-frontend/ui-library'
+import { CubeTableRow } from '@bigstack-oss/cube-ui'
 
 export enum UpsertTuningsStep {
   KeyValue = 'keyValue',
@@ -28,7 +28,7 @@ export type NonNullableUpsertTuningsPayload = {
   >
 }
 
-export type PreviewRow = CosTableRow & {
+export type PreviewRow = CubeTableRow & {
   host: HostWithRole
 }
 

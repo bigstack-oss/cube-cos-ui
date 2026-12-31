@@ -3,8 +3,11 @@ import {
   GetEventsResponseData,
   GetEventsResponseDataEventsInner,
 } from '@cube-frontend/api'
-import { CubePagination, ItemsPerPage } from '@bigstack-oss/cube-ui'
-import { GetCosBasicTable } from '@cube-frontend/ui-library'
+import {
+  CubePagination,
+  ItemsPerPage,
+  GetCubeBasicTable,
+} from '@bigstack-oss/cube-ui'
 import { formatEventTime } from '@cube-frontend/web-app/utils/date'
 import { useEventTableColumns } from './useEventTableColumns'
 
@@ -12,7 +15,7 @@ type EventResponse = GetEventsResponseData['events'][number]
 
 export type EventTableType = EventResponse & { eventId: string }
 
-export const EventTable = GetCosBasicTable<EventTableType>()
+export const EventTable = GetCubeBasicTable<EventTableType>()
 
 const mapToEventTable = (e: EventResponse, index: number): EventTableType => ({
   ...e,

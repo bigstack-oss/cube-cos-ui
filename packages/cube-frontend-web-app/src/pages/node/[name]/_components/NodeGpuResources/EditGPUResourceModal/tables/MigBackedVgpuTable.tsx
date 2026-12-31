@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CubeTableInput } from '@bigstack-oss/cube-ui'
-import { GetCosBatchActionTable } from '@cube-frontend/ui-library'
+import { CubeTableInput, GetCubeBatchActionTable } from '@bigstack-oss/cube-ui'
 import {
   toReadableSizeString,
   toReadableUsedSize,
@@ -17,7 +16,7 @@ type MigBackedVgpuTableProps = {
   onProfileCountsChange: (rowId: string, counts: number) => void
 }
 
-const ProfileTable = GetCosBatchActionTable<ProfileTableRow>()
+const ProfileTable = GetCubeBatchActionTable<ProfileTableRow>()
 
 export const MigBackedVgpuTable = (props: MigBackedVgpuTableProps) => {
   const {

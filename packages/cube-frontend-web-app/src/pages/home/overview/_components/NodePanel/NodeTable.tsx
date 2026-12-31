@@ -1,9 +1,11 @@
 import { GetNodesResponseData } from '@cube-frontend/api'
-import { CubeHyperlink, CubeTag, CubeTooltip } from '@bigstack-oss/cube-ui'
 import {
-  CosResourceUsageBar,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+  CubeHyperlink,
+  CubeTag,
+  CubeTooltip,
+  GetCubeBasicTable,
+} from '@bigstack-oss/cube-ui'
+import { CosResourceUsageBar } from '@cube-frontend/ui-library'
 import { CopyButton } from '@cube-frontend/web-app/components/CopyButton'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import { NodeStatus } from '@cube-frontend/web-app/pages/node/_components/NodeStatus'
@@ -16,7 +18,8 @@ import { ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
-const BasicNodeTable = GetCosBasicTable<GetNodesResponseData['nodes'][number]>()
+const BasicNodeTable =
+  GetCubeBasicTable<GetNodesResponseData['nodes'][number]>()
 
 export type NodeTableProps = ComponentProps<typeof BasicNodeTable>
 

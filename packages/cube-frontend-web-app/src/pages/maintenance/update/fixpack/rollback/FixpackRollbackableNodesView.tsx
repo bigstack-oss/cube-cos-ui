@@ -4,8 +4,11 @@ import {
   FixpacksApiListFixpackUpdatableNodesRequest,
   ListFixpackRollbackableNodesResponseDataInner,
 } from '@cube-frontend/api'
-import { CubeCheckbox } from '@bigstack-oss/cube-ui'
-import { CosTableRow, GetCosBasicTable } from '@cube-frontend/ui-library'
+import {
+  CubeCheckbox,
+  CubeTableRow,
+  GetCubeBasicTable,
+} from '@bigstack-oss/cube-ui'
 import { fixpacksApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -18,9 +21,9 @@ type FixpackRollbackableNodesViewProps = {
   onSelectedNodesChange: (nodes: string[]) => void
 }
 
-const RollbackableNodeTable = GetCosBasicTable<RollbackableNodeRow>()
+const RollbackableNodeTable = GetCubeBasicTable<RollbackableNodeRow>()
 
-type RollbackableNodeRow = CosTableRow &
+type RollbackableNodeRow = CubeTableRow &
   ListFixpackRollbackableNodesResponseDataInner
 
 const nodeToTableRow = (

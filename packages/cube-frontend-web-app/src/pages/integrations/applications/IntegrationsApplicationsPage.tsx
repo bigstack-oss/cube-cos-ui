@@ -2,12 +2,12 @@ import { useContext, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { upperFirst, uniqueId } from 'lodash'
 import { GetIntegratedApplicationsResponseDataInner } from '@cube-frontend/api'
-import { CubeButton } from '@bigstack-oss/cube-ui'
 import {
-  CosGeneralPanel,
-  GetCosBasicTable,
-  type CosTableRow,
-} from '@cube-frontend/ui-library'
+  CubeButton,
+  GetCubeBasicTable,
+  CubeTableRow,
+} from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { integrationsApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -16,9 +16,9 @@ import {
   applicationIntegrationUIData,
 } from '@cube-frontend/web-app/utils/applicationIntegration'
 
-type ApplicationRow = CosTableRow & GetIntegratedApplicationsResponseDataInner
+type ApplicationRow = CubeTableRow & GetIntegratedApplicationsResponseDataInner
 
-const ApplicationTable = GetCosBasicTable<ApplicationRow>()
+const ApplicationTable = GetCubeBasicTable<ApplicationRow>()
 
 const applicationToRow = (
   item: GetIntegratedApplicationsResponseDataInner,

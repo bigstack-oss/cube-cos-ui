@@ -4,13 +4,13 @@ import {
   ItemsPerPage,
   CubePagination,
   DEFAULT_ITEMS_PER_PAGE,
+  GetCubeBasicTable,
 } from '@bigstack-oss/cube-ui'
-import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import { toReadableSizeString } from '@cube-frontend/web-app/utils/byte'
 import { GPUProfileRow } from '../utils'
 import { getItemsInView } from './utils'
 
-const ProfileTable = GetCosBasicTable<GPUProfileRow>()
+const ProfileTable = GetCubeBasicTable<GPUProfileRow>()
 
 type FullViewProfileTableProps = {
   title: string

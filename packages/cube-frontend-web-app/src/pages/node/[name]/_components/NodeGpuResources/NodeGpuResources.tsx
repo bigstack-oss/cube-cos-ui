@@ -4,16 +4,14 @@ import {
   CubeLoadingSpinner,
   CubeTooltip,
   CubeOverflowMenu,
+  GetCubeViewDetailsTable,
+  useExpandedRowIdSet,
 } from '@bigstack-oss/cube-ui'
 import {
   MonochromeWarningFilled,
   MonochromeFullScreen,
 } from '@bigstack-oss/cube-ui/icons'
-import {
-  CosGeneralPanel,
-  GetCosViewDetailsTable,
-  useExpandedRowIdSet,
-} from '@cube-frontend/ui-library'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import {
   GPUCardStatus,
   GPUResourceType,
@@ -40,7 +38,7 @@ import {
 import { useTranslation } from 'react-i18next'
 import { ParseKeys } from 'i18next'
 
-const GpuResourceTable = GetCosViewDetailsTable<GpuResourceRow>()
+const GpuResourceTable = GetCubeViewDetailsTable<GpuResourceRow>()
 
 export type NodeGpuResourcesProps = {
   node: Node | undefined

@@ -6,13 +6,12 @@ import {
   UpdateTriggerRequest,
   TriggerResponseTypesEnum,
 } from '@cube-frontend/api'
-import { DEFAULT_ITEMS_PER_PAGE } from '@bigstack-oss/cube-ui'
-import { CosTableRow } from '@cube-frontend/ui-library'
+import { DEFAULT_ITEMS_PER_PAGE, CubeTableRow } from '@bigstack-oss/cube-ui'
 import { paginationQuerySchema } from '@cube-frontend/web-app/utils/pagination'
 import { UpsertTriggersPayload } from '@cube-frontend/web-app/components/UpsertTriggers/upsertTriggersUtils'
 import { TFunction } from 'i18next'
 
-export type TriggerRow = Trigger & CosTableRow & { isProcessing: boolean }
+export type TriggerRow = Trigger & CubeTableRow & { isProcessing: boolean }
 
 export const mapToTriggerTableRow = (trigger: Trigger): TriggerRow => ({
   ...trigger,

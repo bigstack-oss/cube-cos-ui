@@ -1,12 +1,15 @@
 import { useTranslation } from 'react-i18next'
-import { CubeButton, CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
+import {
+  CubeButton,
+  CubeLoadingSpinner,
+  GetCubeBasicTable,
+} from '@bigstack-oss/cube-ui'
 import { MonochromeDelete } from '@bigstack-oss/cube-ui/icons'
-import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import { toReadableSizeString } from '@cube-frontend/web-app/utils/byte'
 import { formatSupportFilesTimestamp } from '@cube-frontend/web-app/utils/date'
 import { SupportFileRow } from '../MaintenanceSupportFilesPage'
 
-const SupportFilesBasicTable = GetCosBasicTable<SupportFileRow>()
+const SupportFilesBasicTable = GetCubeBasicTable<SupportFileRow>()
 
 export type SupportFilesTableProps = React.ComponentProps<
   typeof SupportFilesBasicTable

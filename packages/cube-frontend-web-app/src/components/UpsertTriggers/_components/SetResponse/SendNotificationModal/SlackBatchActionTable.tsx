@@ -1,8 +1,8 @@
-import { GetCosBatchActionTable } from '@cube-frontend/ui-library'
+import { GetCubeBatchActionTable } from '@bigstack-oss/cube-ui'
 import { SlackChannelTableRow } from '../SetResponse'
 import { useTranslation } from 'react-i18next'
 
-const SlackChannelTable = GetCosBatchActionTable<SlackChannelTableRow>()
+const SlackChannelTable = GetCubeBatchActionTable<SlackChannelTableRow>()
 
 type SlackBatchActionTableProps = {
   isLoading: boolean

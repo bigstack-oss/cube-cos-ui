@@ -1,18 +1,15 @@
 import { useTranslation } from 'react-i18next'
 import { Node, NodeNetworkInterfacesInner } from '@cube-frontend/api'
-import {
-  CosGeneralPanel,
-  CosTableRow,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+import { CubeTableRow, GetCubeBasicTable } from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 
 type NodeNetworksProps = {
   node: Node | undefined
 }
 
-type NetworkRow = CosTableRow & NodeNetworkInterfacesInner
+type NetworkRow = CubeTableRow & NodeNetworkInterfacesInner
 
-const NetworkTable = GetCosBasicTable<NetworkRow>()
+const NetworkTable = GetCubeBasicTable<NetworkRow>()
 
 export const NodeNetworks = (props: NodeNetworksProps) => {
   const { node } = props

@@ -1,9 +1,9 @@
 import { ListIntegrationStoragesResponseDataInner } from '@cube-frontend/api'
-import { CosTableRow } from '@cube-frontend/ui-library'
+import { CubeTableRow } from '@bigstack-oss/cube-ui'
 
 export const DEFAULT_VENDOR_QUERY_KEY = 'defaultVendor'
 
-export type StorageRow = CosTableRow &
+export type StorageRow = CubeTableRow &
   ListIntegrationStoragesResponseDataInner & {
     rowStates: StorageRowStates
   }

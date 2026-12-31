@@ -5,12 +5,12 @@ import {
   GetTriggerMaterialsResponseDataResponseSlacksInner,
   TriggerResponseScript,
 } from '@cube-frontend/api'
-import { CubeButton, CubeStroke } from '@bigstack-oss/cube-ui'
+import { CubeButton, CubeStroke, CubeTableRow } from '@bigstack-oss/cube-ui'
 import {
   MonochromeChevronRight,
   MonochromeAddSquare,
 } from '@bigstack-oss/cube-ui/icons'
-import { CosGeneralPanel, CosTableRow } from '@cube-frontend/ui-library'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import {
   isResponseValid,
   UpsertTriggersPayload,
@@ -22,10 +22,10 @@ import { PersonalizedScriptModal } from './PersonalizedScriptModal/PersonalizedS
 import { useTranslation } from 'react-i18next'
 
 export type EmailRecipientTableRow =
-  GetTriggerMaterialsResponseDataResponseEmailsInner & CosTableRow
+  GetTriggerMaterialsResponseDataResponseEmailsInner & CubeTableRow
 
 export type SlackChannelTableRow =
-  GetTriggerMaterialsResponseDataResponseSlacksInner & CosTableRow
+  GetTriggerMaterialsResponseDataResponseSlacksInner & CubeTableRow
 
 const mapToEmailRecipientTable = (
   email: GetTriggerMaterialsResponseDataResponseEmailsInner,

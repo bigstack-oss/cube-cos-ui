@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
-import { CubeTableInput } from '@bigstack-oss/cube-ui'
-import { GetCosBatchActionTable } from '@cube-frontend/ui-library'
+import { CubeTableInput, GetCubeBatchActionTable } from '@bigstack-oss/cube-ui'
 import { toReadableSizeString } from '@cube-frontend/web-app/utils/byte'
 import { ProfileTableRow } from '../editGPUResourceUtils'
 import { ProfileTableLimitHint } from './ProfileTableLimitHint'
@@ -14,7 +13,7 @@ type SriovVgpuTableProps = {
   onProfileCountsChange: (rowId: string, counts: number) => void
 }
 
-const ProfileTable = GetCosBatchActionTable<ProfileTableRow>()
+const ProfileTable = GetCubeBatchActionTable<ProfileTableRow>()
 
 export const SriovVgpuTable = (props: SriovVgpuTableProps) => {
   const {

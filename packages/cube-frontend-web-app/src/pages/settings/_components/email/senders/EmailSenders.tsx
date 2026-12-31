@@ -3,8 +3,8 @@ import {
   CubeIconText,
   CubeLoadingSpinner,
   CubeTableInput,
+  GetCubeBasicTable,
 } from '@bigstack-oss/cube-ui'
-import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import { noop } from 'lodash'
 import { EmailSendersHeader } from './EmailSendersHeader'
 import { EmailSenderRow } from './emailSendersUtils'
@@ -21,7 +21,7 @@ type EmailSendersProps = UseEmailSenderRows & {
   isLoading: boolean
 }
 
-const EmailSenderTable = GetCosBasicTable<EmailSenderRow>()
+const EmailSenderTable = GetCubeBasicTable<EmailSenderRow>()
 
 export const EmailSenders = (props: EmailSendersProps) => {
   const {

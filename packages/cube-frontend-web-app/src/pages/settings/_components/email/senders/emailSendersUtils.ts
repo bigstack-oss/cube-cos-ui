@@ -9,10 +9,10 @@ import {
   SettingStatus,
   SettingStatusCurrentEnum,
 } from '@cube-frontend/api'
-import { CosTableRow } from '@cube-frontend/ui-library'
+import { CubeTableRow } from '@bigstack-oss/cube-ui'
 
 export type EmailSenderRow = EmailSenderForUi &
-  CosTableRow & {
+  CubeTableRow & {
     originalState: EmailSenderForUi
     status: SettingStatus
     isNew: boolean

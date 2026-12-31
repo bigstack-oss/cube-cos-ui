@@ -6,12 +6,12 @@ import {
   ListNodeGPUCardsResponseDataInnerAttachedInstancesInnerLinks,
   ListNodeGPUCardsResponseDataInnerStatus,
 } from '@cube-frontend/api'
-import { CosTableRow } from '@cube-frontend/ui-library'
+import { CubeTableRow } from '@bigstack-oss/cube-ui'
 import { ParseKeys } from 'i18next'
 
-export type GpuResourceRow = ListNodeGPUCardsResponseDataInner & CosTableRow
+export type GpuResourceRow = ListNodeGPUCardsResponseDataInner & CubeTableRow
 
-export type GPUProfileRow = Omit<GPUProfile, 'id'> & CosTableRow
+export type GPUProfileRow = Omit<GPUProfile, 'id'> & CubeTableRow
 
 export const normalizeProfiles = (profiles: GPUProfile[]): GPUProfileRow[] => {
   return profiles.map(({ id, ...profile }) => ({

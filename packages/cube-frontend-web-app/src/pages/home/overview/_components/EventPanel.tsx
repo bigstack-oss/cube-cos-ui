@@ -7,8 +7,8 @@ import {
   GetAbstractedEventsResponseData,
   GetAbstractedEventsTypeEnum,
 } from '@cube-frontend/api'
-import { CubeContentSwitcher } from '@bigstack-oss/cube-ui'
-import { CosDashboardPanel, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeContentSwitcher, GetCubeBasicTable } from '@bigstack-oss/cube-ui'
+import { CosDashboardPanel } from '@cube-frontend/ui-library'
 import { eventsApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
@@ -25,7 +25,7 @@ type ResponseEvent = GetAbstractedEventsResponseData['events'][number]
 
 type TableEvent = ResponseEvent & { eventId: string }
 
-export const EventTable = GetCosBasicTable<TableEvent>()
+export const EventTable = GetCubeBasicTable<TableEvent>()
 
 /**
  * The `id` field from the response is either `NET00003I` or `SDN00001I`, which will be duplicated.

@@ -1,4 +1,4 @@
-import { ColumnCompareFnMap } from '@cube-frontend/ui-library'
+import { ColumnCompareFnMap } from '@bigstack-oss/cube-ui'
 import { z } from 'zod'
 
 const convertIpv4ToNumber = (ip: string) => {
