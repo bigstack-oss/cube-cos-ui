@@ -6,9 +6,10 @@ import {
   CubeHyperlink,
   CubeStroke,
   CubePagination,
+  CubeTableRow,
 } from '@bigstack-oss/cube-ui'
 import { MonochromeChevronRight } from '@bigstack-oss/cube-ui/icons'
-import { CosGeneralPanel, CosTableRow } from '@cube-frontend/ui-library'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { SupportFilesFilters } from './_components/SupportFilesFilters'
 import { DownloadSupportFilesModal } from './_components/DownloadSupportFilesModal'
 import { SupportFilesTable } from './_components/SupportFilesTable'
@@ -17,7 +18,7 @@ import { useSupportFileListQuery } from './_components/useSupportFileListQuery'
 import { DeleteSupportFilesModal } from './_components/DeleteSupportFilesModal'
 import { useSupportFilesTable } from './_components/useSupportFilesTable'
 
-export type SupportFileRow = SupportFileSet & CosTableRow
+export type SupportFileRow = SupportFileSet & CubeTableRow
 
 export const MaintenanceSupportFilesPage = () => {
   const { t } = useTranslation()

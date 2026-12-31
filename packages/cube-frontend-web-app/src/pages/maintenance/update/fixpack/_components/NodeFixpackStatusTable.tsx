@@ -1,11 +1,11 @@
 import { ListFixpackNodeStatusResponseDataInner } from '@cube-frontend/api'
-import { CosTableRow, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeTableRow, GetCubeBasicTable } from '@bigstack-oss/cube-ui'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-type NodeStatusRow = CosTableRow & ListFixpackNodeStatusResponseDataInner
+type NodeStatusRow = CubeTableRow & ListFixpackNodeStatusResponseDataInner
 
-const NodeStatusTable = GetCosBasicTable<NodeStatusRow>()
+const NodeStatusTable = GetCubeBasicTable<NodeStatusRow>()
 
 type NodeFixpackStatusTableProps = {
   isLoading: boolean

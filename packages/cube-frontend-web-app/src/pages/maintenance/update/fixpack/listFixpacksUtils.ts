@@ -1,6 +1,9 @@
 import { ListFixpacksResponseDataFixpacksInner } from '@cube-frontend/api'
-import { DEFAULT_ITEMS_PER_PAGE, ItemsPerPage } from '@bigstack-oss/cube-ui'
-import { CosTableRow } from '@cube-frontend/ui-library'
+import {
+  DEFAULT_ITEMS_PER_PAGE,
+  ItemsPerPage,
+  CubeTableRow,
+} from '@bigstack-oss/cube-ui'
 import { paginationQuerySchema } from '@cube-frontend/web-app/utils/pagination'
 
 enum FixpackParamKeyEnum {
@@ -47,7 +50,7 @@ export const toFixpackDisplay = (name: string, version: string): string => {
   return `${name} ${version}`
 }
 
-export type FixpackRow = CosTableRow &
+export type FixpackRow = CubeTableRow &
   ListFixpacksResponseDataFixpacksInner & {
     display: string
   }

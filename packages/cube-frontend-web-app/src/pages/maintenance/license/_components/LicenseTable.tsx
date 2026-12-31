@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { GetLicensesResponseDataLicensesInner } from '@cube-frontend/api'
 import {
-  CosBasicTableProps,
-  CosTableRow,
-  CosViewDetailsTableDetailItem,
-  GetCosViewDetailsTable,
+  CubeBasicTableProps,
+  CubeTableRow,
+  CubeViewDetailsTableDetailItem,
+  GetCubeViewDetailsTable,
   useExpandedRowIdSet,
-} from '@cube-frontend/ui-library'
+} from '@bigstack-oss/cube-ui'
 import {
   formatLicenseDate,
   toLicenseExpirationDate,
@@ -20,11 +20,11 @@ import { useLicenseTypeTranslations } from './useLicenseTypeTranslations'
 import { useFeatureTranslations } from './useFeatureTranslations'
 import { useOnlyTranslateNA } from './useOnlyTranslateNA'
 
-export type LicenseRow = GetLicensesResponseDataLicensesInner & CosTableRow
+export type LicenseRow = GetLicensesResponseDataLicensesInner & CubeTableRow
 
-const LicenseViewDetailsTable = GetCosViewDetailsTable<LicenseRow>()
+const LicenseViewDetailsTable = GetCubeViewDetailsTable<LicenseRow>()
 
-export type LicenseTableProps = CosBasicTableProps<LicenseRow>
+export type LicenseTableProps = CubeBasicTableProps<LicenseRow>
 
 export const LicenseTable = (props: LicenseTableProps) => {
   const { rows } = props
@@ -46,7 +46,7 @@ export const LicenseTable = (props: LicenseTableProps) => {
 
   const getDetailItems = (
     license: LicenseRow,
-  ): CosViewDetailsTableDetailItem[] => {
+  ): CubeViewDetailsTableDetailItem[] => {
     return [
       {
         title: t('maintenance.license.quantity'),

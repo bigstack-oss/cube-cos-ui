@@ -3,12 +3,10 @@ import {
   renderCubeNotificationLink,
   CubePagination,
   CubeSearchBarGlobal,
-} from '@bigstack-oss/cube-ui'
-import {
-  CosGeneralPanel,
-  GetCosViewDetailsTable,
+  GetCubeViewDetailsTable,
   useExpandedRowIdSet,
-} from '@cube-frontend/ui-library'
+} from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { TimeRangeDropdown } from '@cube-frontend/web-app/components/TimeRangeDropdown/TimeRangeDropdown'
 import { UnreadNotificationDot } from '@cube-frontend/web-app/components/UnreadNotificationDot'
 import { NotificationsContext } from '@cube-frontend/web-app/context/NotificationsContext'
@@ -29,7 +27,7 @@ import { usePagedNotifications } from './usePagedNotifications'
 import { useUpdateLastAccessedAt } from './useUpdateLastAccessedAt'
 import { Trans, useTranslation } from 'react-i18next'
 
-const NotificationsTable = GetCosViewDetailsTable<NotificationRow>()
+const NotificationsTable = GetCubeViewDetailsTable<NotificationRow>()
 
 const pastEnums = Object.values(ListNotificationsPastEnum)
 

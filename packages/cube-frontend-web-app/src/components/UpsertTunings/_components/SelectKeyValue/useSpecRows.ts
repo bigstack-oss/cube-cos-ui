@@ -1,5 +1,5 @@
 import { ListTuningSpecResponseDataInner } from '@cube-frontend/api'
-import { CosTableRow } from '@cube-frontend/ui-library'
+import { CubeTableRow } from '@bigstack-oss/cube-ui'
 import { uniqueId } from 'lodash'
 import { useMemo } from 'react'
 import { SpecFilterValue } from './useSpecFilter'
@@ -9,7 +9,7 @@ type UseSpecRows = {
   paginatedRows: SpecRow[]
 }
 
-export type SpecRow = ListTuningSpecResponseDataInner & CosTableRow
+export type SpecRow = ListTuningSpecResponseDataInner & CubeTableRow
 
 const specToRow = (spec: ListTuningSpecResponseDataInner): SpecRow => ({
   ...spec,

@@ -1,12 +1,13 @@
 import { useContext, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import dayjs from 'dayjs'
-import { CubeButton, CubePagination } from '@bigstack-oss/cube-ui'
-import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
 import {
-  CosCollapsiblePanelLayout,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+  CubeButton,
+  CubePagination,
+  GetCubeBasicTable,
+} from '@bigstack-oss/cube-ui'
+import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
+import { CosCollapsiblePanelLayout } from '@cube-frontend/ui-library'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useOpenState } from '@cube-frontend/web-app/hooks/useOpenState/useOpenState'
 import { MaintenanceUpdateLayout } from '../_components/MaintenanceUpdateLayout'
@@ -28,7 +29,7 @@ import { UploadFirmwareModal } from './UploadFirmwareModal'
 import { useListFirmwares } from './useListFirmwares'
 import { useListFirmwaresQuery } from './useListFirmwaresQuery'
 
-const FirmwareTable = GetCosBasicTable<FirmwareRow>()
+const FirmwareTable = GetCubeBasicTable<FirmwareRow>()
 
 export const MaintenanceUpdateFirmwarePage = () => {
   const { dataCenter } = useContext(DataCenterContext)

@@ -1,7 +1,7 @@
 import { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GetFixpackUpdateProgressResponseDataProgressesInnerStatus } from '@cube-frontend/api'
-import { GetCosBasicTable } from '@cube-frontend/ui-library'
+import { GetCubeBasicTable } from '@bigstack-oss/cube-ui'
 import { FixpackContinueAnywayButton } from './FixpackContinueAnywayButton'
 import { ProgressTableRow } from './fixpackUpdateUtils'
 
@@ -14,7 +14,7 @@ type FixpackUpdateProgressTableProps = {
   ) => ReactNode
 }
 
-const ProgressTable = GetCosBasicTable<ProgressTableRow>()
+const ProgressTable = GetCubeBasicTable<ProgressTableRow>()
 
 export const FixpackUpdateProgressTable = (
   props: FixpackUpdateProgressTableProps,

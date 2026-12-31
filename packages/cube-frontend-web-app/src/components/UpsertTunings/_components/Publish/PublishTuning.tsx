@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ListTuningSpecResponseDataInner } from '@cube-frontend/api'
-import { CubeButton } from '@bigstack-oss/cube-ui'
-import { GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeButton, GetCubeBasicTable } from '@bigstack-oss/cube-ui'
 import {
   hostToPreviewRow,
   NonNullableUpsertTuningsPayload,
@@ -21,7 +20,7 @@ type PublishTuningProps = {
   onPublishClick: (payload: NonNullableUpsertTuningsPayload) => Promise<void>
 }
 
-const PreviewTable = GetCosBasicTable<PreviewRow>()
+const PreviewTable = GetCubeBasicTable<PreviewRow>()
 
 export const PublishTuning = (props: PublishTuningProps) => {
   const {

@@ -10,8 +10,9 @@ import {
   CubePagination,
   DEFAULT_ITEMS_PER_PAGE,
   ItemsPerPage,
+  GetCubeBasicTable,
 } from '@bigstack-oss/cube-ui'
-import { CosGeneralPanel, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { eventsApi } from '@cube-frontend/web-app/api/cosApi'
 import { TimeRangeDropdown } from '@cube-frontend/web-app/components/TimeRangeDropdown/TimeRangeDropdown'
 import { useTimeRange } from '@cube-frontend/web-app/components/TimeRangeDropdown/useTimeRange'
@@ -26,7 +27,7 @@ type NodeEventsProps = {
   node: Node | undefined
 }
 
-const EventTable = GetCosBasicTable<EventRow>()
+const EventTable = GetCubeBasicTable<EventRow>()
 
 type EventRow = GetEventsResponseDataEventsInner & {
   eventId: string

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { GetLicenseAttachmentsResponseDataInner } from '@cube-frontend/api'
-import { GetCosBatchActionTable } from '@cube-frontend/ui-library'
+import { GetCubeBatchActionTable } from '@bigstack-oss/cube-ui'
 import { useNodeLicenseStatusTranslations } from '../../useNodeLicenseStatusTranslations'
 
 export type BatchLicenseAttachmentTableRow =
@@ -9,7 +9,7 @@ export type BatchLicenseAttachmentTableRow =
   }
 
 const BatchLicenseAttachmentTable =
-  GetCosBatchActionTable<BatchLicenseAttachmentTableRow>()
+  GetCubeBatchActionTable<BatchLicenseAttachmentTableRow>()
 
 export type LicenseAttachmentTableProps = React.ComponentProps<
   typeof BatchLicenseAttachmentTable

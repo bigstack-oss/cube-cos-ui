@@ -1,8 +1,7 @@
 import { ChangeEventHandler, useContext, useMemo } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { FirmwaresApiListFirmwareUpdatableNodesRequest } from '@cube-frontend/api'
-import { CubeCheckbox } from '@bigstack-oss/cube-ui'
-import { GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeCheckbox, GetCubeBasicTable } from '@bigstack-oss/cube-ui'
 import { firmwaresApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -15,7 +14,7 @@ type FirmwareUpdatableNodesProps = {
   onIsRollingChange: ChangeEventHandler<HTMLInputElement>
 }
 
-const UpdatableNodeTable = GetCosBasicTable<UpdatableNodeRow>()
+const UpdatableNodeTable = GetCubeBasicTable<UpdatableNodeRow>()
 
 export const FirmwareUpdatableNodes = (props: FirmwareUpdatableNodesProps) => {
   const {

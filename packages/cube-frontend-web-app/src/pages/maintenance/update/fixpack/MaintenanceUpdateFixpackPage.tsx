@@ -1,9 +1,10 @@
-import { CubeButton, CubePagination } from '@bigstack-oss/cube-ui'
-import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
 import {
-  CosCollapsiblePanelLayout,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+  CubeButton,
+  CubePagination,
+  GetCubeBasicTable,
+} from '@bigstack-oss/cube-ui'
+import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
+import { CosCollapsiblePanelLayout } from '@cube-frontend/ui-library'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useOpenState } from '@cube-frontend/web-app/hooks/useOpenState/useOpenState'
 import dayjs from 'dayjs'
@@ -33,7 +34,7 @@ import { RollbackFixpackModal } from './rollback/RollbackFixpackModal'
 import { useRollbackFixpackModal } from './rollback/useRollbackFixpackModal'
 import { useTranslation } from 'react-i18next'
 
-const FixpackTable = GetCosBasicTable<FixpackRow>()
+const FixpackTable = GetCubeBasicTable<FixpackRow>()
 
 export const MaintenanceUpdateFixpackPage = () => {
   const { dataCenter } = useContext(DataCenterContext)

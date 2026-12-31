@@ -1,7 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { SlackChannelPostRequest } from '@cube-frontend/api'
-import { CubeModal, CubeTableInput } from '@bigstack-oss/cube-ui'
-import { GetCosBasicTable } from '@cube-frontend/ui-library'
+import {
+  CubeModal,
+  CubeTableInput,
+  GetCubeBasicTable,
+} from '@bigstack-oss/cube-ui'
 import { SlackChannelsHeader } from './SlackChannelsHeader'
 import { SlackChannelRow } from './slackChannelsUtils'
 import { ActionCell } from './tableCells/ActionCell'
@@ -14,7 +17,7 @@ type SlackChannelsProps = {
   initialChannels: SlackChannelPostRequest[] | undefined
 }
 
-const SlackChannelTable = GetCosBasicTable<SlackChannelRow>()
+const SlackChannelTable = GetCubeBasicTable<SlackChannelRow>()
 
 export const SlackChannels = (props: SlackChannelsProps) => {
   const { isLoading, initialChannels } = props

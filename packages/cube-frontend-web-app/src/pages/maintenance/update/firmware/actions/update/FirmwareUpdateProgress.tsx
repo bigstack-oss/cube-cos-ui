@@ -7,8 +7,7 @@ import {
   GetFirmwareUpgradeProgressResponseDataProgressesInnerPhaseEnum as ProgressPhase,
   GetFirmwareUpgradeProgressResponseDataProgressesInnerStatusCurrentEnum as ProgressStatus,
 } from '@cube-frontend/api'
-import { CubeNagging } from '@bigstack-oss/cube-ui'
-import { GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeNagging, GetCubeBasicTable } from '@bigstack-oss/cube-ui'
 import {
   MonochromeCheckmarkCircleFill,
   MonochromeCircleFill,
@@ -106,7 +105,7 @@ const useStatusWithIconPropsMap = (): Partial<
   }
 }
 
-const UpdateProgressTable = GetCosBasicTable<UpdateProgressRow>()
+const UpdateProgressTable = GetCubeBasicTable<UpdateProgressRow>()
 
 export const FirmwareUpdateProgress = (props: FirmwareUpdateProgressProps) => {
   const {

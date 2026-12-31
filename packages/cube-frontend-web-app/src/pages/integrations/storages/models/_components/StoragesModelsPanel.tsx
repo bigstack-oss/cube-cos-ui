@@ -1,6 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { CubeButton, CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
-import { CosGeneralPanel, GetCosBasicTable } from '@cube-frontend/ui-library'
+import {
+  CubeButton,
+  CubeLoadingSpinner,
+  GetCubeBasicTable,
+} from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { useStorageModelTable } from './StoragesModelsTable/useStorageModelTable'
 import { RowActions } from './StoragesModelsTable/RowActions'
 import { TableActions } from './StoragesModelsTable/TableActions'
@@ -9,7 +13,7 @@ import { RemoveConfirmModal } from './StoragesModelsTable/RemoveConfirmModal'
 import { StorageModelRow } from '../storagesModelsPageUtils'
 import { ReplaceConfirmModal } from './StoragesModelsTable/ReplaceConfirmModal'
 
-const StorageModelsTable = GetCosBasicTable<StorageModelRow>()
+const StorageModelsTable = GetCubeBasicTable<StorageModelRow>()
 
 export const StoragesModelsPanel = () => {
   const { rows, showLoading, tableActions, rowActions } = useStorageModelTable()

@@ -6,8 +6,9 @@ import {
   CubePagination,
   ItemsPerPage,
   DEFAULT_ITEMS_PER_PAGE,
+  GetCubeBasicTable,
+  CubeTableRow,
 } from '@bigstack-oss/cube-ui'
-import { GetCosBasicTable, CosTableRow } from '@cube-frontend/ui-library'
 import { toReadableUsedSize } from '@cube-frontend/web-app/utils/byte'
 import { useMemo, useState } from 'react'
 import { getItemsInView } from './utils'
@@ -17,10 +18,10 @@ import { InstanceHistoryLinks } from '../InstanceHistoryLinks'
 import { UnmeasurableValue } from '../UnmeasurableValue'
 import { isInstanceProfileAliasSupported } from '../utils'
 
-type InstanceTableRow = CosTableRow &
+type InstanceTableRow = CubeTableRow &
   ListNodeGPUCardsResponseDataInnerAttachedInstancesInner
 
-const InstanceTable = GetCosBasicTable<InstanceTableRow>()
+const InstanceTable = GetCubeBasicTable<InstanceTableRow>()
 
 type FullViewInstanceTableProps = {
   title: string

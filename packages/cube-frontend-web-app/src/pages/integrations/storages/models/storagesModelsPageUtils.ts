@@ -1,7 +1,7 @@
 import { ListIntegrationStorageModelsResponseDataInner } from '@cube-frontend/api'
-import { CosTableRow } from '@cube-frontend/ui-library'
+import { CubeTableRow } from '@bigstack-oss/cube-ui'
 
-export type StorageModelRow = CosTableRow &
+export type StorageModelRow = CubeTableRow &
   ListIntegrationStorageModelsResponseDataInner & {
     state: {
       isRemoving: boolean

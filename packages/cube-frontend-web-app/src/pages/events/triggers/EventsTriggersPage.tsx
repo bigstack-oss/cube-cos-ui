@@ -8,9 +8,10 @@ import {
   CubeInlineNotification,
   CubeModal,
   CubePagination,
+  GetCubeBasicTable,
 } from '@bigstack-oss/cube-ui'
 import { MonochromePlus } from '@bigstack-oss/cube-ui/icons'
-import { CosGeneralPanel, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { useOperationErrors } from '@cube-frontend/web-app/hooks/useOperationErrors/useOperationErrors'
 import { useTriggerRows } from './useTriggerRows'
 import { useListTriggerQuery } from './useListTriggerQuery'
@@ -19,7 +20,7 @@ import { TriggersStatusToggle } from './_components/TriggersStatusToggle'
 import { TriggersActionCell } from './_components/TriggersActionCell'
 import { getTriggerResponse, TriggerRow } from './utils'
 
-const TriggersTable = GetCosBasicTable<TriggerRow>()
+const TriggersTable = GetCubeBasicTable<TriggerRow>()
 
 export const EventsTriggersPage = () => {
   const { t } = useTranslation()

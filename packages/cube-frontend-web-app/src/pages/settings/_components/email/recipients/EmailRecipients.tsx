@@ -4,8 +4,8 @@ import {
   CubeLoadingSpinner,
   CubeModal,
   CubeTableInput,
+  GetCubeBasicTable,
 } from '@bigstack-oss/cube-ui'
-import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import { EmailRecipientsHeader } from './EmailRecipientsHeader'
 import { EmailRecipientRow } from './emailRecipientsUtils'
 import { ActionCell } from './tableCells/ActionCell'
@@ -19,7 +19,7 @@ type EmailRecipientsProps = {
   hasVerifiedSender: boolean
 }
 
-const EmailRecipientTable = GetCosBasicTable<EmailRecipientRow>()
+const EmailRecipientTable = GetCubeBasicTable<EmailRecipientRow>()
 
 export const EmailRecipients = (props: EmailRecipientsProps) => {
   const { isLoading, recipientsFromApi, hasVerifiedSender } = props

@@ -60,17 +60,17 @@ No strings change in this repo. "Row Details" / 詳細資訊 comes from cube-ui.
 
 Measured on 2026-12-31 with cube-ui 0.11.0. The whole batch was moved in a trial, built, and compared by pixel with the last commit of batch 2, using example data. The trial also passes the type check, lint, translation check, and all 299 unit tests. The trial code is not part of this change.
 
-| Check                                                             | Result                                                                                |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 19 pages in both languages                                        | Identical, except the clock in the sidebar                                            |
-| 19 pages when loading, empty, and with a failed request (English) | Identical                                                                             |
-| Sort by IP, three clicks                                          | Same row order each time                                                              |
-| Select rows, select all, clear all                                | Same rows, same colors                                                                |
-| Open a row (GPU, license, notification)                           | Identical                                                                             |
-| Column chart: axis, ticks, labels, tooltip, click on a column     | Identical, and the click opens the same event list                                    |
-| Health bars for 24 hours, 7 days, and 30 days, with tooltips      | Identical, also with no color tolerance                                               |
-| Side panel with an error log, and its Copy button                 | Identical, and the same text is copied. With "reduce motion", faint text edges differ |
-| License import and MD5 result dialogs, with a stubbed upload      | Identical                                                                             |
+| Check                                                             | Result                                                                                                   |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 19 pages in both languages                                        | Identical, except the clock in the sidebar                                                               |
+| 19 pages when loading, empty, and with a failed request (English) | Identical                                                                                                |
+| Sort by IP, three clicks                                          | Same row order each time                                                                                 |
+| Select rows, select all, clear all                                | Same rows, same colors                                                                                   |
+| Open a row (GPU, license, notification)                           | Identical                                                                                                |
+| Column chart: axis, ticks, labels, tooltip, click on a column     | Identical, and the click opens the same event list                                                       |
+| Health bars for 24 hours, 7 days, and 30 days, with tooltips      | Identical, also with no color tolerance                                                                  |
+| Side panel with an error log, and its Copy button                 | Identical, and the same text is copied. Faint text edges vary, also when a build is compared with itself |
+| License import and MD5 result dialogs, with a stubbed upload      | Identical                                                                                                |
 
 ## Plan
 

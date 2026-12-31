@@ -3,11 +3,13 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { noop } from 'lodash'
 import { GetNodesResponseData } from '@cube-frontend/api'
-import { CubeHyperlink, CubeTag, CubeTooltip } from '@bigstack-oss/cube-ui'
 import {
-  CosResourceUsageBar,
-  GetCosBatchActionTable,
-} from '@cube-frontend/ui-library'
+  CubeHyperlink,
+  CubeTag,
+  CubeTooltip,
+  GetCubeBatchActionTable,
+} from '@bigstack-oss/cube-ui'
+import { CosResourceUsageBar } from '@cube-frontend/ui-library'
 import { CopyButton } from '@cube-frontend/web-app/components/CopyButton'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import { toLicenseExpirationDate } from '@cube-frontend/web-app/utils/date'
@@ -20,7 +22,7 @@ import { VipLabel } from './VipLabel'
 import { NodeStatus } from './NodeStatus'
 
 const BatchActionNodeTable =
-  GetCosBatchActionTable<GetNodesResponseData['nodes'][number]>()
+  GetCubeBatchActionTable<GetNodesResponseData['nodes'][number]>()
 
 export type NodeTableProps = ComponentProps<typeof BatchActionNodeTable>
 

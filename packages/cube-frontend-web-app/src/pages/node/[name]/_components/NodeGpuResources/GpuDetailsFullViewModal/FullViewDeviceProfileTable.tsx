@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { CosTableRow, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeTableRow, GetCubeBasicTable } from '@bigstack-oss/cube-ui'
 
-type DeviceProfileRow = CosTableRow & {
+type DeviceProfileRow = CubeTableRow & {
   aliasName: string
 }
 
-const DeviceProfileTable = GetCosBasicTable<DeviceProfileRow>()
+const DeviceProfileTable = GetCubeBasicTable<DeviceProfileRow>()
 
 type FullViewDeviceProfileTableProps = {
   title: string

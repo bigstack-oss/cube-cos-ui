@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { upperFirst } from 'lodash'
 import { VerifyLicenseResponseDataLicense } from '@cube-frontend/api'
-import { CosDetailsTable } from '@cube-frontend/ui-library'
+import { CubeDetailsTable } from '@bigstack-oss/cube-ui'
 import { formatLicenseDate } from '@cube-frontend/web-app/utils/date'
 import { useFeatureTranslations } from '../../useFeatureTranslations'
 import { useOnlyTranslateNA } from '../../useOnlyTranslateNA'
@@ -20,31 +20,31 @@ export const ImportLicenseTable = (props: ImportLicenseTableProps) => {
   const onlyTranslateNA = useOnlyTranslateNA()
 
   return (
-    <CosDetailsTable header={license.name || 'Unnamed License'}>
-      <CosDetailsTable.Row title={t('maintenance.license.product')}>
+    <CubeDetailsTable header={license.name || 'Unnamed License'}>
+      <CubeDetailsTable.Row title={t('maintenance.license.product')}>
         {license.product.name}
-      </CosDetailsTable.Row>
-      <CosDetailsTable.Row title={t('maintenance.license.status')}>
+      </CubeDetailsTable.Row>
+      <CubeDetailsTable.Row title={t('maintenance.license.status')}>
         {upperFirst(license.status.current)}
-      </CosDetailsTable.Row>
-      <CosDetailsTable.Row title={t('maintenance.license.feature')}>
+      </CubeDetailsTable.Row>
+      <CubeDetailsTable.Row title={t('maintenance.license.feature')}>
         {featureTranslations[license.product.feature]}
-      </CosDetailsTable.Row>
-      <CosDetailsTable.Row title={t('maintenance.license.supportPlan')}>
+      </CubeDetailsTable.Row>
+      <CubeDetailsTable.Row title={t('maintenance.license.supportPlan')}>
         {onlyTranslateNA(license.supportPlan)}
-      </CosDetailsTable.Row>
-      <CosDetailsTable.Row title={t('maintenance.license.issueDate')}>
+      </CubeDetailsTable.Row>
+      <CubeDetailsTable.Row title={t('maintenance.license.issueDate')}>
         {formatLicenseDate(license.issue.date)}
-      </CosDetailsTable.Row>
-      <CosDetailsTable.Row title={t('maintenance.license.issuer')}>
+      </CubeDetailsTable.Row>
+      <CubeDetailsTable.Row title={t('maintenance.license.issuer')}>
         {license.issue.by}
-      </CosDetailsTable.Row>
-      <CosDetailsTable.Row title={t('maintenance.license.expireDate')}>
+      </CubeDetailsTable.Row>
+      <CubeDetailsTable.Row title={t('maintenance.license.expireDate')}>
         {formatLicenseDate(license.expiry.date)}
-      </CosDetailsTable.Row>
-      <CosDetailsTable.Row title={t('maintenance.license.hardwareSerials')}>
+      </CubeDetailsTable.Row>
+      <CubeDetailsTable.Row title={t('maintenance.license.hardwareSerials')}>
         {license.issue.hardware}
-      </CosDetailsTable.Row>
-    </CosDetailsTable>
+      </CubeDetailsTable.Row>
+    </CubeDetailsTable>
   )
 }

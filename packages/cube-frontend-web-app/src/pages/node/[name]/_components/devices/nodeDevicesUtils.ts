@@ -2,7 +2,7 @@ import {
   DeviceType,
   ListNodeDevicesResponseDataInner,
 } from '@cube-frontend/api'
-import { CosTableRow, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeTableRow, GetCubeBasicTable } from '@bigstack-oss/cube-ui'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 
@@ -11,7 +11,7 @@ export type DeviceEditableData = {
   osdReweight: string
 }
 
-export type DeviceRow = CosTableRow &
+export type DeviceRow = CubeTableRow &
   ListNodeDevicesResponseDataInner & {
     isEditing: boolean
     /**
@@ -22,7 +22,7 @@ export type DeviceRow = CosTableRow &
     dataForEdit: DeviceEditableData
   }
 
-export const DeviceTable = GetCosBasicTable<DeviceRow>()
+export const DeviceTable = GetCubeBasicTable<DeviceRow>()
 
 export const blockDeviceToRow = (
   blockDevice: ListNodeDevicesResponseDataInner,

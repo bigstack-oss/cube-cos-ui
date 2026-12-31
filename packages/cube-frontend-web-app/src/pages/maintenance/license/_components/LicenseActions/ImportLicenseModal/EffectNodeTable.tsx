@@ -4,14 +4,14 @@ import {
   NodeLicenseCurrentStatus,
   VerifyLicenseResponseData,
 } from '@cube-frontend/api'
-import { CosTableRow, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeTableRow, GetCubeBasicTable } from '@bigstack-oss/cube-ui'
 import { renderExpiredDays } from '../../utils'
 import { useNodeLicenseStatusTranslations } from '../../useNodeLicenseStatusTranslations'
 
 export type EffectNodeRow = VerifyLicenseResponseData['effectNodes'][number] &
-  CosTableRow
+  CubeTableRow
 
-const EffectNodeBasicTable = GetCosBasicTable<EffectNodeRow>()
+const EffectNodeBasicTable = GetCubeBasicTable<EffectNodeRow>()
 
 export type EffectNodeTableProps = ComponentProps<typeof EffectNodeBasicTable>
 

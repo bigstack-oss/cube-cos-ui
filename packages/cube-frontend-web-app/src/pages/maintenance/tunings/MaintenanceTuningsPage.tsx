@@ -9,9 +9,10 @@ import {
   CubeInlineNotification,
   CubeModal,
   CubePagination,
+  GetCubeBasicTable,
 } from '@bigstack-oss/cube-ui'
 import { MonochromePlus } from '@bigstack-oss/cube-ui/icons'
-import { CosGeneralPanel, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { HostListModal } from '@cube-frontend/web-app/components/HostPreviewTableCell/HostListModal'
 import { HostPreviewTableCell } from '@cube-frontend/web-app/components/HostPreviewTableCell/HostPreviewTableCell'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
@@ -24,7 +25,7 @@ import { useListTuningsQuery } from './useListTuningsQuery'
 import { useTuningHostsModal } from './useTuningHostsModal'
 import { useTuningRows } from './useTuningRows'
 
-const TuningTable = GetCosBasicTable<TuningRow>()
+const TuningTable = GetCubeBasicTable<TuningRow>()
 
 export const MaintenanceTuningsPage = () => {
   const { t } = useTranslation()

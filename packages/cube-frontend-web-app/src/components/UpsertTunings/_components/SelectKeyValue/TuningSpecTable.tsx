@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { ListTuningSpecResponseDataInner } from '@cube-frontend/api'
-import { GetCosBasicTable } from '@cube-frontend/ui-library'
+import { GetCubeBasicTable } from '@bigstack-oss/cube-ui'
 import { MonochromeCheckmarkBold } from '@bigstack-oss/cube-ui/icons'
 import { cva } from 'class-variance-authority'
 import { formatLimitation } from './formatLimitation'
@@ -13,7 +13,7 @@ type TuningSpecTableProps = {
   onRowClick: (row: SpecRow) => void
 }
 
-const SpecTable = GetCosBasicTable<SpecRow>()
+const SpecTable = GetCubeBasicTable<SpecRow>()
 
 const checkmark = cva('icon-md', {
   variants: {

@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { SlackChannelPostRequest } from '@cube-frontend/api'
-import { CosTableRow } from '@cube-frontend/ui-library'
+import { CubeTableRow } from '@bigstack-oss/cube-ui'
 import { uniqueId } from 'lodash'
 import { z } from 'zod'
 
 export type SlackChannelRow = SlackChannelPostRequest &
-  CosTableRow & {
+  CubeTableRow & {
     originalState: SlackChannelPostRequest
     isNew: boolean
     isEditing: boolean

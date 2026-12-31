@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { GetCosBatchActionTable } from '@cube-frontend/ui-library'
+import { GetCubeBatchActionTable } from '@bigstack-oss/cube-ui'
 import { EmailRecipientTableRow } from '../SetResponse'
 
-const EmailRecipientTable = GetCosBatchActionTable<EmailRecipientTableRow>()
+const EmailRecipientTable = GetCubeBatchActionTable<EmailRecipientTableRow>()
 
 type EmailBatchActionTableProps = {
   isLoading: boolean
