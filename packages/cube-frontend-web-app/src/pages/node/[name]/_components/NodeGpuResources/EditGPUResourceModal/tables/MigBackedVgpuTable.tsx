@@ -1,9 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  CosTableInput,
-  GetCosBatchActionTable,
-} from '@cube-frontend/ui-library'
+import { CubeTableInput } from '@bigstack-oss/cube-ui'
+import { GetCosBatchActionTable } from '@cube-frontend/ui-library'
 import {
   toReadableSizeString,
   toReadableUsedSize,
@@ -97,7 +95,7 @@ export const MigBackedVgpuTable = (props: MigBackedVgpuTableProps) => {
             const isCountsValid = row.checked ? counts <= countLimit : true
 
             return (
-              <CosTableInput
+              <CubeTableInput
                 className="max-w-[59px]"
                 value={counts}
                 onChange={(e) => handleProfileCountsChange(e, row.id)}

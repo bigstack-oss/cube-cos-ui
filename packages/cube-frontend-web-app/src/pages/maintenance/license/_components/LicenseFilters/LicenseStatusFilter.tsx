@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { ListLicenseCurrentStatus } from '@cube-frontend/api'
-import { CosDropdown } from '@cube-frontend/ui-library'
+import { CubeDropdown } from '@bigstack-oss/cube-ui'
 
 const licenseStatuses = Object.values(ListLicenseCurrentStatus)
 
@@ -47,7 +47,7 @@ export const LicenseStatusFilter = (props: LicenseStatusFilterProps) => {
   }
 
   return (
-    <CosDropdown
+    <CubeDropdown
       size="sm"
       type="checkbox"
       variant="withFilter"
@@ -55,22 +55,22 @@ export const LicenseStatusFilter = (props: LicenseStatusFilterProps) => {
       onAllCheckChange={handleSelectAllLicenseStatuses}
       onClearSelection={handleClearLicenseStatusesClick}
     >
-      <CosDropdown.Trigger placeholder={t('maintenance.license.statuses')}>
+      <CubeDropdown.Trigger placeholder={t('maintenance.license.statuses')}>
         {selectedLicenseStatuses.length > 0
           ? t('maintenance.license.statuses')
           : undefined}
-      </CosDropdown.Trigger>
-      <CosDropdown.Menu>
+      </CubeDropdown.Trigger>
+      <CubeDropdown.Menu>
         {licenseStatuses.map((licenseStatus) => (
-          <CosDropdown.Item
+          <CubeDropdown.Item
             key={licenseStatus}
             item={licenseStatus}
             onClick={() => handleLicenseStatusClick(licenseStatus)}
           >
             {licenseStatusDisplay[licenseStatus]}
-          </CosDropdown.Item>
+          </CubeDropdown.Item>
         ))}
-      </CosDropdown.Menu>
-    </CosDropdown>
+      </CubeDropdown.Menu>
+    </CubeDropdown>
   )
 }

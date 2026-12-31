@@ -1,9 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { NodesApiGetNodeRequest } from '@cube-frontend/api'
-import {
-  CosBackButton,
-  CosCollapsiblePanelLayout,
-} from '@cube-frontend/ui-library'
+import { CubeBackButton } from '@bigstack-oss/cube-ui'
+import { CosCollapsiblePanelLayout } from '@cube-frontend/ui-library'
 import { nodesApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
@@ -55,7 +53,7 @@ export const NodeIPMIControlPage = () => {
 
   return (
     <div className="flex flex-col gap-y-4">
-      <CosBackButton
+      <CubeBackButton
         backButtonContainer={{
           Component: Link,
           props: {
@@ -64,7 +62,7 @@ export const NodeIPMIControlPage = () => {
         }}
       >
         {t('nodes.ipmiControl.title')}
-      </CosBackButton>
+      </CubeBackButton>
       {node?.ipmi.isConnected ? (
         <DisconnectFromIPMI nodeName={nodeName} />
       ) : (

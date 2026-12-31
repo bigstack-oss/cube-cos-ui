@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
-import { CosBackButton } from '@cube-frontend/ui-library'
+import { CubeBackButton } from '@bigstack-oss/cube-ui'
 import { tuningsApi } from '@cube-frontend/web-app/api/cosApi'
 import { CreateTunings } from '@cube-frontend/web-app/components/UpsertTunings/CreateTunings'
 import { NonNullableUpsertTuningsPayload } from '@cube-frontend/web-app/components/UpsertTunings/upsertTuningsUtils'
@@ -42,7 +42,7 @@ export const CreateTuningsPage = () => {
 
   return (
     <div className="my-1">
-      <CosBackButton
+      <CubeBackButton
         backButtonContainer={{
           Component: Link,
           props: {
@@ -51,7 +51,7 @@ export const CreateTuningsPage = () => {
         }}
       >
         {t('maintenance.tunings.upsert.create.title')}
-      </CosBackButton>
+      </CubeBackButton>
       <CreateTunings
         errorMessage={errorState?.api?.msg || errorState?.native.message}
         onPublishClick={onPublishClick}

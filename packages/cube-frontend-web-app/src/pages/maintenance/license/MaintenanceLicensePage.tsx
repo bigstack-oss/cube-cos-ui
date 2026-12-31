@@ -1,8 +1,8 @@
 import { useContext, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LicensesApiGetLicensesRequest } from '@cube-frontend/api'
-import { CubeStroke } from '@bigstack-oss/cube-ui'
-import { CosGeneralPanel, CosPagination } from '@cube-frontend/ui-library'
+import { CubeStroke, CubePagination } from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { licenseApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -99,7 +99,7 @@ export const MaintenanceLicensePage = () => {
             skeletonRowCount={query.itemsPerPage}
           />
         </div>
-        <CosPagination
+        <CubePagination
           isLoading={isLoading}
           totalItems={licenseData?.page?.totalItemCount ?? 0}
           currentPage={query.currentPage}

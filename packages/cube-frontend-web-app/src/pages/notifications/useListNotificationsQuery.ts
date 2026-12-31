@@ -1,4 +1,4 @@
-import { ItemsPerPage } from '@cube-frontend/ui-library'
+import { ItemsPerPage } from '@bigstack-oss/cube-ui'
 import { useDebounce } from '@cube-frontend/web-app/hooks/useDebounce'
 import { useSearchParamsQuery } from '@cube-frontend/web-app/hooks/useSearchParamsQuery'
 import { ListNotificationsPastEnum } from '@cube-frontend/web-app/utils/notification'

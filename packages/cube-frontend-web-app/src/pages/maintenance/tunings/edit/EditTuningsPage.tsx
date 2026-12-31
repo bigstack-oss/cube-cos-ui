@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useNavigate } from 'react-router'
-import { CosBackButton } from '@cube-frontend/ui-library'
+import { CubeBackButton } from '@bigstack-oss/cube-ui'
 import { tuningsApi } from '@cube-frontend/web-app/api/cosApi'
 import { EditTunings } from '@cube-frontend/web-app/components/UpsertTunings/EditTunings'
 import { NonNullableUpsertTuningsPayload } from '@cube-frontend/web-app/components/UpsertTunings/upsertTuningsUtils'
@@ -57,7 +57,7 @@ export const EditTuningsPage = () => {
 
   return (
     <div className="my-1">
-      <CosBackButton
+      <CubeBackButton
         backButtonContainer={{
           Component: Link,
           props: {
@@ -66,7 +66,7 @@ export const EditTuningsPage = () => {
         }}
       >
         {title}
-      </CosBackButton>
+      </CubeBackButton>
       <EditTunings
         initialData={initialData}
         errorMessage={errorState?.api?.msg || errorState?.native.message}

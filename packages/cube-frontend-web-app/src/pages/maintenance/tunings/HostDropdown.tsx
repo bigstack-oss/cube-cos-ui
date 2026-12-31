@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Node, NodesApiGetNodesRequest } from '@cube-frontend/api'
-import { CosDropdown } from '@cube-frontend/ui-library'
+import { CubeDropdown } from '@bigstack-oss/cube-ui'
 import { nodesApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -48,7 +48,7 @@ export const HostDropdown = (props: HostDropdownProps) => {
   }
 
   return (
-    <CosDropdown
+    <CubeDropdown
       size="sm"
       type="checkbox"
       variant="withFilter"
@@ -58,23 +58,23 @@ export const HostDropdown = (props: HostDropdownProps) => {
       onAllCheckChange={onAllCheckChange}
       onClearSelection={onClearSelection}
     >
-      <CosDropdown.Trigger
+      <CubeDropdown.Trigger
         className="w-36"
         placeholder={t('maintenance.tunings.hosts')}
       >
         {selectedHosts.length ? t('maintenance.tunings.hosts') : undefined}
-      </CosDropdown.Trigger>
-      <CosDropdown.Menu>
+      </CubeDropdown.Trigger>
+      <CubeDropdown.Menu>
         {nodes.map((node) => (
-          <CosDropdown.Item
+          <CubeDropdown.Item
             key={node.hostname}
             item={node.hostname}
             onClick={() => onItemClick(node)}
           >
             {node.hostname}
-          </CosDropdown.Item>
+          </CubeDropdown.Item>
         ))}
-      </CosDropdown.Menu>
-    </CosDropdown>
+      </CubeDropdown.Menu>
+    </CubeDropdown>
   )
 }

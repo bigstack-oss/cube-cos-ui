@@ -1,4 +1,4 @@
-import { CosTabs } from '@cube-frontend/ui-library'
+import { CubeTabs } from '@bigstack-oss/cube-ui'
 import { Link, Outlet, useLocation } from 'react-router'
 import { links } from './links'
 import { useTranslation } from 'react-i18next'
@@ -10,23 +10,23 @@ export const HomeLayout = () => {
 
   return (
     <div>
-      <CosTabs>
+      <CubeTabs>
         <Link to={links.overview}>
-          <CosTabs.Tab isActive={location.pathname === links.overview}>
+          <CubeTabs.Tab isActive={location.pathname === links.overview}>
             {t('home.tabs.overview')}
-          </CosTabs.Tab>
+          </CubeTabs.Tab>
         </Link>
         <Link to={links.chart}>
-          <CosTabs.Tab isActive={location.pathname === links.chart}>
+          <CubeTabs.Tab isActive={location.pathname === links.chart}>
             {t('home.tabs.chart')}
-          </CosTabs.Tab>
+          </CubeTabs.Tab>
         </Link>
         <Link to={links.health}>
-          <CosTabs.Tab isActive={location.pathname.startsWith(links.health)}>
+          <CubeTabs.Tab isActive={location.pathname.startsWith(links.health)}>
             {t('home.tabs.health')}
-          </CosTabs.Tab>
+          </CubeTabs.Tab>
         </Link>
-      </CosTabs>
+      </CubeTabs>
       <Outlet />
     </div>
   )

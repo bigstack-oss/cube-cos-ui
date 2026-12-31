@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { CosStepProcess } from '@cube-frontend/ui-library'
+import { CubeStepProcess } from '@bigstack-oss/cube-ui'
 import { UpsertTuningsStep } from '../upsertTuningsUtils'
 
 type UpsertTuningsStepsProps = {
@@ -27,15 +27,15 @@ export const UpsertTuningsSteps = (props: UpsertTuningsStepsProps) => {
   ]
 
   return (
-    <CosStepProcess className="mt-3">
+    <CubeStepProcess className="mt-3">
       {stepItems.map((stepItem, index) => (
-        <CosStepProcess.Item
+        <CubeStepProcess.Item
           key={stepItem.step}
           label={stepItem.label}
           stepNumber={index + 1}
           isActive={step === stepItem.step}
         />
       ))}
-    </CosStepProcess>
+    </CubeStepProcess>
   )
 }

@@ -1,8 +1,7 @@
-import { CubeButton } from '@bigstack-oss/cube-ui'
+import { CubeButton, CubePagination } from '@bigstack-oss/cube-ui'
 import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
 import {
   CosCollapsiblePanelLayout,
-  CosPagination,
   GetCosBasicTable,
 } from '@cube-frontend/ui-library'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
@@ -203,7 +202,7 @@ export const MaintenanceUpdateFixpackPage = () => {
                 }}
               </FixpackTable.Column>
             </FixpackTable>
-            <CosPagination
+            <CubePagination
               isLoading={showLoading}
               totalItems={totalItemCount}
               currentPage={query.page}

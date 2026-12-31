@@ -1,6 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { CubeIconText, CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
-import { CosTableInput, GetCosBasicTable } from '@cube-frontend/ui-library'
+import {
+  CubeIconText,
+  CubeLoadingSpinner,
+  CubeTableInput,
+} from '@bigstack-oss/cube-ui'
+import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import { noop } from 'lodash'
 import { EmailSendersHeader } from './EmailSendersHeader'
 import { EmailSenderRow } from './emailSendersUtils'
@@ -60,7 +64,7 @@ export const EmailSenders = (props: EmailSendersProps) => {
           {(from, row) => (
             <div className="flex items-center gap-x-2">
               {row.isEditing ? (
-                <CosTableInput
+                <CubeTableInput
                   className="w-36"
                   name={'from' satisfies keyof EmailSenderRow}
                   type="email"
@@ -92,7 +96,7 @@ export const EmailSenders = (props: EmailSendersProps) => {
         >
           {(host, row) =>
             row.isEditing ? (
-              <CosTableInput
+              <CubeTableInput
                 className="w-36"
                 name={'host' satisfies keyof EmailSenderRow}
                 value={host}
@@ -112,7 +116,7 @@ export const EmailSenders = (props: EmailSendersProps) => {
         >
           {(port, row) =>
             row.isEditing ? (
-              <CosTableInput
+              <CubeTableInput
                 className="w-16"
                 name={'port' satisfies keyof EmailSenderRow}
                 value={port}
@@ -154,7 +158,7 @@ export const EmailSenders = (props: EmailSendersProps) => {
         >
           {(username, row) =>
             row.isEditing ? (
-              <CosTableInput
+              <CubeTableInput
                 className="w-20"
                 name={'username' satisfies keyof EmailSenderRow}
                 value={username}

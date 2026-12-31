@@ -1,6 +1,6 @@
 import { PropsWithChildren, useContext } from 'react'
 import { DataCenterContext } from './DataCenterContext'
-import { CosTimeZoneContext } from '@cube-frontend/ui-library'
+import { CubeTimeZoneContext } from '@bigstack-oss/cube-ui'
 
 export const CosTimeZoneProvider = (props: PropsWithChildren) => {
   const { children } = props
@@ -12,8 +12,8 @@ export const CosTimeZoneProvider = (props: PropsWithChildren) => {
   const { utcTimeZone } = dataCenter
 
   return (
-    <CosTimeZoneContext.Provider value={utcTimeZone}>
+    <CubeTimeZoneContext.Provider value={utcTimeZone}>
       {children}
-    </CosTimeZoneContext.Provider>
+    </CubeTimeZoneContext.Provider>
   )
 }

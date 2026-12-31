@@ -9,8 +9,9 @@ import {
   CubeHyperlink,
   CubeStroke,
   CubeModal,
+  CubeUpload,
 } from '@bigstack-oss/cube-ui'
-import { CosLogConsole, CosUpload } from '@cube-frontend/ui-library'
+import { CosLogConsole } from '@cube-frontend/ui-library'
 import { UpsertTriggersPayload } from '../../../upsertTriggersUtils'
 import { useUploadScript } from './useUploadScript'
 
@@ -82,9 +83,9 @@ export const PersonalizedScriptModal = (
   const renderFilePath = () => {
     if (!scriptInfo?.content || !scriptInfo.name) return null
     return (
-      <CosUpload.File disabled={isValidating} onCancel={onScriptClear}>
+      <CubeUpload.File disabled={isValidating} onCancel={onScriptClear}>
         {scriptInfo.name}
-      </CosUpload.File>
+      </CubeUpload.File>
     )
   }
 
@@ -134,7 +135,7 @@ export const PersonalizedScriptModal = (
       bodyRef={modalBodyRef}
     >
       <div className="flex flex-col gap-y-8">
-        <CosUpload
+        <CubeUpload
           disabled={isValidating}
           buttonText={t(
             'events.triggers.upsert.personalizedScript.uploadScript',
@@ -145,8 +146,8 @@ export const PersonalizedScriptModal = (
           onFileChange={onFileChange}
         >
           {renderFilePath()}
-          {!!errorMessage && <CosUpload.Error message={errorMessage} />}
-        </CosUpload>
+          {!!errorMessage && <CubeUpload.Error message={errorMessage} />}
+        </CubeUpload>
         <CubeStroke type="dot" />
         <CubeButton
           size="lg"

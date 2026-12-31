@@ -1,4 +1,4 @@
-import { CosBackButton } from '@cube-frontend/ui-library'
+import { CubeBackButton } from '@bigstack-oss/cube-ui'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import { PropsWithChildren } from 'react'
 import { Link } from 'react-router'
@@ -12,14 +12,14 @@ export const UpsertStorageLayout = (props: UpsertStorageLayoutProps) => {
 
   return (
     <div className="my-1 flex flex-col gap-y-4">
-      <CosBackButton
+      <CubeBackButton
         backButtonContainer={{
           Component: Link,
           props: { to: CosRoutesEnum.INTEGRATIONS_STORAGES_PAGE },
         }}
       >
         {title}
-      </CosBackButton>
+      </CubeBackButton>
       {children}
     </div>
   )

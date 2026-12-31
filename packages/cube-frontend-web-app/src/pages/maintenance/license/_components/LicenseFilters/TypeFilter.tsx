@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { GetLicensesTypesEnum } from '@cube-frontend/api'
-import { CosDropdown } from '@cube-frontend/ui-library'
+import { CubeDropdown } from '@bigstack-oss/cube-ui'
 import { useLicenseTypeTranslations as useLicenseTypeTranslations } from '../useLicenseTypeTranslations'
 
 const licenseTypes = Object.values(GetLicensesTypesEnum)
@@ -42,7 +42,7 @@ export const TypeFilter = (props: TypeFilterProps) => {
   }
 
   return (
-    <CosDropdown
+    <CubeDropdown
       size="sm"
       type="checkbox"
       variant="withFilter"
@@ -50,22 +50,22 @@ export const TypeFilter = (props: TypeFilterProps) => {
       onAllCheckChange={handleSelectAllLicenseTypes}
       onClearSelection={handleClearLicenseTypesClick}
     >
-      <CosDropdown.Trigger placeholder={t('maintenance.license.types')}>
+      <CubeDropdown.Trigger placeholder={t('maintenance.license.types')}>
         {selectedLicenseTypes.length > 0
           ? t('maintenance.license.types')
           : undefined}
-      </CosDropdown.Trigger>
-      <CosDropdown.Menu>
+      </CubeDropdown.Trigger>
+      <CubeDropdown.Menu>
         {licenseTypes.map((licenseType) => (
-          <CosDropdown.Item
+          <CubeDropdown.Item
             key={licenseType}
             item={licenseType}
             onClick={() => handleLicenseTypeClick(licenseType)}
           >
             {licenseTranslations[licenseType]}
-          </CosDropdown.Item>
+          </CubeDropdown.Item>
         ))}
-      </CosDropdown.Menu>
-    </CosDropdown>
+      </CubeDropdown.Menu>
+    </CubeDropdown>
   )
 }

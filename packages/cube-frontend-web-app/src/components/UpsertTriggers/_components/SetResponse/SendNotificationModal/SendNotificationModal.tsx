@@ -1,8 +1,7 @@
 import { ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
 import { isEqual } from 'lodash'
 import xor from 'lodash/xor'
-import { CubeModal } from '@bigstack-oss/cube-ui'
-import { CosContentSwitcher } from '@cube-frontend/ui-library'
+import { CubeModal, CubeContentSwitcher } from '@bigstack-oss/cube-ui'
 import { UpsertTriggersPayload } from '../../../upsertTriggersUtils'
 import { EmailRecipientTableRow, SlackChannelTableRow } from '../SetResponse'
 import { EmailBatchActionTable } from './EmailBatchActionTable'
@@ -142,20 +141,20 @@ export const SendNotificationModal = (props: SendNotificationModalProps) => {
       onCloseClick={onModalClose}
     >
       <div className="flex flex-col gap-y-8">
-        <CosContentSwitcher variant="default">
-          <CosContentSwitcher.Item
+        <CubeContentSwitcher variant="default">
+          <CubeContentSwitcher.Item
             isActive={activeTab === 'Email'}
             onClick={() => setActiveTab('Email')}
           >
             {t('events.triggers.upsert.sendNotification.email')}
-          </CosContentSwitcher.Item>
-          <CosContentSwitcher.Item
+          </CubeContentSwitcher.Item>
+          <CubeContentSwitcher.Item
             isActive={activeTab === 'Slack'}
             onClick={() => setActiveTab('Slack')}
           >
             {t('events.triggers.upsert.sendNotification.slack')}
-          </CosContentSwitcher.Item>
-        </CosContentSwitcher>
+          </CubeContentSwitcher.Item>
+        </CubeContentSwitcher>
         {renderContent()}
       </div>
     </CubeModal>

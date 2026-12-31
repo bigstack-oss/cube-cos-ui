@@ -3,7 +3,8 @@ import {
   GetMetricByTypesMetricTypeEnum,
   GrafanaApiGetGrafanaTopInstancesRequest,
 } from '@cube-frontend/api'
-import { CosDropdown, CosGeneralPanel } from '@cube-frontend/ui-library'
+import { CubeDropdown } from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
 import { usePolling } from '@cube-frontend/web-app/hooks/usePolling'
 import { shouldDisplayLoading } from '@cube-frontend/web-app/utils/loadingDisplay'
@@ -79,22 +80,22 @@ export const VmRankingPanel = () => {
         className="flex-1"
         topic={t('home.chart.vm.rankingTop10')}
         rightSlot={
-          <CosDropdown type="radio" selectedItems={selectedMetricTypes}>
-            <CosDropdown.Trigger>
+          <CubeDropdown type="radio" selectedItems={selectedMetricTypes}>
+            <CubeDropdown.Trigger>
               {selectedMetricTypeDisplay}
-            </CosDropdown.Trigger>
-            <CosDropdown.Menu>
+            </CubeDropdown.Trigger>
+            <CubeDropdown.Menu>
               {vmRankingOptions.map((item) => (
-                <CosDropdown.Item
+                <CubeDropdown.Item
                   key={item.metricType}
                   item={item}
                   onClick={() => handleItemClick(item)}
                 >
                   {item.name}
-                </CosDropdown.Item>
+                </CubeDropdown.Item>
               ))}
-            </CosDropdown.Menu>
-          </CosDropdown>
+            </CubeDropdown.Menu>
+          </CubeDropdown>
         }
       >
         <RankingChart ranking={ranking} isLoading={showLoading} />

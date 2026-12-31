@@ -1,12 +1,8 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { CubeButton } from '@bigstack-oss/cube-ui'
-import {
-  MonochromeDelete,
-  MonochromeEdit,
-  MonochromeOverflowMenuHorizontal,
-} from '@bigstack-oss/cube-ui/icons'
-import { CosOverflowMenu } from '@cube-frontend/ui-library'
+import { CubeButton, CubeOverflowMenu } from '@bigstack-oss/cube-ui'
+import { MonochromeDelete, MonochromeEdit } from '@bigstack-oss/cube-ui/icons'
+import { MoreActionsButton } from '@cube-frontend/web-app/components/MoreActionsButton'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import { StorageRow } from '../storageUtils'
 import { UseStorageTable } from './useStorageTable'
@@ -55,18 +51,13 @@ export const StorageRowActions = (props: StorageRowActionsProps) => {
           />
         )}
       </div>
-      <CosOverflowMenu
-        triggerElement={
-          <MonochromeOverflowMenuHorizontal className="icon-md cursor-pointer" />
-        }
-      >
-        <CosOverflowMenu.Item
+      <CubeOverflowMenu triggerElement={<MoreActionsButton />}>
+        <CubeOverflowMenu.Item
           title={t('integrations.storages.setDefaultStorage')}
-          type="plain"
           disabled={setDefaultStatus.disabled}
           onClick={() => rowActions.setDefault(row.name)}
         />
-      </CosOverflowMenu>
+      </CubeOverflowMenu>
     </div>
   )
 }

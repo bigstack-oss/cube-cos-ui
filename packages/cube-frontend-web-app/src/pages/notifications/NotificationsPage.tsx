@@ -1,9 +1,11 @@
 import { Notification } from '@cube-frontend/api'
-import { renderCubeNotificationLink } from '@bigstack-oss/cube-ui'
+import {
+  renderCubeNotificationLink,
+  CubePagination,
+  CubeSearchBarGlobal,
+} from '@bigstack-oss/cube-ui'
 import {
   CosGeneralPanel,
-  CosPagination,
-  CosSearchBarGlobal,
   GetCosViewDetailsTable,
   useExpandedRowIdSet,
 } from '@cube-frontend/ui-library'
@@ -122,7 +124,7 @@ export const NotificationsPage = () => {
       topic={t('notifications.title')}
       rightSlot={
         <>
-          <CosSearchBarGlobal
+          <CubeSearchBarGlobal
             variant="regular"
             value={query.keyword}
             onChange={(e) => onKeywordChange(e.target.value)}
@@ -177,7 +179,7 @@ export const NotificationsPage = () => {
             {(_, row) => renderMessage(row)}
           </NotificationsTable.Column>
         </NotificationsTable>
-        <CosPagination
+        <CubePagination
           isLoading={showLoading}
           totalItems={pagedNotifications?.page.totalItemCount ?? 0}
           currentPage={query.currentPage}

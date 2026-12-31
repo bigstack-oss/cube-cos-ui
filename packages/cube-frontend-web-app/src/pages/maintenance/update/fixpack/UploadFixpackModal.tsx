@@ -1,5 +1,4 @@
-import { CubeStroke, CubeModal } from '@bigstack-oss/cube-ui'
-import { CosUpload } from '@cube-frontend/ui-library'
+import { CubeStroke, CubeModal, CubeUpload } from '@bigstack-oss/cube-ui'
 import { fixpacksApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { HttpStatusCode, isAxiosError } from 'axios'
@@ -196,7 +195,7 @@ export const UploadFixpackModal = (props: UploadFixpackModalProps) => {
           <label htmlFor={pkgInputId} className="primary-body4 font-semibold">
             {t('maintenance.update.fixpack.uploadModal.uploadFixpack')}
           </label>
-          <CosUpload
+          <CubeUpload
             className="w-full"
             buttonText={t(
               'maintenance.update.fixpack.uploadModal.uploadFromComputer',
@@ -208,24 +207,24 @@ export const UploadFixpackModal = (props: UploadFixpackModalProps) => {
             onFileChange={pkgFileUpload.start}
           >
             {pkgFileUpload.isUploading && (
-              <CosUpload.ProgressBar
+              <CubeUpload.ProgressBar
                 fileName={pkgFileUpload.fileName}
                 progress={pkgFileUpload.progress}
                 onAbortClick={() => onAbortClick(pkgFileUpload.abort)}
               />
             )}
             {pkgFileUpload.isUploaded && (
-              <CosUpload.File onCancel={pkgFileUpload.reset}>
+              <CubeUpload.File onCancel={pkgFileUpload.reset}>
                 {pkgFileUpload.fileName}
-              </CosUpload.File>
+              </CubeUpload.File>
             )}
             {!!pkgFileUpload.errorMessage && (
-              <CosUpload.Error
+              <CubeUpload.Error
                 message={pkgFileUpload.errorMessage}
                 onClose={pkgFileUpload.clearError}
               />
             )}
-          </CosUpload>
+          </CubeUpload>
         </div>
         <div className="flex flex-col items-start gap-y-3">
           <label
@@ -234,7 +233,7 @@ export const UploadFixpackModal = (props: UploadFixpackModalProps) => {
           >
             {t('maintenance.update.fixpack.uploadModal.uploadChecksum')}
           </label>
-          <CosUpload
+          <CubeUpload
             className="w-full"
             buttonText={t(
               'maintenance.update.fixpack.uploadModal.chooseChecksum',
@@ -246,24 +245,24 @@ export const UploadFixpackModal = (props: UploadFixpackModalProps) => {
             onFileChange={checksumFileUpload.start}
           >
             {checksumFileUpload.isUploading && (
-              <CosUpload.ProgressBar
+              <CubeUpload.ProgressBar
                 fileName={checksumFileUpload.fileName}
                 progress={checksumFileUpload.progress}
                 onAbortClick={() => onAbortClick(checksumFileUpload.abort)}
               />
             )}
             {checksumFileUpload.isUploaded && (
-              <CosUpload.File onCancel={checksumFileUpload.reset}>
+              <CubeUpload.File onCancel={checksumFileUpload.reset}>
                 {checksumFileUpload.fileName}
-              </CosUpload.File>
+              </CubeUpload.File>
             )}
             {!!checksumFileUpload.errorMessage && (
-              <CosUpload.Error
+              <CubeUpload.Error
                 message={checksumFileUpload.errorMessage}
                 onClose={checksumFileUpload.clearError}
               />
             )}
-          </CosUpload>
+          </CubeUpload>
         </div>
       </>
     )

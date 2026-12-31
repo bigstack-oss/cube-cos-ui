@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CosDropdown } from '@cube-frontend/ui-library'
+import { CubeDropdown } from '@bigstack-oss/cube-ui'
 import { FilterOptions } from './useEventsChartQuery'
 
 type FilterDropdownProps<Key extends keyof FilterOptions> = {
@@ -44,19 +44,19 @@ export const FilterDropdown = <Key extends keyof FilterOptions>(
   const renderOptions = () => {
     return options.map((option) => {
       return (
-        <CosDropdown.Item
+        <CubeDropdown.Item
           key={option}
           item={option}
           onClick={() => handleItemClick(option)}
         >
           {option}
-        </CosDropdown.Item>
+        </CubeDropdown.Item>
       )
     })
   }
 
   return (
-    <CosDropdown
+    <CubeDropdown
       size="sm"
       type="checkbox"
       selectedItems={selectedItems}
@@ -64,10 +64,10 @@ export const FilterDropdown = <Key extends keyof FilterOptions>(
       disabled={false}
       isLoading={isLoading}
     >
-      <CosDropdown.Trigger placeholder={filterLabel}>
+      <CubeDropdown.Trigger placeholder={filterLabel}>
         {selectedValue?.length ? filterLabel : undefined}
-      </CosDropdown.Trigger>
-      <CosDropdown.Menu>{renderOptions()}</CosDropdown.Menu>
-    </CosDropdown>
+      </CubeDropdown.Trigger>
+      <CubeDropdown.Menu>{renderOptions()}</CubeDropdown.Menu>
+    </CubeDropdown>
   )
 }

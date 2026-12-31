@@ -3,12 +3,11 @@ import {
   ListNodeGPUCardsResponseDataInnerAttachedInstancesInner,
 } from '@cube-frontend/api'
 import {
-  GetCosBasicTable,
-  CosTableRow,
-  CosPagination,
+  CubePagination,
   ItemsPerPage,
   DEFAULT_ITEMS_PER_PAGE,
-} from '@cube-frontend/ui-library'
+} from '@bigstack-oss/cube-ui'
+import { GetCosBasicTable, CosTableRow } from '@cube-frontend/ui-library'
 import { toReadableUsedSize } from '@cube-frontend/web-app/utils/byte'
 import { useMemo, useState } from 'react'
 import { getItemsInView } from './utils'
@@ -121,7 +120,7 @@ export const FullViewInstanceTable = (props: FullViewInstanceTableProps) => {
           {(_, row) => renderActions(row)}
         </InstanceTable.Column>
       </InstanceTable>
-      <CosPagination
+      <CubePagination
         totalItems={instances.length}
         currentPage={currentPage}
         itemsPerPage={itemPerPage}

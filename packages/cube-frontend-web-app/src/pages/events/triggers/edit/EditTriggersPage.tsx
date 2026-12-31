@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { CosBackButton } from '@cube-frontend/ui-library'
+import { CubeBackButton } from '@bigstack-oss/cube-ui'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import { EditTriggers } from '@cube-frontend/web-app/components/UpsertTriggers/EditTriggers'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -59,7 +59,7 @@ export const EditTriggersPage = () => {
 
   return (
     <div className="flex flex-col gap-3">
-      <CosBackButton
+      <CubeBackButton
         backButtonContainer={{
           Component: Link,
           props: {
@@ -68,7 +68,7 @@ export const EditTriggersPage = () => {
         }}
       >
         {t('events.triggers.edit.title')}
-      </CosBackButton>
+      </CubeBackButton>
       <EditTriggers
         isPublishing={isPublishing}
         isInitialDataLoading={isInitialDataLoading}

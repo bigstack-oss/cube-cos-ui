@@ -8,13 +8,14 @@ import {
   CubeButton,
   CubeLoadingSpinner,
   CubeStatus,
+  CubeTableInput,
 } from '@bigstack-oss/cube-ui'
 import {
   MonochromeEdit,
   MonochromeWarningFilled,
   MonochromeX,
 } from '@bigstack-oss/cube-ui/icons'
-import { CosGeneralPanel, CosTableInput } from '@cube-frontend/ui-library'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { toReadableSizeString } from '@cube-frontend/web-app/utils/byte'
 import { isEmpty } from 'lodash'
 import { twMerge } from 'tailwind-merge'
@@ -260,7 +261,7 @@ export const NodeDevices = (props: NodeDevicesProps) => {
         >
           {(osd, row, rowIndex) =>
             row.isEditing ? (
-              <CosTableInput
+              <CubeTableInput
                 className="h-[34px] w-[50px]"
                 placeholder={t('nodes.details.devices.osdReweight')}
                 value={row.dataForEdit.osdReweight}

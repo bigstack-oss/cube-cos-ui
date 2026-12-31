@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { ListTuningSpecResponseDataInner } from '@cube-frontend/api'
-import { CosPagination, CosSearchBarFilter } from '@cube-frontend/ui-library'
+import { CubePagination, CubeSearchBarFilter } from '@bigstack-oss/cube-ui'
 import { TuningSpecTable } from './TuningSpecTable'
 import { UseSpecFilter } from './useSpecFilter'
 import { useSpecRows } from './useSpecRows'
@@ -31,7 +31,7 @@ export const TuningSpecTableSection = (props: TuningSpecTableSectionProps) => {
   return (
     <div className="flex flex-col gap-y-4">
       <div className="w-[480px]">
-        <CosSearchBarFilter
+        <CubeSearchBarFilter
           placeholder={t('maintenance.tunings.upsert.searchKeyPlaceholder')}
           value={filter.keyword}
           isLoading={isLoading}
@@ -45,7 +45,7 @@ export const TuningSpecTableSection = (props: TuningSpecTableSectionProps) => {
         rows={paginatedRows}
         onRowClick={onSpecSelect}
       />
-      <CosPagination
+      <CubePagination
         isLoading={isLoading}
         totalItems={matchedRows.length}
         currentPage={filter.currentPage}

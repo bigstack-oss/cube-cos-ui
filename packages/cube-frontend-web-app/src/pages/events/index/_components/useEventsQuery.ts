@@ -1,5 +1,5 @@
 import { GetEventsTypeEnum } from '@cube-frontend/api'
-import { DatePickerDates, ItemsPerPage } from '@cube-frontend/ui-library'
+import { CubeDatePickerDates, ItemsPerPage } from '@bigstack-oss/cube-ui'
 import { EventsQuery, queryToSearchParams, searchParamsToQuery } from './utils'
 import { useSearchParamsQuery } from '@cube-frontend/web-app/hooks/useSearchParamsQuery'
 
@@ -16,7 +16,7 @@ type UseEventsQuery = {
   eventsQuery: EventsQuery
   onTypeChange: (type: GetEventsTypeEnum) => void
   onKeywordChange: (keyword: string) => void
-  onDatesChange: (dates: DatePickerDates) => void
+  onDatesChange: (dates: CubeDatePickerDates) => void
   onFieldChange: <Key extends keyof FilterOptions>(
     key: Key,
     value: string,
@@ -52,7 +52,7 @@ export const useEventsQuery = (): UseEventsQuery => {
     }))
   }
 
-  const onDatesChange = (dates: DatePickerDates): void => {
+  const onDatesChange = (dates: CubeDatePickerDates): void => {
     setQuery((prev) => ({
       ...prev,
       startDate: dates.start,

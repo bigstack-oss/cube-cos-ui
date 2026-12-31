@@ -2,7 +2,8 @@ import { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
 import dayjs from 'dayjs'
-import { CosContentSwitcher, CosGeneralPanel } from '@cube-frontend/ui-library'
+import { CubeContentSwitcher } from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 
 type MaintenanceUpdateLayoutProps = {
@@ -49,8 +50,8 @@ export const MaintenanceUpdateLayout = (
           </div>
         </div>
       </CosGeneralPanel>
-      <CosContentSwitcher variant="default" size="md">
-        <CosContentSwitcher.Item
+      <CubeContentSwitcher variant="default" size="md">
+        <CubeContentSwitcher.Item
           isActive={
             location.pathname === CosRoutesEnum.MAINTENANCE_UPDATE_FIRMWARE_PAGE
           }
@@ -61,8 +62,8 @@ export const MaintenanceUpdateLayout = (
           }
         >
           {t('maintenance.update.firmware.firmwareList')}
-        </CosContentSwitcher.Item>
-        <CosContentSwitcher.Item
+        </CubeContentSwitcher.Item>
+        <CubeContentSwitcher.Item
           isActive={
             location.pathname === CosRoutesEnum.MAINTENANCE_UPDATE_FIXPACK_PAGE
           }
@@ -73,8 +74,8 @@ export const MaintenanceUpdateLayout = (
           }
         >
           {t('maintenance.update.fixpack.fixpackList')}
-        </CosContentSwitcher.Item>
-      </CosContentSwitcher>
+        </CubeContentSwitcher.Item>
+      </CubeContentSwitcher>
       {children}
     </div>
   )

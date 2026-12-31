@@ -1,5 +1,5 @@
 import { ReactNode } from 'react'
-import { CosDropdown } from '@cube-frontend/ui-library'
+import { CubeDropdown } from '@bigstack-oss/cube-ui'
 import { GPUSupportResourceType } from '@cube-frontend/api'
 import { MigBackedVgpuTable } from './tables/MigBackedVgpuTable'
 import { SriovVgpuTable } from './tables/SriovVgpuTable'
@@ -50,7 +50,7 @@ export const StepEditResource = (props: StepEditResourceProps) => {
     const label = t(GpuTypeLabelKeyMap[type])
 
     return (
-      <CosDropdown.Item
+      <CubeDropdown.Item
         key={type}
         item={type}
         onClick={() => onResourceTypeChange(type)}
@@ -59,7 +59,7 @@ export const StepEditResource = (props: StepEditResourceProps) => {
         {isSupported
           ? label
           : `${label} (${t('nodes.details.editGpuType.notSupported')})`}
-      </CosDropdown.Item>
+      </CubeDropdown.Item>
     )
   }
 
@@ -99,7 +99,7 @@ export const StepEditResource = (props: StepEditResourceProps) => {
   return (
     <div className="flex w-full flex-col gap-y-5">
       <div className="w-fit">
-        <CosDropdown
+        <CubeDropdown
           size="md"
           type="radio"
           variant="regular"
@@ -107,11 +107,11 @@ export const StepEditResource = (props: StepEditResourceProps) => {
           selectedItems={[selectedResourceType]}
           disabled={supportResourceTypes.length === 0}
         >
-          <CosDropdown.Trigger>{dropdownTriggerText}</CosDropdown.Trigger>
-          <CosDropdown.Menu>
+          <CubeDropdown.Trigger>{dropdownTriggerText}</CubeDropdown.Trigger>
+          <CubeDropdown.Menu>
             {gpuTypeOptions.map(renderDropdownItem)}
-          </CosDropdown.Menu>
-        </CosDropdown>
+          </CubeDropdown.Menu>
+        </CubeDropdown>
       </div>
       {renderContent()}
     </div>

@@ -6,7 +6,8 @@ import {
   UpdateTriggerRequest,
   TriggerResponseTypesEnum,
 } from '@cube-frontend/api'
-import { CosTableRow, DEFAULT_ITEMS_PER_PAGE } from '@cube-frontend/ui-library'
+import { DEFAULT_ITEMS_PER_PAGE } from '@bigstack-oss/cube-ui'
+import { CosTableRow } from '@cube-frontend/ui-library'
 import { paginationQuerySchema } from '@cube-frontend/web-app/utils/pagination'
 import { UpsertTriggersPayload } from '@cube-frontend/web-app/components/UpsertTriggers/upsertTriggersUtils'
 import { TFunction } from 'i18next'

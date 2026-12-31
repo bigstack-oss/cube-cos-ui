@@ -1,5 +1,5 @@
 import { NodeRole } from '@cube-frontend/api'
-import { ItemsPerPage } from '@cube-frontend/ui-library'
+import { ItemsPerPage } from '@bigstack-oss/cube-ui'
 import { useSearchParamsQuery } from '@cube-frontend/web-app/hooks/useSearchParamsQuery'
 import { queryToSearchParams, searchParamsToQuery } from './utils'
 

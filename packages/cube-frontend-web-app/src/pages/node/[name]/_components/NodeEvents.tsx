@@ -7,12 +7,11 @@ import {
   Node,
 } from '@cube-frontend/api'
 import {
-  CosGeneralPanel,
-  CosPagination,
+  CubePagination,
   DEFAULT_ITEMS_PER_PAGE,
-  GetCosBasicTable,
   ItemsPerPage,
-} from '@cube-frontend/ui-library'
+} from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel, GetCosBasicTable } from '@cube-frontend/ui-library'
 import { eventsApi } from '@cube-frontend/web-app/api/cosApi'
 import { TimeRangeDropdown } from '@cube-frontend/web-app/components/TimeRangeDropdown/TimeRangeDropdown'
 import { useTimeRange } from '@cube-frontend/web-app/components/TimeRangeDropdown/useTimeRange'
@@ -137,7 +136,7 @@ export const NodeEvents = (props: NodeEventsProps) => {
           {(metadata) => JSON.stringify(metadata)}
         </EventTable.Column>
       </EventTable>
-      <CosPagination
+      <CubePagination
         isLoading={showLoading}
         totalItems={response?.page.totalItemCount ?? 0}
         currentPage={paginationParams.page}

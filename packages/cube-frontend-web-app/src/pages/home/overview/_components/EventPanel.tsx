@@ -7,11 +7,8 @@ import {
   GetAbstractedEventsResponseData,
   GetAbstractedEventsTypeEnum,
 } from '@cube-frontend/api'
-import {
-  CosContentSwitcher,
-  CosDashboardPanel,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+import { CubeContentSwitcher } from '@bigstack-oss/cube-ui'
+import { CosDashboardPanel, GetCosBasicTable } from '@cube-frontend/ui-library'
 import { eventsApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
@@ -88,26 +85,26 @@ export const EventPanel = () => {
       isTimeLoading={showLoading}
     >
       <div className="flex flex-col gap-y-3">
-        <CosContentSwitcher variant="default" size="sm">
-          <CosContentSwitcher.Item
+        <CubeContentSwitcher variant="default" size="sm">
+          <CubeContentSwitcher.Item
             isActive={eventType === 'system'}
             onClick={() => setEventType('system')}
           >
             {t('events.system')}
-          </CosContentSwitcher.Item>
-          <CosContentSwitcher.Item
+          </CubeContentSwitcher.Item>
+          <CubeContentSwitcher.Item
             isActive={eventType === 'host'}
             onClick={() => setEventType('host')}
           >
             {t('events.host')}
-          </CosContentSwitcher.Item>
-          <CosContentSwitcher.Item
+          </CubeContentSwitcher.Item>
+          <CubeContentSwitcher.Item
             isActive={eventType === 'instance'}
             onClick={() => setEventType('instance')}
           >
             {t('events.instance')}
-          </CosContentSwitcher.Item>
-        </CosContentSwitcher>
+          </CubeContentSwitcher.Item>
+        </CubeContentSwitcher>
         <EventTable rows={rows} isLoading={showLoading}>
           <EventTable.Column label={t('events.severity')} property="severity" />
           <EventTable.Column

@@ -3,8 +3,11 @@ import {
   Node,
   NodeStatusEnum,
 } from '@cube-frontend/api'
-import { CubeHyperlink, CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
-import { CosBackButton } from '@cube-frontend/ui-library'
+import {
+  CubeHyperlink,
+  CubeLoadingSpinner,
+  CubeBackButton,
+} from '@bigstack-oss/cube-ui'
 import { grafanaApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
@@ -42,14 +45,14 @@ export const NodeDetailsHeader = (props: NodeDetailsHeaderProps) => {
 
     return (
       <>
-        <CosBackButton.Divider />
-        <CosBackButton.Link
+        <CubeBackButton.Divider />
+        <CubeBackButton.Link
           href={grafanaLinkResponse?.link}
           target="_blank"
           onClick={noop}
         >
           {t('nodes.details.monitor')}
-        </CosBackButton.Link>
+        </CubeBackButton.Link>
       </>
     )
   }
@@ -58,7 +61,7 @@ export const NodeDetailsHeader = (props: NodeDetailsHeaderProps) => {
     const render = (text: string, colorClass: string) => {
       return (
         <>
-          <CosBackButton.Divider />
+          <CubeBackButton.Divider />
           <div className="flex items-center gap-x-1.5">
             <span
               className={twMerge('secondary-body6 font-semibold', colorClass)}
@@ -98,17 +101,17 @@ export const NodeDetailsHeader = (props: NodeDetailsHeaderProps) => {
   const getTitleBottomContent = () => {
     return (
       <>
-        <CosBackButton.BarChart
+        <CubeBackButton.BarChart
           label={t('nodes.details.cpu')}
           progress={node?.vcpu.usedPercent ?? 0}
         />
-        <CosBackButton.Divider />
-        <CosBackButton.BarChart
+        <CubeBackButton.Divider />
+        <CubeBackButton.BarChart
           label={t('nodes.details.ram')}
           progress={node?.memory.usedPercent ?? 0}
         />
-        <CosBackButton.Divider />
-        <CosBackButton.BarChart
+        <CubeBackButton.Divider />
+        <CubeBackButton.BarChart
           label={t('nodes.details.diskUsage')}
           progress={node?.storage.usedPercent ?? 0}
         />
@@ -119,7 +122,7 @@ export const NodeDetailsHeader = (props: NodeDetailsHeaderProps) => {
 
   return (
     <div className="flex items-center justify-between">
-      <CosBackButton
+      <CubeBackButton
         isLoading={!node}
         onClick={noop}
         titleRightContent={getLinks()}
@@ -132,7 +135,7 @@ export const NodeDetailsHeader = (props: NodeDetailsHeaderProps) => {
         }}
       >
         {node?.hostname ?? ''}
-      </CosBackButton>
+      </CubeBackButton>
       {node?.ipmi.isSupported && (
         <Link to={CosRoutesEnum.NODE_IPMI_CONTROL_PAGE(node.hostname)}>
           <CubeHyperlink variant="text-inline" onClick={noop}>

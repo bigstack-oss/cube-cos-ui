@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DEFAULT_ITEMS_PER_PAGE, ItemsPerPage } from '@cube-frontend/ui-library'
+import { DEFAULT_ITEMS_PER_PAGE, ItemsPerPage } from '@bigstack-oss/cube-ui'
 
 export const paginationQuerySchema = z.object({
   currentPage: z

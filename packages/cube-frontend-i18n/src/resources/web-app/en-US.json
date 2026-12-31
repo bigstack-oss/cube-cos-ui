@@ -19,6 +19,7 @@
   "common.action.copy": "Copy",
   "common.action.delete": "Delete",
   "common.action.edit": "Edit",
+  "common.action.more": "More Actions",
   "common.action.refresh": "Refresh",
   "common.node.roles.control-converged": "Control-converged",
   "common.node.roles.control": "Control",

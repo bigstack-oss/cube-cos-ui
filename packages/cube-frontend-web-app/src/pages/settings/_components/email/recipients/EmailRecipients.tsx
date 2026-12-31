@@ -1,7 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { EmailRecipientResponse } from '@cube-frontend/api'
-import { CubeLoadingSpinner, CubeModal } from '@bigstack-oss/cube-ui'
-import { CosTableInput, GetCosBasicTable } from '@cube-frontend/ui-library'
+import {
+  CubeLoadingSpinner,
+  CubeModal,
+  CubeTableInput,
+} from '@bigstack-oss/cube-ui'
+import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import { EmailRecipientsHeader } from './EmailRecipientsHeader'
 import { EmailRecipientRow } from './emailRecipientsUtils'
 import { ActionCell } from './tableCells/ActionCell'
@@ -63,7 +67,7 @@ export const EmailRecipients = (props: EmailRecipientsProps) => {
         >
           {(address, row) =>
             row.isEditing ? (
-              <CosTableInput
+              <CubeTableInput
                 name="address"
                 placeholder={t('settings.emailRecipients.email')}
                 value={address}
@@ -87,7 +91,7 @@ export const EmailRecipients = (props: EmailRecipientsProps) => {
         >
           {(note, row) =>
             row.isEditing ? (
-              <CosTableInput
+              <CubeTableInput
                 name="note"
                 placeholder={t('settings.emailRecipients.note')}
                 value={note}

@@ -2,7 +2,7 @@ import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { upperFirst } from 'lodash'
 import { NodeRole } from '@cube-frontend/api'
-import { CosDropdown } from '@cube-frontend/ui-library'
+import { CubeDropdown } from '@bigstack-oss/cube-ui'
 import { DataCenterContext } from '../context/DataCenterContext'
 
 export type RoleFilterProps = {
@@ -40,7 +40,7 @@ export const RoleFilter = (props: RoleFilterProps) => {
   }
 
   return (
-    <CosDropdown
+    <CubeDropdown
       size="sm"
       type="checkbox"
       variant="withFilter"
@@ -48,20 +48,20 @@ export const RoleFilter = (props: RoleFilterProps) => {
       onAllCheckChange={onAllCheckChange}
       onClearSelection={onClearSelection}
     >
-      <CosDropdown.Trigger placeholder={t('nodes.roles')}>
+      <CubeDropdown.Trigger placeholder={t('nodes.roles')}>
         {selectedRoles.length ? t('nodes.roles') : undefined}
-      </CosDropdown.Trigger>
-      <CosDropdown.Menu>
+      </CubeDropdown.Trigger>
+      <CubeDropdown.Menu>
         {allRoles.map((role) => (
-          <CosDropdown.Item
+          <CubeDropdown.Item
             key={role}
             item={role}
             onClick={() => onRoleClick(role)}
           >
             {upperFirst(t(`common.node.roles.${role}`))}
-          </CosDropdown.Item>
+          </CubeDropdown.Item>
         ))}
-      </CosDropdown.Menu>
-    </CosDropdown>
+      </CubeDropdown.Menu>
+    </CubeDropdown>
   )
 }

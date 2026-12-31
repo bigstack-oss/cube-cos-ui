@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { GetLicensesProductsEnum } from '@cube-frontend/api'
-import { CosDropdown } from '@cube-frontend/ui-library'
+import { CubeDropdown } from '@bigstack-oss/cube-ui'
 
 const products = Object.values(GetLicensesProductsEnum)
 
@@ -35,7 +35,7 @@ export const ProductFilter = (props: ProductFilterProps) => {
   }
 
   return (
-    <CosDropdown
+    <CubeDropdown
       size="sm"
       type="checkbox"
       variant="withFilter"
@@ -43,22 +43,22 @@ export const ProductFilter = (props: ProductFilterProps) => {
       onAllCheckChange={handleSelectAllProduct}
       onClearSelection={handleClearProductsClick}
     >
-      <CosDropdown.Trigger placeholder={t('maintenance.license.products')}>
+      <CubeDropdown.Trigger placeholder={t('maintenance.license.products')}>
         {selectedProducts.length > 0
           ? t('maintenance.license.products')
           : undefined}
-      </CosDropdown.Trigger>
-      <CosDropdown.Menu>
+      </CubeDropdown.Trigger>
+      <CubeDropdown.Menu>
         {products.map((product) => (
-          <CosDropdown.Item
+          <CubeDropdown.Item
             key={product}
             item={product}
             onClick={() => handleProductClick(product)}
           >
             {product}
-          </CosDropdown.Item>
+          </CubeDropdown.Item>
         ))}
-      </CosDropdown.Menu>
-    </CosDropdown>
+      </CubeDropdown.Menu>
+    </CubeDropdown>
   )
 }

@@ -1,8 +1,7 @@
 import { useContext, useEffect, useId, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HttpStatusCode, isAxiosError } from 'axios'
-import { CubeStroke, CubeModal } from '@bigstack-oss/cube-ui'
-import { CosUpload } from '@cube-frontend/ui-library'
+import { CubeStroke, CubeModal, CubeUpload } from '@bigstack-oss/cube-ui'
 import { firmwaresApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { Md5Verification } from '../_components/Md5Verification'
@@ -198,7 +197,7 @@ export const UploadFirmwareModal = (props: UploadFirmwareModalProps) => {
           <label htmlFor={pkgInputId} className="primary-body4 font-semibold">
             {t('maintenance.update.firmware.uploadModal.uploadFirmware')}
           </label>
-          <CosUpload
+          <CubeUpload
             className="w-full"
             buttonText={t(
               'maintenance.update.firmware.uploadModal.uploadFromComputer',
@@ -210,24 +209,24 @@ export const UploadFirmwareModal = (props: UploadFirmwareModalProps) => {
             onFileChange={pkgFileUpload.start}
           >
             {pkgFileUpload.isUploading && (
-              <CosUpload.ProgressBar
+              <CubeUpload.ProgressBar
                 fileName={pkgFileUpload.fileName}
                 progress={pkgFileUpload.progress}
                 onAbortClick={() => onAbortClick(pkgFileUpload.abort)}
               />
             )}
             {pkgFileUpload.isUploaded && (
-              <CosUpload.File onCancel={pkgFileUpload.reset}>
+              <CubeUpload.File onCancel={pkgFileUpload.reset}>
                 {pkgFileUpload.fileName}
-              </CosUpload.File>
+              </CubeUpload.File>
             )}
             {!!pkgFileUpload.errorMessage && (
-              <CosUpload.Error
+              <CubeUpload.Error
                 message={pkgFileUpload.errorMessage}
                 onClose={pkgFileUpload.clearError}
               />
             )}
-          </CosUpload>
+          </CubeUpload>
         </div>
         <div className="flex flex-col items-start gap-y-3">
           <label
@@ -236,7 +235,7 @@ export const UploadFirmwareModal = (props: UploadFirmwareModalProps) => {
           >
             {t('maintenance.update.firmware.uploadModal.uploadChecksum')}
           </label>
-          <CosUpload
+          <CubeUpload
             className="w-full"
             buttonText={t(
               'maintenance.update.firmware.uploadModal.chooseChecksum',
@@ -248,24 +247,24 @@ export const UploadFirmwareModal = (props: UploadFirmwareModalProps) => {
             onFileChange={checksumFileUpload.start}
           >
             {checksumFileUpload.isUploading && (
-              <CosUpload.ProgressBar
+              <CubeUpload.ProgressBar
                 fileName={checksumFileUpload.fileName}
                 progress={checksumFileUpload.progress}
                 onAbortClick={() => onAbortClick(checksumFileUpload.abort)}
               />
             )}
             {checksumFileUpload.isUploaded && (
-              <CosUpload.File onCancel={checksumFileUpload.reset}>
+              <CubeUpload.File onCancel={checksumFileUpload.reset}>
                 {checksumFileUpload.fileName}
-              </CosUpload.File>
+              </CubeUpload.File>
             )}
             {!!checksumFileUpload.errorMessage && (
-              <CosUpload.Error
+              <CubeUpload.Error
                 message={checksumFileUpload.errorMessage}
                 onClose={checksumFileUpload.clearError}
               />
             )}
-          </CosUpload>
+          </CubeUpload>
         </div>
       </>
     )

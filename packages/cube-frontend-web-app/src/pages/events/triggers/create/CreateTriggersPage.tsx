@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
-import { CosBackButton } from '@cube-frontend/ui-library'
+import { CubeBackButton } from '@bigstack-oss/cube-ui'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import { CreateTriggers } from '@cube-frontend/web-app/components/UpsertTriggers/CreateTriggers'
 import { UpsertTriggersPayload } from '@cube-frontend/web-app/components/UpsertTriggers/upsertTriggersUtils'
@@ -41,7 +41,7 @@ export const CreateTriggersPage = () => {
 
   return (
     <div className="flex flex-col gap-3">
-      <CosBackButton
+      <CubeBackButton
         backButtonContainer={{
           Component: Link,
           props: {
@@ -50,7 +50,7 @@ export const CreateTriggersPage = () => {
         }}
       >
         {t('events.triggers.create.title')}
-      </CosBackButton>
+      </CubeBackButton>
       <CreateTriggers
         isPublishing={isPublishing}
         errorMessage={errorState?.api?.msg || errorState?.native.message}

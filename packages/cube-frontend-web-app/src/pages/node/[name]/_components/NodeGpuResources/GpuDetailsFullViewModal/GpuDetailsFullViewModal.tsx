@@ -1,7 +1,6 @@
 import { ReactNode, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CubeModal } from '@bigstack-oss/cube-ui'
-import { CosContentSwitcher } from '@cube-frontend/ui-library'
+import { CubeModal, CubeContentSwitcher } from '@bigstack-oss/cube-ui'
 import { GPUResourceType } from '@cube-frontend/api'
 import {
   GpuResourceRow,
@@ -106,21 +105,21 @@ export const GpuDetailsFullViewModal = (
       onCloseClick={onClose}
     >
       <div className="flex flex-col gap-y-8">
-        <CosContentSwitcher variant="default">
-          <CosContentSwitcher.Item
+        <CubeContentSwitcher variant="default">
+          <CubeContentSwitcher.Item
             isActive={activeTab === 'profiles'}
             onClick={() => setActiveTab('profiles')}
             disabled={isProfilesTabEmpty}
           >
             {tabTitleMap['profiles']}
-          </CosContentSwitcher.Item>
-          <CosContentSwitcher.Item
+          </CubeContentSwitcher.Item>
+          <CubeContentSwitcher.Item
             isActive={activeTab === 'instances'}
             onClick={() => setActiveTab('instances')}
           >
             {tabTitleMap['instances']}
-          </CosContentSwitcher.Item>
-        </CosContentSwitcher>
+          </CubeContentSwitcher.Item>
+        </CubeContentSwitcher>
         {tableContent()}
       </div>
     </CubeModal>

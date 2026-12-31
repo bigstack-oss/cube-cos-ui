@@ -1,4 +1,4 @@
-import { CosDropdown } from '@cube-frontend/ui-library'
+import { CubeDropdown } from '@bigstack-oss/cube-ui'
 import { TimeRange, useTimeRangeLabels } from './timeRangeUtils'
 
 export type TimeRangeDropdownProps<T extends readonly TimeRange[]> = {
@@ -16,23 +16,25 @@ export const TimeRangeDropdown = <T extends readonly TimeRange[]>(
   const timeRangeLabels = useTimeRangeLabels()
 
   return (
-    <CosDropdown
+    <CubeDropdown
       type="radio"
       selectedItems={[selectedItem]}
       disabled={disabled}
     >
-      <CosDropdown.Trigger>{timeRangeLabels[selectedItem]}</CosDropdown.Trigger>
-      <CosDropdown.Menu>
+      <CubeDropdown.Trigger>
+        {timeRangeLabels[selectedItem]}
+      </CubeDropdown.Trigger>
+      <CubeDropdown.Menu>
         {timeRanges.map((timeRange) => (
-          <CosDropdown.Item
+          <CubeDropdown.Item
             key={timeRange}
             item={timeRange}
             onClick={() => onChange(timeRange)}
           >
             {timeRangeLabels[timeRange]}
-          </CosDropdown.Item>
+          </CubeDropdown.Item>
         ))}
-      </CosDropdown.Menu>
-    </CosDropdown>
+      </CubeDropdown.Menu>
+    </CubeDropdown>
   )
 }
