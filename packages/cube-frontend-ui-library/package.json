@@ -13,7 +13,8 @@
     "tsgo": "tsgo",
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build",
-    "serve-storybook": "pnpm dlx http-server ./storybook-static"
+    "serve-storybook": "pnpm dlx http-server ./storybook-static",
+    "test": "vitest run"
   },
   "main": "./src/index.ts",
   "dependencies": {
@@ -42,11 +43,12 @@
     "vite-plugin-svgr": "catalog:"
   },
   "devDependencies": {
+    "@storybook/addon-docs": "^10.3.5",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "code-inspector-plugin": "catalog:",
     "vite": "catalog:",
-    "@storybook/addon-docs": "^10.3.5"
+    "vitest": "catalog:"
   },
   "peerDependencies": {
     "react": "catalog:",
