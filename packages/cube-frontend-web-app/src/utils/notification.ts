@@ -1,5 +1,5 @@
 import { Notification } from '@cube-frontend/api'
-import { CosNotificationType, CosToastType } from '@cube-frontend/ui-library'
+import { CubeNotificationType, CubeToastType } from '@bigstack-oss/cube-ui'
 import dayjs from 'dayjs'
 import { noop } from 'lodash'
 import { createElement } from 'react'
@@ -8,11 +8,11 @@ import { CosRoutesEnum } from '../enum/routes'
 import { TFunction } from 'i18next'
 
 type NotificationToastArgs = {
-  type: CosNotificationType
+  type: CubeNotificationType
   titleI18nKey: `notifications.${Notification['id']}.title`
   messageI18nKey: `notifications.${Notification['id']}.message`
   messageI18nArgs: Record<string, unknown>
-  linkProps: CosToastType['link']
+  linkProps: CubeToastType['link']
   time: string
 }
 
@@ -22,7 +22,7 @@ export const notificationToToastArgs = (
 ): NotificationToastArgs => {
   const { id, time } = notification
 
-  const type: CosNotificationType = notification.id.endsWith('E')
+  const type: CubeNotificationType = notification.id.endsWith('E')
     ? 'error'
     : 'positive'
 

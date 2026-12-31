@@ -5,12 +5,12 @@ import {
   CubeButton,
   CubeLoadingSpinner,
   CubeStroke,
+  CubeInlineNotification,
+  CubeModal,
 } from '@bigstack-oss/cube-ui'
 import { MonochromePlus } from '@bigstack-oss/cube-ui/icons'
 import {
   CosGeneralPanel,
-  CosInlineNotification,
-  CosModal,
   CosPagination,
   GetCosBasicTable,
 } from '@cube-frontend/ui-library'
@@ -69,13 +69,13 @@ export const EventsTriggersPage = () => {
           </CubeButton>
         </Link>
         {operationErrors.map((error, index) => (
-          <CosInlineNotification
+          <CubeInlineNotification
             key={error.id}
             type="error"
             onClose={() => onOperationErrorClose(index)}
           >
             {error.message}
-          </CosInlineNotification>
+          </CubeInlineNotification>
         ))}
         <CubeStroke type="dot" />
         <TriggersTable rows={rows} isLoading={isLoading}>
@@ -125,7 +125,7 @@ export const EventsTriggersPage = () => {
           onPageChange={onPageChange}
           onItemsPerPageChange={onItemsPerPageChange}
         />
-        <CosModal
+        <CubeModal
           title={t('events.triggers.deleteModal.title')}
           size="sm"
           isOpen={!!toBeDeletedRowId}
@@ -138,7 +138,7 @@ export const EventsTriggersPage = () => {
               name: toBeDeletedRowId,
             })}
           </div>
-        </CosModal>
+        </CubeModal>
       </div>
     </CosGeneralPanel>
   )

@@ -4,8 +4,13 @@ import {
   GetTriggerMaterialsResponseDataResponseScriptType,
   TriggerResponseScript,
 } from '@cube-frontend/api'
-import { CubeButton, CubeHyperlink, CubeStroke } from '@bigstack-oss/cube-ui'
-import { CosLogConsole, CosModal, CosUpload } from '@cube-frontend/ui-library'
+import {
+  CubeButton,
+  CubeHyperlink,
+  CubeStroke,
+  CubeModal,
+} from '@bigstack-oss/cube-ui'
+import { CosLogConsole, CosUpload } from '@cube-frontend/ui-library'
 import { UpsertTriggersPayload } from '../../../upsertTriggersUtils'
 import { useUploadScript } from './useUploadScript'
 
@@ -119,7 +124,7 @@ export const PersonalizedScriptModal = (
   )
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={isModalOpen}
       title={t('events.triggers.upsert.personalizedScript')}
       actionText={t('events.triggers.upsert.personalizedScript.setResponse')}
@@ -154,6 +159,6 @@ export const PersonalizedScriptModal = (
         </CubeButton>
         {renderTestResult()}
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

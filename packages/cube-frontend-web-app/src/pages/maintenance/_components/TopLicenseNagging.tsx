@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { CosNagging } from '@cube-frontend/ui-library'
+import { CubeNagging } from '@bigstack-oss/cube-ui'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { quickStartUrl } from '@cube-frontend/web-app/utils/help'
 import { useInvalidMessageList } from '@cube-frontend/web-app/hooks/license/useLicenseInvalidMessageList'
@@ -28,7 +28,7 @@ export const TopLicenseNagging = () => {
   }
 
   return (
-    <CosNagging
+    <CubeNagging
       className="w-full"
       variant="top"
       type="error"

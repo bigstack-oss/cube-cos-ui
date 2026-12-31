@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 import { nodesApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
@@ -42,7 +42,7 @@ export const AddDiskModal = (props: AddDiskModalProps) => {
   }
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={isOpen}
       size="sm"
       title={t('nodes.details.devices.addDiskModal.title', {
@@ -90,6 +90,6 @@ export const AddDiskModal = (props: AddDiskModalProps) => {
           />
         </div>
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

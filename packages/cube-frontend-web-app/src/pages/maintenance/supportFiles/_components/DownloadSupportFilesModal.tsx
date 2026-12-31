@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CubeCheckbox } from '@bigstack-oss/cube-ui'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeCheckbox, CubeModal } from '@bigstack-oss/cube-ui'
 import { SupportFile } from '@cube-frontend/api'
 import { SupportFileRow } from '../MaintenanceSupportFilesPage'
 import { formatSupportFilesTimestamp } from '@cube-frontend/web-app/utils/date'
@@ -50,7 +49,7 @@ export const DownloadSupportFilesModal = (
   }
 
   return (
-    <CosModal
+    <CubeModal
       title={t('maintenance.supportFiles.downloadModal.title')}
       size="sm"
       isOpen={isOpen}
@@ -84,6 +83,6 @@ export const DownloadSupportFilesModal = (
           ))}
         </div>
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

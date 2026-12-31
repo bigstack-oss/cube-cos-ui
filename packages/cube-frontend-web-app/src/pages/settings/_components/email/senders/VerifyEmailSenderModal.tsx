@@ -8,8 +8,7 @@ import {
 } from 'react'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
-import { CubeInput } from '@bigstack-oss/cube-ui'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeInput, CubeModal } from '@bigstack-oss/cube-ui'
 import { settingsApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
@@ -84,7 +83,7 @@ export const VerifyEmailSenderModal = (props: VerifyEmailSenderModalProps) => {
   }
 
   return (
-    <CosModal
+    <CubeModal
       title={t('settings.emailSender.modal.title')}
       size="sm"
       isOpen={isOpen}
@@ -115,6 +114,6 @@ export const VerifyEmailSenderModal = (props: VerifyEmailSenderModalProps) => {
           onKeyDown={onKeyDown}
         />
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

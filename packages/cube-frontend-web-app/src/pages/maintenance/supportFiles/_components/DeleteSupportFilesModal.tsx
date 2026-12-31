@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 import { SupportFileRow } from '../MaintenanceSupportFilesPage'
 
 export type DeleteSupportFilesModalProps = {
@@ -17,7 +17,7 @@ export const DeleteSupportFilesModal = (
   const { t } = useTranslation()
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={!!supportFiles}
       title={t('maintenance.supportFiles.deleteModal.title')}
       size="sm"
@@ -29,6 +29,6 @@ export const DeleteSupportFilesModal = (
       <p className="primary-body2 text-functional-text">
         {t('maintenance.supportFiles.deleteModal.message')}
       </p>
-    </CosModal>
+    </CubeModal>
   )
 }

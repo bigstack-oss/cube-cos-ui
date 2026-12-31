@@ -1,4 +1,4 @@
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 import { firmwaresApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
@@ -37,7 +37,7 @@ export const DeleteFirmwareModal = (props: DeleteFirmwareModalProps) => {
   }
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={!!version}
       title={t('maintenance.update.firmware.deleteModal.title')}
       size="sm"
@@ -53,6 +53,6 @@ export const DeleteFirmwareModal = (props: DeleteFirmwareModalProps) => {
           components={{ bold: <b className="font-semibold" /> }}
         />
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react'
-import { CosInlineNotification, CosModal } from '@cube-frontend/ui-library'
+import { CubeInlineNotification, CubeModal } from '@bigstack-oss/cube-ui'
 import { ListNodeGPUCardsResponseDataInner } from '@cube-frontend/api'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
@@ -100,7 +100,7 @@ export const EditGPUResourceModal = (props: EditGPUResourceModalProps) => {
   }
 
   return (
-    <CosModal
+    <CubeModal
       size="sm"
       title={`${t('nodes.details.editGpuType')}: ${editingResource.name}`}
       isOpen={isModalOpen}
@@ -121,9 +121,9 @@ export const EditGPUResourceModal = (props: EditGPUResourceModalProps) => {
           reason belongs next to the button the operator is about to press again.
         */}
         {errorState && (
-          <CosInlineNotification type="error" isClosable={false}>
+          <CubeInlineNotification type="error" isClosable={false}>
             {errorState.api?.msg || errorState.native.message}
-          </CosInlineNotification>
+          </CubeInlineNotification>
         )}
         {isEditStep && (
           <StepEditResource
@@ -146,6 +146,6 @@ export const EditGPUResourceModal = (props: EditGPUResourceModalProps) => {
           />
         )}
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

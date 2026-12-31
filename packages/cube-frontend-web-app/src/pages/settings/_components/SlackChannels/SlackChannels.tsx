@@ -1,10 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { SlackChannelPostRequest } from '@cube-frontend/api'
-import {
-  CosModal,
-  CosTableInput,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
+import { CosTableInput, GetCosBasicTable } from '@cube-frontend/ui-library'
 import { SlackChannelsHeader } from './SlackChannelsHeader'
 import { SlackChannelRow } from './slackChannelsUtils'
 import { ActionCell } from './tableCells/ActionCell'
@@ -136,7 +133,7 @@ export const SlackChannels = (props: SlackChannelsProps) => {
           )}
         </SlackChannelTable.Column>
       </SlackChannelTable>
-      <CosModal
+      <CubeModal
         title={t('settings.slackChannels.deleteModal.title')}
         size="sm"
         isOpen={isDeleteModalOpen}
@@ -147,7 +144,7 @@ export const SlackChannels = (props: SlackChannelsProps) => {
         <p className="primary-body2 text-functional-text">
           {t('settings.slackChannels.deleteModal.message')}
         </p>
-      </CosModal>
+      </CubeModal>
     </div>
   )
 }

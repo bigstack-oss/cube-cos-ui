@@ -1,8 +1,11 @@
 import { ChangeEvent, useContext, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FqdnCertificate } from '@cube-frontend/api'
-import { CubeButton } from '@bigstack-oss/cube-ui'
-import { CosInlineNotification, CosModal } from '@cube-frontend/ui-library'
+import {
+  CubeButton,
+  CubeInlineNotification,
+  CubeModal,
+} from '@bigstack-oss/cube-ui'
 import { fqdnApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { parseErrorMessage } from '@cube-frontend/web-app/utils/errorMessage'
@@ -87,7 +90,7 @@ export const InstallCertificateModal = (
   const hasEveryFile = PEM_FIELDS.every((field) => files[field])
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={isOpen}
       title={t('settings.fqdn.installModal.title')}
       actionText={t('settings.fqdn.installModal.install')}
@@ -132,11 +135,11 @@ export const InstallCertificateModal = (
           {t('settings.fqdn.installModal.pemOnly')}
         </p>
         {errorMessage && (
-          <CosInlineNotification type="error" isClosable={false}>
+          <CubeInlineNotification type="error" isClosable={false}>
             {errorMessage}
-          </CosInlineNotification>
+          </CubeInlineNotification>
         )}
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

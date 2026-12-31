@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 
 export type EditConfirmModalProps = {
   isOpen: boolean
@@ -14,7 +14,7 @@ export const EditConfirmModal = (props: EditConfirmModalProps) => {
   const { t } = useTranslation()
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={isOpen}
       title={t('integrations.storages.upsert.editConfirmModal.title')}
       actionText={t('integrations.storages.upsert.editConfirmModal.yesUpdate')}
@@ -26,6 +26,6 @@ export const EditConfirmModal = (props: EditConfirmModalProps) => {
       <p className="whitespace-pre-wrap">
         {t('integrations.storages.upsert.editConfirmModal.message')}
       </p>
-    </CosModal>
+    </CubeModal>
   )
 }

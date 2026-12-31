@@ -3,13 +3,13 @@ import {
   ListFirmwaresResponseDataFirmwaresInnerStatusCurrentEnum as FirmwareStatus,
   ListFirmwaresResponseDataFirmwaresInner,
 } from '@cube-frontend/api'
-import { CosModalProps } from '@cube-frontend/ui-library'
+import { CubeModalProps } from '@bigstack-oss/cube-ui'
 import { UpdateProgressRow } from './updateActionUtils'
 import { useAvailableFirmwareUpdateModalActionProps } from './useAvailableFirmwareUpdateModalActionProps'
 import { useUpdatingFirmwareUpdateModalActionProps } from './useUpdatingFirmwareUpdateModalActionProps'
 
 export type UpdateFirmwareModalActionProps = Pick<
-  CosModalProps,
+  CubeModalProps,
   'actionText' | 'actionButtonProps' | 'isCancelButtonVisible' | 'onActionClick'
 >
 

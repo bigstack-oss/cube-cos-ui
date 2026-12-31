@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 import { UseStorageTable } from '../../_components/useStorageTable'
 
 type DeleteConfirmModalProps = {
@@ -12,7 +12,7 @@ export const DeleteConfirmModal = (props: DeleteConfirmModalProps) => {
   const { t } = useTranslation()
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={action.isConfirmModalOpen}
       size="sm"
       title={t('integrations.storages.deleteModal.title')}
@@ -26,6 +26,6 @@ export const DeleteConfirmModal = (props: DeleteConfirmModalProps) => {
           storageName: action.deleteTargetName,
         })}
       </p>
-    </CosModal>
+    </CubeModal>
   )
 }

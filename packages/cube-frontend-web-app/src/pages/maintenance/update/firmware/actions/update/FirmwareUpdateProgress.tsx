@@ -7,7 +7,8 @@ import {
   GetFirmwareUpgradeProgressResponseDataProgressesInnerPhaseEnum as ProgressPhase,
   GetFirmwareUpgradeProgressResponseDataProgressesInnerStatusCurrentEnum as ProgressStatus,
 } from '@cube-frontend/api'
-import { CosNagging, GetCosBasicTable } from '@cube-frontend/ui-library'
+import { CubeNagging } from '@bigstack-oss/cube-ui'
+import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import {
   MonochromeCheckmarkCircleFill,
   MonochromeCircleFill,
@@ -356,7 +357,7 @@ export const FirmwareUpdateProgress = (props: FirmwareUpdateProgressProps) => {
       </UpdateProgressTable>
       {renderBottomMessage()}
       {!isUpdated && (
-        <CosNagging
+        <CubeNagging
           variant="top"
           type="warning"
           title={t(

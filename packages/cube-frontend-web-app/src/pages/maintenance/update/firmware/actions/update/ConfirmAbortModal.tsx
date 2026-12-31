@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 import { firmwaresApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
@@ -39,7 +39,7 @@ export const ConfirmAbortModal = (props: ConfirmAbortModalProps) => {
   const { t } = useTranslation()
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={isOpen}
       size="sm"
       title={t('maintenance.update.firmware.abortModal.title')}
@@ -55,6 +55,6 @@ export const ConfirmAbortModal = (props: ConfirmAbortModalProps) => {
           components={{ bold: <b className="font-semibold" /> }}
         />
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

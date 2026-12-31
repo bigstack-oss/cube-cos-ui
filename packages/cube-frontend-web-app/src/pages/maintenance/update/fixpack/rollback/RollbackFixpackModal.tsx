@@ -4,7 +4,7 @@ import {
   GetFixpackUpdateProgressResponseDataOperationEnum,
   ListFixpacksResponseDataFixpacksInnerStatusCurrentEnum as StatusEnum,
 } from '@cube-frontend/api'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 import { useFixpackUpdateProgress } from '../_components/useFixpackUpdateProgress'
 import { SyncingStatus } from '../../_components/SyncingStatus'
 import { FixpackRollbackProgressView } from './FixpackRollbackProgressView'
@@ -97,13 +97,13 @@ export const RollbackFixpackModal = (props: RollbackFixpackModalProps) => {
   }
 
   return (
-    <CosModal
+    <CubeModal
       title={getModalTitle()}
       isOpen={isOpen}
       onCloseClick={onClose}
       {...modalActionButtonProps}
     >
       {renderContent()}
-    </CosModal>
+    </CubeModal>
   )
 }

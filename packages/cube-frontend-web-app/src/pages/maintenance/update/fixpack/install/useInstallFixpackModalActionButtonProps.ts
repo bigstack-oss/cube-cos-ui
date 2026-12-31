@@ -1,5 +1,5 @@
 import { ListFixpacksResponseDataFixpacksInner } from '@cube-frontend/api'
-import { CosModalProps } from '@cube-frontend/ui-library'
+import { CubeModalProps } from '@bigstack-oss/cube-ui'
 import { useMemo } from 'react'
 import {
   getIsReadyToReboot,
@@ -12,7 +12,7 @@ import { isInstallingStatuses } from '../computeFixpacksActionState'
 import { useTranslation } from 'react-i18next'
 
 type UseInstallFixpackModalActionButtonProps = Pick<
-  CosModalProps,
+  CubeModalProps,
   'actionText' | 'actionButtonProps' | 'isCancelButtonVisible' | 'onActionClick'
 >
 

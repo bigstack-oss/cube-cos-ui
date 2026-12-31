@@ -1,6 +1,7 @@
 import { ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
 import xor from 'lodash/xor'
-import { CosDropdown, CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
+import { CosDropdown } from '@cube-frontend/ui-library'
 import { GetPredefinedEventsTypesEnum } from '@cube-frontend/api'
 import {
   EventCategory,
@@ -260,7 +261,7 @@ export const AddAttributeModal = (props: AddAttributeModalProps) => {
   const renderContent = activeType ? renderContentFnMap[activeType] : () => null
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={isModalOpen}
       title={t('events.triggers.upsert.addAttributes.addAttributes')}
       actionText={t('events.triggers.upsert.addAttributes.addAttributes')}
@@ -298,6 +299,6 @@ export const AddAttributeModal = (props: AddAttributeModalProps) => {
         </CosDropdown>
       </div>
       {renderContent()}
-    </CosModal>
+    </CubeModal>
   )
 }

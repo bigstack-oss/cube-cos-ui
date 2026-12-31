@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ListFixpacksResponseDataFixpacksInner } from '@cube-frontend/api'
-import { CosModalProps } from '@cube-frontend/ui-library'
+import { CubeModalProps } from '@bigstack-oss/cube-ui'
 import {
   getIsReadyToReboot,
   getIsSoftRebooting,
@@ -15,7 +15,7 @@ import {
 } from '../computeFixpacksActionState'
 
 type UseRollbackFixpackModalActionButtonProps = Pick<
-  CosModalProps,
+  CubeModalProps,
   'actionText' | 'actionButtonProps' | 'isCancelButtonVisible' | 'onActionClick'
 >
 

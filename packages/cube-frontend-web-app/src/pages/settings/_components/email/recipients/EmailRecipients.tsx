@@ -1,11 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { EmailRecipientResponse } from '@cube-frontend/api'
-import { CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
-import {
-  CosModal,
-  CosTableInput,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+import { CubeLoadingSpinner, CubeModal } from '@bigstack-oss/cube-ui'
+import { CosTableInput, GetCosBasicTable } from '@cube-frontend/ui-library'
 import { EmailRecipientsHeader } from './EmailRecipientsHeader'
 import { EmailRecipientRow } from './emailRecipientsUtils'
 import { ActionCell } from './tableCells/ActionCell'
@@ -123,7 +119,7 @@ export const EmailRecipients = (props: EmailRecipientsProps) => {
           )}
         </EmailRecipientTable.Column>
       </EmailRecipientTable>
-      <CosModal
+      <CubeModal
         title={t('settings.emailRecipients.deleteModal.title')}
         size="sm"
         isOpen={isDeleteModalOpen}
@@ -134,7 +130,7 @@ export const EmailRecipients = (props: EmailRecipientsProps) => {
         <p className="primary-body2 text-functional-text">
           {t('settings.emailRecipients.deleteModal.message')}
         </p>
-      </CosModal>
+      </CubeModal>
     </div>
   )
 }

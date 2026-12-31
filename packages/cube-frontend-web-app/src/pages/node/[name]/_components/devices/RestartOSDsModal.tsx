@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { CosModal } from '@cube-frontend/ui-library'
+import { CubeModal } from '@bigstack-oss/cube-ui'
 import { nodesApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { DeviceRow } from './nodeDevicesUtils'
@@ -42,7 +42,7 @@ export const RestartOSDsModal = (props: RestartOSDsModalProps) => {
   }
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={isOpen}
       size="sm"
       title={t('nodes.details.devices.restartOSDModal.title')}
@@ -60,6 +60,6 @@ export const RestartOSDsModal = (props: RestartOSDsModalProps) => {
           components={{ bold: <span className="font-bold" /> }}
         />
       </p>
-    </CosModal>
+    </CubeModal>
   )
 }

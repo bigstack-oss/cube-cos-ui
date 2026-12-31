@@ -1,8 +1,8 @@
 import { useContext, useEffect, useId, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HttpStatusCode, isAxiosError } from 'axios'
-import { CubeStroke } from '@bigstack-oss/cube-ui'
-import { CosModal, CosUpload } from '@cube-frontend/ui-library'
+import { CubeStroke, CubeModal } from '@bigstack-oss/cube-ui'
+import { CosUpload } from '@cube-frontend/ui-library'
 import { firmwaresApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { Md5Verification } from '../_components/Md5Verification'
@@ -272,7 +272,7 @@ export const UploadFirmwareModal = (props: UploadFirmwareModalProps) => {
   }
 
   return (
-    <CosModal
+    <CubeModal
       title={t('maintenance.update.firmware.uploadModal.title')}
       isOpen={isOpen}
       actionText={t('maintenance.update.firmware.uploadModal.done')}
@@ -296,6 +296,6 @@ export const UploadFirmwareModal = (props: UploadFirmwareModalProps) => {
           />
         )}
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }

@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { CosModal, CosNagging } from '@cube-frontend/ui-library'
+import { CubeModal, CubeNagging } from '@bigstack-oss/cube-ui'
 import { nodesApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
@@ -41,7 +41,7 @@ export const RemoveDiskModal = (props: RemoveDiskModalProps) => {
   }
 
   return (
-    <CosModal
+    <CubeModal
       isOpen={isOpen}
       size="sm"
       className="min-w-[720px]"
@@ -110,7 +110,7 @@ export const RemoveDiskModal = (props: RemoveDiskModalProps) => {
               />
             </div>
             {targetRow.osd.pgs > 0 && (
-              <CosNagging
+              <CubeNagging
                 className="w-full"
                 type="warning"
                 variant="top"
@@ -126,6 +126,6 @@ export const RemoveDiskModal = (props: RemoveDiskModalProps) => {
           </>
         )}
       </div>
-    </CosModal>
+    </CubeModal>
   )
 }
