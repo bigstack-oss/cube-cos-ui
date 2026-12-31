@@ -3,15 +3,14 @@ import {
   CubeButton,
   CubeLoadingSpinner,
   CubeTooltip,
+  CubeOverflowMenu,
 } from '@bigstack-oss/cube-ui'
 import {
-  MonochromeOverflowMenuHorizontal,
   MonochromeWarningFilled,
   MonochromeFullScreen,
 } from '@bigstack-oss/cube-ui/icons'
 import {
   CosGeneralPanel,
-  CosOverflowMenu,
   GetCosViewDetailsTable,
   useExpandedRowIdSet,
 } from '@cube-frontend/ui-library'
@@ -21,6 +20,7 @@ import {
   Node,
   NodesApiListNodeGPUCardsRequest,
 } from '@cube-frontend/api'
+import { MoreActionsButton } from '@cube-frontend/web-app/components/MoreActionsButton'
 import { toReadableUsedSize } from '@cube-frontend/web-app/utils/byte'
 import GpuDetails from './GpuDetails'
 import { UnmeasurableValue } from './UnmeasurableValue'
@@ -210,30 +210,23 @@ const NodeGpuResources = (props: NodeGpuResourcesProps) => {
 
   const renderAction = (row: GpuResourceRow) => {
     return (
-      <CosOverflowMenu
-        triggerElement={
-          <MonochromeOverflowMenuHorizontal className="icon-md cursor-pointer" />
-        }
-      >
-        <CosOverflowMenu.Item
+      <CubeOverflowMenu triggerElement={<MoreActionsButton />}>
+        <CubeOverflowMenu.Item
           title={t('nodes.details.editGpuType')}
-          type="plain"
           onClick={() => openResourceEditModal(row)}
           disabled={isGpuTypeEditDisabled(row.status)}
         />
-        <CosOverflowMenu.Item
+        <CubeOverflowMenu.Item
           title={t('nodes.details.viewWorkloadHistory')}
-          type="plain"
           onClick={() => openHistory(row.links.workloadHistory)}
           disabled={!isGpuUtilizationHistorySupported(row.resourceType)}
         />
-        <CosOverflowMenu.Item
+        <CubeOverflowMenu.Item
           title={t('nodes.details.viewVramHistory')}
-          type="plain"
           onClick={() => openHistory(row.links.vramHistory)}
           disabled={!isGpuVramHistorySupported(row.resourceType)}
         />
-      </CosOverflowMenu>
+      </CubeOverflowMenu>
     )
   }
 

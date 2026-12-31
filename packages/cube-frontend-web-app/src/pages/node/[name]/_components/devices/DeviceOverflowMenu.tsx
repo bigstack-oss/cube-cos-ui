@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { ListNodeDevicesResponseDataInnerAvailabilityEnum } from '@cube-frontend/api'
 import {
-  CosOverflowMenu,
-  type CosOverflowMenuItemProps,
-} from '@cube-frontend/ui-library'
-import { MonochromeOverflowMenuHorizontal } from '@bigstack-oss/cube-ui/icons'
+  CubeOverflowMenu,
+  type CubeOverflowMenuItemProps,
+} from '@bigstack-oss/cube-ui'
+import { MoreActionsButton } from '@cube-frontend/web-app/components/MoreActionsButton'
 import { DeviceRow } from './nodeDevicesUtils'
 
 type DeviceOverflowMenuProps = {
@@ -26,8 +26,8 @@ export const DeviceOverflowMenu = (props: DeviceOverflowMenuProps) => {
 
   const { t } = useTranslation()
 
-  const getDiskActions = (): CosOverflowMenuItemProps[] => {
-    const actions: CosOverflowMenuItemProps[] = []
+  const getDiskActions = (): CubeOverflowMenuItemProps[] => {
+    const actions: CubeOverflowMenuItemProps[] = []
 
     const canAdd =
       row.availability ===
@@ -38,7 +38,6 @@ export const DeviceOverflowMenu = (props: DeviceOverflowMenuProps) => {
 
     if (canAdd) {
       actions.push({
-        type: 'plain',
         title: t('nodes.details.devices.addDisk'),
         onClick: onAddDiskClick,
       })
@@ -46,7 +45,6 @@ export const DeviceOverflowMenu = (props: DeviceOverflowMenuProps) => {
 
     if (canRemove) {
       actions.push({
-        type: 'plain',
         title: t('nodes.details.devices.removeDisk'),
         onClick: onRemoveDiskClick,
       })
@@ -55,17 +53,15 @@ export const DeviceOverflowMenu = (props: DeviceOverflowMenuProps) => {
     return actions
   }
 
-  const getOSDActions = (): CosOverflowMenuItemProps[] => {
+  const getOSDActions = (): CubeOverflowMenuItemProps[] => {
     if (!row.osd.daemons.length) return []
 
     return [
       {
-        type: 'plain',
         title: t('nodes.details.devices.removeOSDs'),
         onClick: onRemoveOSDsClick,
       },
       {
-        type: 'plain',
         title: t('nodes.details.devices.restartOSDs'),
         onClick: onRestartOSDsClick,
       },
@@ -79,20 +75,16 @@ export const DeviceOverflowMenu = (props: DeviceOverflowMenuProps) => {
   if (!diskActions.length && !osdActions.length) return null
 
   return (
-    <CosOverflowMenu
-      triggerElement={
-        <MonochromeOverflowMenuHorizontal className="icon-md cursor-pointer" />
-      }
-    >
+    <CubeOverflowMenu triggerElement={<MoreActionsButton />}>
       {diskActions.map((itemProps) => (
-        <CosOverflowMenu.Item key={itemProps.title} {...itemProps} />
+        <CubeOverflowMenu.Item key={itemProps.title} {...itemProps} />
       ))}
       {diskActions.length > 0 && osdActions.length > 0 && (
-        <CosOverflowMenu.Divider />
+        <CubeOverflowMenu.Divider />
       )}
       {osdActions.map((itemProps) => (
-        <CosOverflowMenu.Item key={itemProps.title} {...itemProps} />
+        <CubeOverflowMenu.Item key={itemProps.title} {...itemProps} />
       ))}
-    </CosOverflowMenu>
+    </CubeOverflowMenu>
   )
 }

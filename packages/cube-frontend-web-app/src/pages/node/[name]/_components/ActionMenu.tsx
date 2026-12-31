@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Node, OperateNodeIpmiOperationEnum } from '@cube-frontend/api'
-import { CubeButton, CubeModal } from '@bigstack-oss/cube-ui'
+import { CubeButton, CubeModal, CubeOverflowMenu } from '@bigstack-oss/cube-ui'
 import { MonochromePower } from '@bigstack-oss/cube-ui/icons'
-import { CosOverflowMenu } from '@cube-frontend/ui-library'
 import { canCreateSupportFile } from '@cube-frontend/web-app/utils/node'
 import { useConfirmOperationModal } from './useConfirmOperationModal'
 import { useIPMIOperations } from './useIPMIOperations'
@@ -50,59 +49,57 @@ export const ActionMenu = (props: ActionMenuProps) => {
   }
 
   return (
-    <CosOverflowMenu
-      triggerElement={
-        <CubeButton loading={isIPMIOperating} disabled={isInPoweringStatus}>
-          {t('nodes.details.action')}
-        </CubeButton>
-      }
-    >
-      <CosOverflowMenu.Title>
-        {t('nodes.details.action.basic')}
-      </CosOverflowMenu.Title>
-      <CosOverflowMenu.Item
-        type="plain"
-        title={t('nodes.details.action.createSupportFiles')}
-        disabled={!canCreateSupportFile(node)}
-        onClick={onCreateSupportFileClick}
-      />
-      {node.ipmi.isConnected && (
-        <>
-          <CosOverflowMenu.Divider />
-          <CosOverflowMenu.Title>
-            {t('nodes.details.action.ipmiControl')}
-          </CosOverflowMenu.Title>
-          {showPowerCycle && (
-            <CosOverflowMenu.Item
-              type="plain"
-              title={t('nodes.details.action.powerCycle')}
-              onClick={() =>
-                onOperationClick(OperateNodeIpmiOperationEnum.Powercycle)
-              }
-            />
-          )}
-          {showPowerOn && (
-            <CosOverflowMenu.Item
-              type="trailing-icon"
-              title={t('nodes.details.action.powerOn')}
-              TrailingIcon={MonochromePower}
-              onClick={() =>
-                onOperationClick(OperateNodeIpmiOperationEnum.Poweron)
-              }
-            />
-          )}
-          {showPowerOff && (
-            <CosOverflowMenu.Item
-              type="trailing-icon"
-              title={t('nodes.details.action.powerOff')}
-              TrailingIcon={MonochromePower}
-              onClick={() =>
-                onOperationClick(OperateNodeIpmiOperationEnum.Poweroff)
-              }
-            />
-          )}
-        </>
-      )}
+    <>
+      <CubeOverflowMenu
+        triggerElement={
+          <CubeButton loading={isIPMIOperating} disabled={isInPoweringStatus}>
+            {t('nodes.details.action')}
+          </CubeButton>
+        }
+      >
+        <CubeOverflowMenu.Title>
+          {t('nodes.details.action.basic')}
+        </CubeOverflowMenu.Title>
+        <CubeOverflowMenu.Item
+          title={t('nodes.details.action.createSupportFiles')}
+          disabled={!canCreateSupportFile(node)}
+          onClick={onCreateSupportFileClick}
+        />
+        {node.ipmi.isConnected && (
+          <>
+            <CubeOverflowMenu.Divider />
+            <CubeOverflowMenu.Title>
+              {t('nodes.details.action.ipmiControl')}
+            </CubeOverflowMenu.Title>
+            {showPowerCycle && (
+              <CubeOverflowMenu.Item
+                title={t('nodes.details.action.powerCycle')}
+                onClick={() =>
+                  onOperationClick(OperateNodeIpmiOperationEnum.Powercycle)
+                }
+              />
+            )}
+            {showPowerOn && (
+              <CubeOverflowMenu.Item
+                title={t('nodes.details.action.powerOn')}
+                trailing={<MonochromePower className="icon-md" />}
+                onClick={() =>
+                  onOperationClick(OperateNodeIpmiOperationEnum.Poweron)
+                }
+              />
+            )}
+            {showPowerOff && (
+              <CubeOverflowMenu.Item
+                title={t('nodes.details.action.powerOff')}
+                trailing={<MonochromePower className="icon-md" />}
+                onClick={() =>
+                  onOperationClick(OperateNodeIpmiOperationEnum.Poweroff)
+                }
+              />
+            )}
+          </>
+        )}
+      </CubeOverflowMenu>
       <CubeModal
         title={confirmationTitle}
         size="sm"
@@ -113,6 +110,6 @@ export const ActionMenu = (props: ActionMenuProps) => {
       >
         <p className="primary-body2 text-functional-text">{confirmationText}</p>
       </CubeModal>
-    </CosOverflowMenu>
+    </>
   )
 }

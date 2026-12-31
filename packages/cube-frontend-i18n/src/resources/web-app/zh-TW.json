@@ -19,6 +19,7 @@
   "common.action.copy": "複製",
   "common.action.delete": "刪除",
   "common.action.edit": "編輯",
+  "common.action.more": "更多操作",
   "common.action.refresh": "重新整理",
   "common.node.roles.control-converged": "管理融合",
   "common.node.roles.control": "管理",

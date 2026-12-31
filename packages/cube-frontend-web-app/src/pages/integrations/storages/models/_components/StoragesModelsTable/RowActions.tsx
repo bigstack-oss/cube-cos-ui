@@ -1,11 +1,8 @@
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CubeButton } from '@bigstack-oss/cube-ui'
-import {
-  MonochromeDelete,
-  MonochromeOverflowMenuHorizontal,
-} from '@bigstack-oss/cube-ui/icons'
-import { CosOverflowMenu } from '@cube-frontend/ui-library'
+import { CubeButton, CubeOverflowMenu } from '@bigstack-oss/cube-ui'
+import { MonochromeDelete } from '@bigstack-oss/cube-ui/icons'
+import { MoreActionsButton } from '@cube-frontend/web-app/components/MoreActionsButton'
 import {
   MODEL_UPLOAD_FILE_TYPE,
   StorageModelRow,
@@ -41,18 +38,13 @@ export const RowActions = (props: RowActionsProps) => {
         disabled={row.state.isProcessing}
         onClick={() => onRemove(row)}
       />
-      <CosOverflowMenu
-        triggerElement={
-          <MonochromeOverflowMenuHorizontal className="icon-md cursor-pointer" />
-        }
-      >
-        <CosOverflowMenu.Item
+      <CubeOverflowMenu triggerElement={<MoreActionsButton />}>
+        <CubeOverflowMenu.Item
           title={t('integrations.modelList.uploadToReplace')}
-          type="plain"
           disabled={row.state.isProcessing}
           onClick={selectFile}
         />
-      </CosOverflowMenu>
+      </CubeOverflowMenu>
       <UploadInput
         ref={inputRef}
         accept={MODEL_UPLOAD_FILE_TYPE}
