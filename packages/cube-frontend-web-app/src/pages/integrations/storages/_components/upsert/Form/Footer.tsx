@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { CosButton } from '@cube-frontend/ui-library'
+import { CubeButton } from '@bigstack-oss/cube-ui'
 
 export type FooterProps = {
   isSaving: boolean
@@ -18,17 +18,17 @@ export const Footer = (props: FooterProps) => {
   return (
     <div className="flex flex-col gap-y-3">
       <div className="flex items-center gap-x-4">
-        <CosButton
+        <CubeButton
           type="primary"
           onClick={onConfirm}
           loading={isSaving}
           disabled={isSubmitDisabled}
         >
           {submitButtonText}
-        </CosButton>
-        <CosButton type="ghost" onClick={onCancel} disabled={isSaving}>
+        </CubeButton>
+        <CubeButton type="ghost" onClick={onCancel} disabled={isSaving}>
           {t('integrations.storages.upsert.cancel')}
-        </CosButton>
+        </CubeButton>
       </div>
     </div>
   )

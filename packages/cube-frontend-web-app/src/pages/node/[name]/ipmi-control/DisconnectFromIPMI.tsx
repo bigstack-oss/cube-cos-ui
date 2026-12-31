@@ -1,12 +1,8 @@
 import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
-import {
-  CosButton,
-  CosGeneralPanel,
-  CosStroke,
-  CosToggle,
-} from '@cube-frontend/ui-library'
+import { CubeButton, CubeStroke, CubeToggle } from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { nodesApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
@@ -53,29 +49,29 @@ export const DisconnectFromIPMI = (props: DisconnectFromIPMIProps) => {
         <p className="primary-body5 text-functional-text">
           {t('nodes.ipmiControl.disconnectFromIpmi.message')}
         </p>
-        <CosToggle
+        <CubeToggle
           className="mt-4"
           label={t('nodes.ipmiControl.on')}
-          isOn={isOn}
+          checked={isOn}
           disabled={isDisconnecting}
-          onChange={setIsOn}
+          onCheckedChange={setIsOn}
         />
-        <CosStroke type="dot" />
+        <CubeStroke type="dot" />
         <div className="flex items-center gap-x-4">
-          <CosButton
+          <CubeButton
             loading={isDisconnecting}
             disabled={isOn}
             onClick={onConfirmClick}
           >
             {t('nodes.ipmiControl.confirm')}
-          </CosButton>
-          <CosButton
+          </CubeButton>
+          <CubeButton
             type="ghost"
             disabled={isDisconnecting}
             onClick={goBackToNodeDetailsPage}
           >
             {t('nodes.ipmiControl.cancel')}
-          </CosButton>
+          </CubeButton>
         </div>
       </div>
     </CosGeneralPanel>

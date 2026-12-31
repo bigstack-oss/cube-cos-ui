@@ -2,8 +2,8 @@ import { useContext, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { upperFirst, uniqueId } from 'lodash'
 import { GetIntegratedApplicationsResponseDataInner } from '@cube-frontend/api'
+import { CubeButton } from '@bigstack-oss/cube-ui'
 import {
-  CosButton,
   CosGeneralPanel,
   GetCosBasicTable,
   type CosTableRow,
@@ -59,9 +59,9 @@ export const IntegrationsApplicationsPage = () => {
         <ApplicationTable.Column property="url">
           {(url) => (
             <a target="_blank" href={url}>
-              <CosButton type="light" size="sm">
+              <CubeButton type="light" size="sm">
                 {t('integrations.applications.connect')}
-              </CosButton>
+              </CubeButton>
             </a>
           )}
         </ApplicationTable.Column>

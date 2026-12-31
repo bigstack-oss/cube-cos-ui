@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GetModuleHealthHistoryResponseDataHistoryInner } from '@cube-frontend/api'
-import { CosTooltip, CosTooltipInformation } from '@cube-frontend/ui-library'
+import { CubeTooltip, CubeTooltipInformation } from '@bigstack-oss/cube-ui'
 import { cubeTheme } from '@cube-frontend/ui-theme'
 import {
   BrushFilter,
@@ -35,7 +35,7 @@ export const HealthBrushTimeBar = (props: HealthBrushTimeBarProps) => {
 
   const hoverContent = {
     message: t('home.health.chart.dragHint'),
-  } satisfies CosTooltipInformation
+  } satisfies CubeTooltipInformation
 
   const [showDragHint, setShowDragHint] = useState(true)
 
@@ -47,7 +47,7 @@ export const HealthBrushTimeBar = (props: HealthBrushTimeBarProps) => {
   }, [brushDateTimeRange])
 
   return (
-    <CosTooltip
+    <CubeTooltip
       hoverContent={showDragHint ? hoverContent : undefined}
       placement="top-follow-cursor"
     >
@@ -93,6 +93,6 @@ export const HealthBrushTimeBar = (props: HealthBrushTimeBarProps) => {
           )}
         </HealthSegmentedBar>
       </div>
-    </CosTooltip>
+    </CubeTooltip>
   )
 }

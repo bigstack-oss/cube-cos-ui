@@ -3,14 +3,15 @@ import {
   GetHealthsResponseDataServicesInner,
 } from '@cube-frontend/api'
 import {
-  CosButton,
-  CosButtonSkeleton,
-  CosDashboardPanel,
-  CosLoadingSpinner,
-  CosSkeleton,
-} from '@cube-frontend/ui-library'
-import CheckmarkCircleFillIcon from '@cube-frontend/ui-library/icons/monochrome/checkmark_circle_fill.svg?react'
-import WarningFilledIcon from '@cube-frontend/ui-library/icons/monochrome/warning_filled.svg?react'
+  CubeButton,
+  CubeLoadingSpinner,
+  CubeSkeleton,
+} from '@bigstack-oss/cube-ui'
+import {
+  MonochromeCheckmarkCircleFill,
+  MonochromeWarningFilled,
+} from '@bigstack-oss/cube-ui/icons'
+import { CosDashboardPanel } from '@cube-frontend/ui-library'
 import { cva } from 'class-variance-authority'
 import { ClassValue } from 'class-variance-authority/types'
 import { range } from 'lodash'
@@ -42,11 +43,11 @@ const ServiceError = (props: ServiceErrorProps) => {
     <div className="flex items-center gap-x-5">
       <div className="flex items-center gap-x-2">
         {service.status.isFixing ? (
-          <CosLoadingSpinner variant="dot45" />
+          <CubeLoadingSpinner variant="dot45" />
         ) : service.status.current === 'ok' ? (
-          <CheckmarkCircleFillIcon className="icon-md text-status-positive" />
+          <MonochromeCheckmarkCircleFill className="icon-md text-status-positive" />
         ) : (
-          <WarningFilledIcon className="icon-md text-status-negative" />
+          <MonochromeWarningFilled className="icon-md text-status-negative" />
         )}
         <span className={nameLabel({ status: service.status.current })}>
           {serviceNameToLabel(service.name)}
@@ -71,9 +72,9 @@ const ServiceError = (props: ServiceErrorProps) => {
 const ErrorServiceSkeleton = () => {
   return (
     <div className="flex flex-1 items-center">
-      <CosSkeleton className="size-[13px]" />
-      <CosSkeleton className="ml-2 h-[16px] w-[129px]" />
-      <CosSkeleton className="ml-5 h-[16px] w-[80px]" />
+      <CubeSkeleton className="size-[13px]" />
+      <CubeSkeleton className="ml-2 h-[16px] w-[129px]" />
+      <CubeSkeleton className="ml-5 h-[16px] w-[80px]" />
     </div>
   )
 }
@@ -109,7 +110,7 @@ export const HealthError = (props: HealthErrorProps) => {
 
   const renderRepairButton = () => {
     if (isLoading) {
-      return <CosButtonSkeleton size="md" />
+      return <CubeButton.Skeleton size="md" />
     }
 
     if (isRepairDone) {
@@ -121,13 +122,13 @@ export const HealthError = (props: HealthErrorProps) => {
     }
 
     return (
-      <CosButton
+      <CubeButton
         size="md"
         loading={isRepairButtonLoading}
         onClick={onRepairClick}
       >
         {t('home.health.repair')}
-      </CosButton>
+      </CubeButton>
     )
   }
 

@@ -2,11 +2,8 @@ import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { uniqueId } from 'lodash'
 import { Node, NodesApiGetNodesRequest } from '@cube-frontend/api'
-import {
-  CosButton,
-  CosGeneralPanel,
-  CosPagination,
-} from '@cube-frontend/ui-library'
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel, CosPagination } from '@cube-frontend/ui-library'
 import { nodesApi } from '@cube-frontend/web-app/api/cosApi'
 import { useDebounce } from '@cube-frontend/web-app/hooks/useDebounce'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
@@ -105,12 +102,12 @@ export const NodeListPage = () => {
               roles={query.roles}
               handleRolesSelect={onRolesChange}
             />
-            <CosButton
+            <CubeButton
               onClick={openCreateSupportFilesModal}
               disabled={selectedNodes.length === 0}
             >
               {t('nodes.createSupportFiles')}
-            </CosButton>
+            </CubeButton>
           </div>
           <NodeTable
             rows={rows}

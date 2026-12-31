@@ -7,8 +7,8 @@ import {
   GetHealthHistoryModuleTypeEnum,
   GetServiceHealthHistoryResponseDataInnerHistoryInner,
 } from '@cube-frontend/api'
-import { CosHyperlink } from '@cube-frontend/ui-library'
-import ChevronRight from '@cube-frontend/ui-library/icons/monochrome/chevron_right.svg?react'
+import { CubeHyperlink } from '@bigstack-oss/cube-ui'
+import { MonochromeChevronRight } from '@bigstack-oss/cube-ui/icons'
 import { TimePoint } from '@cube-frontend/web-app/components/HealthSegmentedBar/createTimePoints'
 import { HealthSegmentedBar } from '@cube-frontend/web-app/components/HealthSegmentedBar/HealthSegmentedBar'
 import { moduleNameToLabel } from '../../homeHealthPageUtils'
@@ -50,15 +50,15 @@ export const ModuleHealth = (props: ModuleHealthProps) => {
   return (
     <div className="border-t border-t-functional-border-divider px-12 py-7 pb-3">
       <Link to={detailPageLink}>
-        <CosHyperlink
+        <CubeHyperlink
           className="text-functional-text"
           variant="icon-right"
-          Icon={ChevronRight}
+          Icon={MonochromeChevronRight}
           // Assign noop because `CosHyperlink` requires either `href` or `onClick` prop to be presented.
           onClick={noop}
         >
           {moduleNameToLabel(moduleName)}
-        </CosHyperlink>
+        </CubeHyperlink>
       </Link>
       {isLoading ? (
         <HealthBarSkeleton />

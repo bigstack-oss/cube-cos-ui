@@ -1,5 +1,6 @@
 import { GetMetricsResponseData } from '@cube-frontend/api'
-import { CosGeneralPanel, CosStroke } from '@cube-frontend/ui-library'
+import { CubeStroke } from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useContext, useMemo } from 'react'
 import { UsageMetricsItem } from './UsageMetricsItem'
@@ -36,7 +37,7 @@ export const UsagePanel = (props: UsagePanelProps) => {
         />
         {roleUsages.length > 0 && (
           <>
-            <CosStroke />
+            <CubeStroke />
             {/* A lone role spans the row like the data center item above. */}
             <div
               className={`grid gap-4 ${roleUsages.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { ListTuningSpecResponseDataInner } from '@cube-frontend/api'
 import { GetCosBasicTable } from '@cube-frontend/ui-library'
-import CheckmarkBold from '@cube-frontend/ui-library/icons/monochrome/checkmark_bold.svg?react'
+import { MonochromeCheckmarkBold } from '@bigstack-oss/cube-ui/icons'
 import { cva } from 'class-variance-authority'
 import { formatLimitation } from './formatLimitation'
 import { SpecRow } from './useSpecRows'
@@ -39,7 +39,7 @@ export const TuningSpecTable = (props: TuningSpecTableProps) => {
     >
       <SpecTable.Column fitContent={true}>
         {(_, row) => (
-          <CheckmarkBold
+          <MonochromeCheckmarkBold
             className={checkmark({
               isSelected: selectedSpec?.name === row.name,
             })}

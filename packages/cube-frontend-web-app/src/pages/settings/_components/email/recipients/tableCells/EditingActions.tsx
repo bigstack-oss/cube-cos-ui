@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { CosButton } from '@cube-frontend/ui-library'
-import Close from '@cube-frontend/ui-library/icons/monochrome/x.svg?react'
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import { MonochromeX } from '@bigstack-oss/cube-ui/icons'
 import { EmailRecipientRow } from '../emailRecipientsUtils'
 
 type EditingActionsProps = {
@@ -27,19 +27,20 @@ export const EditingActions = (props: EditingActionsProps) => {
 
   return (
     <div className="flex items-center justify-end gap-x-2">
-      <CosButton
+      <CubeButton
         usage="text-only"
         loading={isUpdating}
         disabled={!canSave}
         onClick={() => onSaveClick(row.id)}
       >
         {t('settings.emailRecipients.save')}
-      </CosButton>
-      <CosButton
+      </CubeButton>
+      <CubeButton
         className="rounded-full text-functional-text"
         type="ghost"
         usage="icon-only"
-        Icon={Close}
+        Icon={MonochromeX}
+        aria-label={t('common.action.cancel')}
         disabled={isUpdating}
         onClick={() => onCancelEditClick(row.id)}
       />

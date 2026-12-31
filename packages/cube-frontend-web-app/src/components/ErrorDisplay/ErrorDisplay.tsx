@@ -1,4 +1,4 @@
-import { CosButton } from '@cube-frontend/ui-library'
+import { CubeButton } from '@bigstack-oss/cube-ui'
 import { twMerge } from 'tailwind-merge'
 
 type ErrorDisplayProps = {
@@ -28,7 +28,7 @@ export const ErrorDisplay = (props: ErrorDisplayProps) => {
       <div className="primary-body3 w-[600px] text-center text-functional-text">
         {message}
       </div>
-      <CosButton onClick={onGoBackClick}>Go back</CosButton>
+      <CubeButton onClick={onGoBackClick}>Go back</CubeButton>
     </div>
   )
 }

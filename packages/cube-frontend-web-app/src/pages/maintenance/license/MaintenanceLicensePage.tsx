@@ -1,11 +1,8 @@
 import { useContext, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LicensesApiGetLicensesRequest } from '@cube-frontend/api'
-import {
-  CosGeneralPanel,
-  CosPagination,
-  CosStroke,
-} from '@cube-frontend/ui-library'
+import { CubeStroke } from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel, CosPagination } from '@cube-frontend/ui-library'
 import { licenseApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -80,7 +77,7 @@ export const MaintenanceLicensePage = () => {
     <CosGeneralPanel topic={t('maintenance.license.title')}>
       <div className="flex flex-col gap-y-6 pt-2">
         <LicenseActions onImportLicenseSuccess={handleLicenseImportSuccess} />
-        <CosStroke type="dot" />
+        <CubeStroke type="dot" />
         <div className="flex flex-col gap-y-2">
           <h5 className="primary-h5 text-functional-text">
             {t('maintenance.license.title')}

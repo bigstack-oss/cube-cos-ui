@@ -1,10 +1,10 @@
 import { MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  CosButton,
-  CosTooltip,
-  CosTooltipInformation,
-} from '@cube-frontend/ui-library'
+  CubeButton,
+  CubeTooltip,
+  CubeTooltipInformation,
+} from '@bigstack-oss/cube-ui'
 import { InstallActionState } from '../computeFixpacksActionState'
 
 type InstallActionProps = {
@@ -21,7 +21,7 @@ export const InstallAction = (props: InstallActionProps) => {
 
   const { t } = useTranslation()
 
-  const getHoverTooltipContent = (): CosTooltipInformation | undefined => {
+  const getHoverTooltipContent = (): CubeTooltipInformation | undefined => {
     if (isBlockedByOlderFixpack) {
       return {
         message: t(
@@ -45,11 +45,11 @@ export const InstallAction = (props: InstallActionProps) => {
   }
 
   return (
-    <CosTooltip hoverContent={getHoverTooltipContent()}>
+    <CubeTooltip hoverContent={getHoverTooltipContent()}>
       {/* Wrap the button with a <span> because the hover event doesn't work
       when the button is disabled. */}
       <span>
-        <CosButton
+        <CubeButton
           type="ghost"
           disabled={
             isBlockedByOlderFixpack ||
@@ -61,8 +61,8 @@ export const InstallAction = (props: InstallActionProps) => {
           {state === 'inProgress'
             ? t('maintenance.update.fixpack.installing')
             : t('maintenance.update.fixpack.install')}
-        </CosButton>
+        </CubeButton>
       </span>
-    </CosTooltip>
+    </CubeTooltip>
   )
 }

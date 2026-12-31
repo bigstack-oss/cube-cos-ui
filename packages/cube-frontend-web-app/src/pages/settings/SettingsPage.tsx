@@ -1,5 +1,6 @@
 import { SettingsApiGetSettingsRequest } from '@cube-frontend/api'
-import { CosGeneralPanel, CosStroke } from '@cube-frontend/ui-library'
+import { CubeStroke } from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { settingsApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -45,7 +46,7 @@ export const SettingsPage = () => {
           isLoading={showLoading}
           initialChannels={settingsData?.slack.channels}
         />
-        <CosStroke className="my-4" type="dot" />
+        <CubeStroke className="my-4" type="dot" />
         <EmailSettings
           isLoading={showLoading}
           dataFromApi={settingsData?.email}

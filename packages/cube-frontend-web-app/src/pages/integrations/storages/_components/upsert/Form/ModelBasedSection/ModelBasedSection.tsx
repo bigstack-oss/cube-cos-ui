@@ -1,4 +1,4 @@
-import { CosStroke } from '@cube-frontend/ui-library'
+import { CubeStroke } from '@bigstack-oss/cube-ui'
 import { StorageForm, StorageFormError } from '../../storageFormUtils'
 import { DriverSection } from './DriverSection'
 import { ExtraSettingsSection } from './ExtraSettingsSection'
@@ -38,7 +38,7 @@ export const ModelBasedSection = (props: ModelBasedSectionProps) => {
       )}
       {showDriverSection && (
         <>
-          <CosStroke type="regular" />
+          <CubeStroke type="regular" />
           <DriverSection
             storage={storage}
             setStorage={setStorage}
@@ -50,7 +50,7 @@ export const ModelBasedSection = (props: ModelBasedSectionProps) => {
 
       {showVolumeTypeSettings && (
         <>
-          <CosStroke type="regular" />
+          <CubeStroke type="regular" />
           <VolumeTypeSection
             storage={storage}
             setStorage={setStorage}
@@ -61,7 +61,7 @@ export const ModelBasedSection = (props: ModelBasedSectionProps) => {
       )}
       {showExtraSettings && (
         <>
-          <CosStroke type="regular" />
+          <CubeStroke type="regular" />
           <ExtraSettingsSection
             storage={storage}
             setStorage={setStorage}
@@ -72,7 +72,7 @@ export const ModelBasedSection = (props: ModelBasedSectionProps) => {
       )}
       {showExtraConfigFiles && (
         <>
-          <CosStroke type="regular" />
+          <CubeStroke type="regular" />
           <ExtraConfigFileSection
             storage={storage}
             setStorage={setStorage}

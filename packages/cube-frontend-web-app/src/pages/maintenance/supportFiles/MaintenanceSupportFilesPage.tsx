@@ -2,14 +2,13 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { noop } from 'lodash'
 import { SupportFileSet } from '@cube-frontend/api'
+import { CubeHyperlink, CubeStroke } from '@bigstack-oss/cube-ui'
+import { MonochromeChevronRight } from '@bigstack-oss/cube-ui/icons'
 import {
   CosGeneralPanel,
-  CosHyperlink,
   CosPagination,
-  CosStroke,
   CosTableRow,
 } from '@cube-frontend/ui-library'
-import ChevronRight from '@cube-frontend/ui-library/icons/monochrome/chevron_right.svg?react'
 import { SupportFilesFilters } from './_components/SupportFilesFilters'
 import { DownloadSupportFilesModal } from './_components/DownloadSupportFilesModal'
 import { SupportFilesTable } from './_components/SupportFilesTable'
@@ -43,15 +42,15 @@ export const MaintenanceSupportFilesPage = () => {
       <CosGeneralPanel topic={t('maintenance.supportFiles.title')}>
         <div className="flex flex-col gap-y-6">
           <Link className="w-fit" to={CosRoutesEnum.NODES_PAGE}>
-            <CosHyperlink
+            <CubeHyperlink
               variant="icon-right"
-              Icon={ChevronRight}
+              Icon={MonochromeChevronRight}
               onClick={noop}
             >
               {t('maintenance.supportFiles.gotoCreateSupportFiles')}
-            </CosHyperlink>
+            </CubeHyperlink>
           </Link>
-          <CosStroke type="dot" />
+          <CubeStroke type="dot" />
           <div className="flex flex-col gap-y-6">
             <div className="flex flex-col gap-y-2">
               <SupportFilesFilters

@@ -1,8 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { twMerge } from 'tailwind-merge'
-import { CosLoadingSpinner, cosTableStyles } from '@cube-frontend/ui-library'
-import CheckmarkCircleFill from '@cube-frontend/ui-library/icons/monochrome/checkmark_circle_fill.svg?react'
-import CrossFill from '@cube-frontend/ui-library/icons/monochrome/cross_fill.svg?react'
+import { CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
+import {
+  MonochromeCheckmarkCircleFill,
+  MonochromeCrossFill,
+} from '@bigstack-oss/cube-ui/icons'
+import { cosTableStyles } from '@cube-frontend/ui-library'
 import {
   Md5VerificationState,
   PkgAndChecksumInfo,
@@ -31,7 +34,7 @@ export const Md5Verification = (props: Md5VerificationProps) => {
     if (isVerified) {
       return (
         <div className="secondary-body3 flex items-center gap-x-2 font-semibold text-status-positive">
-          <CheckmarkCircleFill className="icon-md-sm" />
+          <MonochromeCheckmarkCircleFill className="icon-md-sm" />
           {t('maintenance.update.md5Verification.fileIntegrityVerified')}
         </div>
       )
@@ -39,7 +42,7 @@ export const Md5Verification = (props: Md5VerificationProps) => {
 
     return (
       <div className="secondary-body3 flex items-center gap-x-2 font-semibold text-status-negative">
-        <CrossFill className="icon-md-sm" />
+        <MonochromeCrossFill className="icon-md-sm" />
         {t('maintenance.update.md5Verification.verifyFailed')}
       </div>
     )
@@ -49,7 +52,7 @@ export const Md5Verification = (props: Md5VerificationProps) => {
     return (
       <div className="primary-body2 flex items-center gap-x-5 text-functional-text">
         {t('maintenance.update.md5Verification.verifyingMd5Checksum')}
-        <CosLoadingSpinner variant="dot45" />
+        <CubeLoadingSpinner variant="dot45" />
       </div>
     )
   }

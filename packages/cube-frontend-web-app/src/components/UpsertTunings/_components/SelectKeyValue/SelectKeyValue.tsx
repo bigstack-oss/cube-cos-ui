@@ -1,8 +1,8 @@
 import { ChangeEvent, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ListTuningSpecResponseDataInner } from '@cube-frontend/api'
-import { CosButton, CosStroke } from '@cube-frontend/ui-library'
-import ChevronRight from '@cube-frontend/ui-library/icons/monochrome/chevron_right.svg?react'
+import { CubeButton, CubeStroke } from '@bigstack-oss/cube-ui'
+import { MonochromeChevronRight } from '@bigstack-oss/cube-ui/icons'
 import { UpsertTuningsPayloadValue } from '../../upsertTuningsUtils'
 import { SpecEntry } from '../SpecEntry'
 import { TuningSpecTableSection } from './TuningSpecTableSection'
@@ -55,7 +55,7 @@ export const SelectKeyValue = (props: SelectKeyValueProps) => {
       />
       {!!selectedSpec && (
         <>
-          <CosStroke type="regular" />
+          <CubeStroke type="regular" />
           <SpecEntry
             specName={selectedSpec.name}
             valueLabel={t('maintenance.tunings.upsert.enterValue')}
@@ -69,16 +69,16 @@ export const SelectKeyValue = (props: SelectKeyValueProps) => {
           </SpecEntry>
         </>
       )}
-      <CosStroke type="dot" />
-      <CosButton
+      <CubeStroke type="dot" />
+      <CubeButton
         className="self-start"
         usage="icon-right"
-        Icon={ChevronRight}
+        Icon={MonochromeChevronRight}
         disabled={!isValueValid}
         onClick={onNextClick}
       >
         {t('maintenance.tunings.upsert.next')}
-      </CosButton>
+      </CubeButton>
     </Board>
   )
 }

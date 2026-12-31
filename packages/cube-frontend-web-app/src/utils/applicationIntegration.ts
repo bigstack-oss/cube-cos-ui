@@ -1,23 +1,25 @@
-import CephIcon from '@cube-frontend/ui-library/icons/colored/ceph.svg?react'
-import KeycloakIcon from '@cube-frontend/ui-library/icons/colored/keycloak.svg?react'
-import OpenStackIcon from '@cube-frontend/ui-library/icons/colored/openstack.svg?react'
-import RancherIcon from '@cube-frontend/ui-library/icons/colored/rancher.svg?react'
+import {
+  ColoredCeph,
+  ColoredKeycloak,
+  ColoredOpenstack,
+  ColoredRancher,
+} from '@bigstack-oss/cube-ui/icons'
 
 export const applicationIntegrationUIData = {
   keycloak: {
-    Icon: KeycloakIcon,
+    Icon: ColoredKeycloak,
     displayName: 'Keycloak',
   },
   ceph: {
-    Icon: CephIcon,
+    Icon: ColoredCeph,
     displayName: 'Ceph',
   },
   openstack: {
-    Icon: OpenStackIcon,
+    Icon: ColoredOpenstack,
     displayName: 'OpenStack',
   },
   rancher: {
-    Icon: RancherIcon,
+    Icon: ColoredRancher,
     displayName: 'Rancher',
   },
 } as const

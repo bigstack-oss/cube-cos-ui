@@ -1,11 +1,11 @@
 import { MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  CosButton,
-  CosTooltip,
-  CosTooltipInformation,
-} from '@cube-frontend/ui-library'
-import InformationCircle from '@cube-frontend/ui-library/icons/monochrome/information_circle.svg?react'
+  CubeButton,
+  CubeTooltip,
+  CubeTooltipInformation,
+} from '@bigstack-oss/cube-ui'
+import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
 import { RollbackActionState } from '../computeFixpacksActionState'
 
 type RollbackActionProps = {
@@ -24,7 +24,7 @@ export const RollbackAction = (props: RollbackActionProps) => {
 
   const { t } = useTranslation()
 
-  const getHoverTooltipContent = (): CosTooltipInformation | undefined => {
+  const getHoverTooltipContent = (): CubeTooltipInformation | undefined => {
     if (isBlockedBySelfRollbackability) {
       return {
         message: t('maintenance.update.fixpack.rollbackTooltip.notSupported'),
@@ -58,7 +58,7 @@ export const RollbackAction = (props: RollbackActionProps) => {
       // Wrap the button with a <span> because the hover event doesn't work
       // when the button is disabled.
       <span>
-        <CosButton
+        <CubeButton
           type="ghost"
           disabled={
             isBlockedByNewerFixpack ||
@@ -70,20 +70,20 @@ export const RollbackAction = (props: RollbackActionProps) => {
           {state === 'inProgress'
             ? t('maintenance.update.fixpack.rollingBack')
             : t('maintenance.update.fixpack.rollback')}
-        </CosButton>
+        </CubeButton>
       </span>
     )
   }
 
   return (
-    <CosTooltip hoverContent={getHoverTooltipContent()}>
+    <CubeTooltip hoverContent={getHoverTooltipContent()}>
       {isBlockedBySelfRollbackability ? (
         <div className="ml-auto mr-[10px]">
-          <InformationCircle className="icon-md-sm text-functional-text" />
+          <MonochromeInformationCircle className="icon-md-sm text-functional-text" />
         </div>
       ) : (
         renderButton()
       )}
-    </CosTooltip>
+    </CubeTooltip>
   )
 }

@@ -1,5 +1,5 @@
 import { GetIntegrationStorageResponseData } from '@cube-frontend/api'
-import { CosStroke } from '@cube-frontend/ui-library'
+import { CubeStroke } from '@bigstack-oss/cube-ui'
 import { StorageForm } from '../storageFormUtils'
 import { useVendorModel } from '../../../create/useVendorModel'
 import { useStorageForm } from '../useStorageForm'
@@ -101,7 +101,7 @@ export const StorageDetailsForm = (props: StorageDetailsFormProps) => {
           onVendorChange={handleSelectedVendorChange}
           onModelNameChange={handleSelectedModelNameChange}
         />
-        {selectedModel && <CosStroke type="dot" />}
+        {selectedModel && <CubeStroke type="dot" />}
         <ModelBasedSection
           selectedModel={selectedModel}
           storage={storage}
@@ -111,7 +111,7 @@ export const StorageDetailsForm = (props: StorageDetailsFormProps) => {
         />
       </div>
       <div className="flex flex-col gap-y-3">
-        <CosStroke type="dot" />
+        <CubeStroke type="dot" />
         <Footer
           isSaving={isSaving}
           submitButtonText={submitButtonText}

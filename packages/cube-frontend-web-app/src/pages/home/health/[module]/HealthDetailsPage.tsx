@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useParams } from 'react-router'
-import { CosBackButton, CosToggle } from '@cube-frontend/ui-library'
+import { CubeToggle } from '@bigstack-oss/cube-ui'
+import { CosBackButton } from '@cube-frontend/ui-library'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import {
   ModuleMetadata,
@@ -53,11 +54,11 @@ export const HealthDetailsPage = () => {
         >
           {`${moduleNameToLabel(moduleName)} ${t('home.health.details')}`}
         </CosBackButton>
-        <CosToggle
+        <CubeToggle
           label={t('home.health.autoRefresh')}
-          isOn={autoRefresh}
+          checked={autoRefresh}
           disabled={!module}
-          onChange={onAutoRefreshChange}
+          onCheckedChange={onAutoRefreshChange}
         />
       </div>
       <HealthDetails module={module} autoRefresh={autoRefresh} />

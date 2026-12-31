@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { EmailSenderTls } from '@cube-frontend/api'
-import { CosDropdown, CosTooltip } from '@cube-frontend/ui-library'
-import InformationCircle from '@cube-frontend/ui-library/icons/monochrome/information_circle.svg?react'
+import { CubeTooltip } from '@bigstack-oss/cube-ui'
+import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
+import { CosDropdown } from '@cube-frontend/ui-library'
 import {
   EmailSenderForUi,
   EmailSenderRow,
@@ -61,13 +62,13 @@ export const TlsCell = (props: TlsCellProps) => {
       </CosDropdown>
       {/* Test and alert mail both follow the policy, but Opportunistic accepts
           any certificate, so say that only Mandatory verifies it. */}
-      <CosTooltip
+      <CubeTooltip
         hoverContent={{
           message: t('settings.emailSender.tls.tooltip'),
         }}
       >
-        <InformationCircle className="icon-md text-functional-text-light" />
-      </CosTooltip>
+        <MonochromeInformationCircle className="icon-md text-functional-text-light" />
+      </CubeTooltip>
     </div>
   )
 }

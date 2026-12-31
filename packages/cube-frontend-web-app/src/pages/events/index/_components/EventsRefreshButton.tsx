@@ -1,6 +1,7 @@
-import { CosButton } from '@cube-frontend/ui-library'
+import { useTranslation } from 'react-i18next'
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import { MonochromeArrowRefresh02 } from '@bigstack-oss/cube-ui/icons'
 import { GetEventsResponseData } from '@cube-frontend/api'
-import ArrowRefresh from '@cube-frontend/ui-library/icons/monochrome/arrow_refresh_02.svg?react'
 
 type EventsRefreshButtonProps = {
   onEventsRefresh: (() => Promise<GetEventsResponseData>) | undefined
@@ -10,15 +11,18 @@ type EventsRefreshButtonProps = {
 export const EventsRefreshButton = (props: EventsRefreshButtonProps) => {
   const { onEventsRefresh, isEventsLoading } = props
 
+  const { t } = useTranslation()
+
   const handleEventsRefresh = () => {
     onEventsRefresh?.()
   }
 
   return (
-    <CosButton
+    <CubeButton
       type="secondary"
       usage="icon-only"
-      Icon={ArrowRefresh}
+      Icon={MonochromeArrowRefresh02}
+      aria-label={t('common.action.refresh')}
       loading={isEventsLoading}
       onClick={handleEventsRefresh}
     />

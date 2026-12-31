@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { CosToggle } from '@cube-frontend/ui-library'
+import { CubeToggle } from '@bigstack-oss/cube-ui'
 import { EmailSenderForUi, EmailSenderRow } from '../emailSendersUtils'
 
 type AuthCellProps = {
@@ -29,10 +29,11 @@ export const AuthCell = (props: AuthCellProps) => {
   }
 
   return (
-    <CosToggle
-      isOn={auth}
+    <CubeToggle
+      aria-label={t('settings.emailSender.auth')}
+      checked={auth}
       disabled={isUpdating}
-      onChange={(isOn) => onFieldChange({ auth: isOn })}
+      onCheckedChange={(isOn) => onFieldChange({ auth: isOn })}
     />
   )
 }

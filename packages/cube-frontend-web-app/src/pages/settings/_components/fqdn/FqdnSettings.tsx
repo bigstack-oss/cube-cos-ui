@@ -6,11 +6,13 @@ import {
   FqdnStatus,
 } from '@cube-frontend/api'
 import {
-  CosButton,
+  CubeButton,
+  CubeLoadingSpinner,
+  CubeStroke,
+} from '@bigstack-oss/cube-ui'
+import {
   CosGeneralPanel,
   CosInlineNotification,
-  CosLoadingSpinner,
-  CosStroke,
 } from '@cube-frontend/ui-library'
 import { fqdnApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
@@ -89,30 +91,30 @@ export const FqdnSettings = () => {
 
   const renderActions = () => (
     <>
-      <CosButton
+      <CubeButton
         type="secondary"
         size="sm"
         disabled={!status || isSwitching}
         onClick={() => setIsInstallModalOpen(true)}
       >
         {t('settings.fqdn.installCertificate')}
-      </CosButton>
-      <CosButton
+      </CubeButton>
+      <CubeButton
         type="secondary"
         size="sm"
         disabled={!status?.certificate || isSwitching}
         onClick={() => setSwitchMode('set')}
       >
         {t('settings.fqdn.setFqdn')}
-      </CosButton>
-      <CosButton
+      </CubeButton>
+      <CubeButton
         type="secondary"
         size="sm"
         disabled={!status?.fqdn || isSwitching}
         onClick={() => setSwitchMode('reset')}
       >
         {t('settings.fqdn.reset')}
-      </CosButton>
+      </CubeButton>
     </>
   )
 
@@ -132,7 +134,7 @@ export const FqdnSettings = () => {
         </CosInlineNotification>
       )
     }
-    return <CosLoadingSpinner variant="dot45" />
+    return <CubeLoadingSpinner variant="dot45" />
   }
 
   return (
@@ -141,7 +143,7 @@ export const FqdnSettings = () => {
       rightSlot={renderActions()}
     >
       <div className="flex flex-col gap-y-6">
-        <CosStroke type="dot" />
+        <CubeStroke type="dot" />
         <p className="primary-body4 text-functional-text-light">
           {t('settings.fqdn.description')}
         </p>

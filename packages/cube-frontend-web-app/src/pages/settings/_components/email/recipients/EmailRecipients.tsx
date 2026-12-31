@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { EmailRecipientResponse } from '@cube-frontend/api'
+import { CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
 import {
-  CosLoadingSpinner,
   CosModal,
   CosTableInput,
   GetCosBasicTable,
@@ -79,7 +79,7 @@ export const EmailRecipients = (props: EmailRecipientsProps) => {
               <div className="flex items-center gap-2">
                 {address}
                 {row.status.isUpdating && (
-                  <CosLoadingSpinner variant="dot120" />
+                  <CubeLoadingSpinner variant="dot120" />
                 )}
               </div>
             )

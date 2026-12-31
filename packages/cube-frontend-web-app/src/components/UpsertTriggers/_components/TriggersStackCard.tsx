@@ -1,7 +1,8 @@
 import { uniqueId } from 'lodash'
-import { CosButton, CosStackCard, CosTag } from '@cube-frontend/ui-library'
-import Edit from '@cube-frontend/ui-library/icons/monochrome/edit.svg?react'
-import Delete from '@cube-frontend/ui-library/icons/monochrome/delete.svg?react'
+import { useTranslation } from 'react-i18next'
+import { CubeButton, CubeTag } from '@bigstack-oss/cube-ui'
+import { MonochromeEdit, MonochromeDelete } from '@bigstack-oss/cube-ui/icons'
+import { CosStackCard } from '@cube-frontend/ui-library'
 
 type TriggersStackCardProps = {
   title: string
@@ -22,31 +23,36 @@ export const TriggersStackCard = (props: TriggersStackCardProps) => {
     onEditClick,
     onRemoveClick,
   } = props
+
+  const { t } = useTranslation()
+
   return (
     <div className="flex items-center gap-4">
       <div className="grow">
         <CosStackCard title={title}>
           <div className="flex flex-wrap gap-2">
             {tags.map((tag) => (
-              <CosTag key={uniqueId(tag)} color="blue" variant="stroke">
+              <CubeTag key={uniqueId(tag)} color="color-3" variant="stroke">
                 {tag}
-              </CosTag>
+              </CubeTag>
             ))}
           </div>
         </CosStackCard>
       </div>
       <div className="flex items-center">
-        <CosButton
+        <CubeButton
           type="ghost"
           usage="icon-only"
-          Icon={Edit}
+          Icon={MonochromeEdit}
+          aria-label={t('common.action.edit')}
           onClick={onEditClick}
           disabled={actionsDisabled}
         />
-        <CosButton
+        <CubeButton
           type="ghost"
           usage="icon-only"
-          Icon={Delete}
+          Icon={MonochromeDelete}
+          aria-label={t('common.action.delete')}
           onClick={onRemoveClick}
           disabled={actionsDisabled}
         />

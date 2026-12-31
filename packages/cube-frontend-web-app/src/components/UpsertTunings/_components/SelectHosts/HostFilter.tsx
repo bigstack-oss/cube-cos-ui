@@ -1,5 +1,5 @@
 import { CosSearchBarFilter } from '@cube-frontend/ui-library'
-import X from '@cube-frontend/ui-library/icons/monochrome/x.svg?react'
+import { MonochromeX } from '@bigstack-oss/cube-ui/icons'
 import { ChangeEvent, useMemo } from 'react'
 import { IpRangeInputs } from './IpRangeInputs'
 import { HostFilterValue, IpRange } from './useHostFilter'
@@ -50,7 +50,7 @@ export const HostFilter = (props: HostFilterProps) => {
       <IpRangeInputs ipRange={ipRange} onChange={onIpRangeChange} />
       {showClearButton && (
         <span className="ml-1 cursor-pointer p-2.5" onClick={onClearClick}>
-          <X className="icon-md text-functional-text-light" />
+          <MonochromeX className="icon-md text-functional-text-light" />
         </span>
       )}
     </div>

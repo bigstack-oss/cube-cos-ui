@@ -1,10 +1,10 @@
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
 import {
-  CosButton,
   CosCollapsiblePanelLayout,
   CosPagination,
   GetCosBasicTable,
 } from '@cube-frontend/ui-library'
-import InformationCircle from '@cube-frontend/ui-library/icons/monochrome/information_circle.svg?react'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useOpenState } from '@cube-frontend/web-app/hooks/useOpenState/useOpenState'
 import dayjs from 'dayjs'
@@ -152,16 +152,16 @@ export const MaintenanceUpdateFixpackPage = () => {
         <CosCollapsiblePanelLayout.LeftPanel
           topic={t('maintenance.update.fixpack.fixpackList')}
           rightSlot={
-            <CosButton disabled={showLoading} onClick={openUploadModal}>
+            <CubeButton disabled={showLoading} onClick={openUploadModal}>
               {t('maintenance.update.fixpack.uploadFixpack')}
-            </CosButton>
+            </CubeButton>
           }
           customToggleButton={
             <button
               type="button"
               className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-primary-50"
             >
-              <InformationCircle className="icon-md text-functional-text" />
+              <MonochromeInformationCircle className="icon-md text-functional-text" />
             </button>
           }
         >

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CosCheckbox, CosModal } from '@cube-frontend/ui-library'
+import { CubeCheckbox } from '@bigstack-oss/cube-ui'
+import { CosModal } from '@cube-frontend/ui-library'
 import { SupportFile } from '@cube-frontend/api'
 import { SupportFileRow } from '../MaintenanceSupportFilesPage'
 import { formatSupportFilesTimestamp } from '@cube-frontend/web-app/utils/date'
@@ -64,14 +65,14 @@ export const DownloadSupportFilesModal = (
           {formatSupportFilesTimestamp(supportFiles.status.createdAt)}
         </p>
         <div className="grid grid-cols-4 gap-y-3">
-          <CosCheckbox
+          <CubeCheckbox
             label={t('maintenance.supportFiles.downloadModal.selectAll')}
             className="w-fit"
             checked={selectedFiles.length === supportFiles.files.length}
             onChange={handleSelectAll}
           />
           {supportFiles.files.map((file) => (
-            <CosCheckbox
+            <CubeCheckbox
               className="w-fit"
               key={file.source.host}
               label={file.source.host}

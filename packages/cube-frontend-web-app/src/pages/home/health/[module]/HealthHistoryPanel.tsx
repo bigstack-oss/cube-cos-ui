@@ -1,4 +1,5 @@
-import { CosStroke, DEFAULT_ITEMS_PER_PAGE } from '@cube-frontend/ui-library'
+import { CubeStroke } from '@bigstack-oss/cube-ui'
+import { DEFAULT_ITEMS_PER_PAGE } from '@cube-frontend/ui-library'
 import { GetModuleHealthHistoryResponseData } from '@cube-frontend/api'
 import { DateTimeRange } from '@cube-frontend/web-app/components/HealthSegmentedBar/BrushFilter'
 import { useDebounce } from '@cube-frontend/web-app/hooks/useDebounce'
@@ -67,7 +68,7 @@ export const HealthHistoryPanel = (props: HealthHistoryPanelProps) => {
           onBrushDateTimeRangeChange={setBrushDateTimeRange}
         />
       )}
-      <CosStroke type="dot" />
+      <CubeStroke type="dot" />
       <HealthHistoryTableSection
         isLoading={showRawHistoryLoading}
         history={tableHistory}

@@ -4,12 +4,12 @@ import { upperFirst } from 'lodash'
 import { useTranslation } from 'react-i18next'
 import { Node } from '@cube-frontend/api'
 import {
-  CosButton,
-  CosInput,
-  CosPasswordInput,
-  CosStatusReaction,
-  CosStroke,
-} from '@cube-frontend/ui-library'
+  CubeButton,
+  CubeInput,
+  CubePasswordInput,
+  CubeStatusReaction,
+  CubeStroke,
+} from '@bigstack-oss/cube-ui'
 import { nodesApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
@@ -70,10 +70,10 @@ export const ConnectToIPMI = (props: ConnectToIPMIProps) => {
   }
 
   const renderValidationResult = () => {
-    if (isVerified) return <CosStatusReaction status="success" />
+    if (isVerified) return <CubeStatusReaction status="success" />
     if (errorState) {
       return (
-        <CosStatusReaction
+        <CubeStatusReaction
           status="failed"
           message={upperFirst(errorState.api?.msg)}
         />
@@ -114,7 +114,7 @@ export const ConnectToIPMI = (props: ConnectToIPMIProps) => {
         {t('nodes.ipmiControl.connectToImpi.message')}
       </p>
       <form className="flex flex-col gap-y-4" onSubmit={onVerify}>
-        <CosInput
+        <CubeInput
           label={t('nodes.ipmiControl.port')}
           placeholder={t('nodes.ipmiControl.port')}
           value={setup.port}
@@ -127,7 +127,7 @@ export const ConnectToIPMI = (props: ConnectToIPMIProps) => {
           disabled={isInputDisabled}
           onChange={(e) => handleSetupChange('port', e.target.value)}
         />
-        <CosInput
+        <CubeInput
           label={t('nodes.ipmiControl.ip')}
           placeholder={t('nodes.ipmiControl.ip')}
           value={setup.ip}
@@ -138,7 +138,7 @@ export const ConnectToIPMI = (props: ConnectToIPMIProps) => {
           disabled={isInputDisabled}
           onChange={(e) => handleSetupChange('ip', e.target.value)}
         />
-        <CosInput
+        <CubeInput
           label={t('nodes.ipmiControl.username')}
           placeholder={t('nodes.ipmiControl.username')}
           value={setup.username}
@@ -151,7 +151,7 @@ export const ConnectToIPMI = (props: ConnectToIPMIProps) => {
           disabled={isInputDisabled}
           onChange={(e) => handleSetupChange('username', e.target.value)}
         />
-        <CosPasswordInput
+        <CubePasswordInput
           label={t('nodes.ipmiControl.password')}
           placeholder={t('nodes.ipmiControl.password')}
           value={setup.password}
@@ -165,7 +165,7 @@ export const ConnectToIPMI = (props: ConnectToIPMIProps) => {
           onChange={(e) => handleSetupChange('password', e.target.value)}
         />
         <div className="flex items-center gap-x-4">
-          <CosButton
+          <CubeButton
             type="secondary"
             htmlType="submit"
             className="self-start"
@@ -173,22 +173,22 @@ export const ConnectToIPMI = (props: ConnectToIPMIProps) => {
             disabled={!allFieldsValid || isSaving}
           >
             {t('nodes.ipmiControl.verify')}
-          </CosButton>
+          </CubeButton>
           {renderValidationResult()}
         </div>
       </form>
-      <CosStroke type="dot" />
+      <CubeStroke type="dot" />
       <div className="mt-3 flex items-center gap-x-4">
-        <CosButton
+        <CubeButton
           loading={isSaving}
           disabled={!node || !allFieldsValid || !isVerified}
           onClick={onConfirmClick}
         >
           {t('nodes.ipmiControl.confirm')}
-        </CosButton>
-        <CosButton type="ghost" disabled={!node} onClick={goBack}>
+        </CubeButton>
+        <CubeButton type="ghost" disabled={!node} onClick={goBack}>
           {t('nodes.ipmiControl.cancel')}
-        </CosButton>
+        </CubeButton>
       </div>
     </div>
   )

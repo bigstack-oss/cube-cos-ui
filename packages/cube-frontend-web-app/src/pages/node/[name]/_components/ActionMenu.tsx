@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Node, OperateNodeIpmiOperationEnum } from '@cube-frontend/api'
-import { CosButton, CosModal, CosOverflowMenu } from '@cube-frontend/ui-library'
-import Power from '@cube-frontend/ui-library/icons/monochrome/power.svg?react'
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import { MonochromePower } from '@bigstack-oss/cube-ui/icons'
+import { CosModal, CosOverflowMenu } from '@cube-frontend/ui-library'
 import { canCreateSupportFile } from '@cube-frontend/web-app/utils/node'
 import { useConfirmOperationModal } from './useConfirmOperationModal'
 import { useIPMIOperations } from './useIPMIOperations'
@@ -51,9 +52,9 @@ export const ActionMenu = (props: ActionMenuProps) => {
   return (
     <CosOverflowMenu
       triggerElement={
-        <CosButton loading={isIPMIOperating} disabled={isInPoweringStatus}>
+        <CubeButton loading={isIPMIOperating} disabled={isInPoweringStatus}>
           {t('nodes.details.action')}
-        </CosButton>
+        </CubeButton>
       }
     >
       <CosOverflowMenu.Title>
@@ -84,7 +85,7 @@ export const ActionMenu = (props: ActionMenuProps) => {
             <CosOverflowMenu.Item
               type="trailing-icon"
               title={t('nodes.details.action.powerOn')}
-              TrailingIcon={Power}
+              TrailingIcon={MonochromePower}
               onClick={() =>
                 onOperationClick(OperateNodeIpmiOperationEnum.Poweron)
               }
@@ -94,7 +95,7 @@ export const ActionMenu = (props: ActionMenuProps) => {
             <CosOverflowMenu.Item
               type="trailing-icon"
               title={t('nodes.details.action.powerOff')}
-              TrailingIcon={Power}
+              TrailingIcon={MonochromePower}
               onClick={() =>
                 onOperationClick(OperateNodeIpmiOperationEnum.Poweroff)
               }

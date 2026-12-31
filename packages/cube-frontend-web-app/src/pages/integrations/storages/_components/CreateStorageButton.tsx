@@ -1,7 +1,8 @@
 import { createSearchParams, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import PlusIcon from '@cube-frontend/ui-library/icons/monochrome/plus.svg?react'
-import { CosButton, CosOverflowMenu } from '@cube-frontend/ui-library'
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import { MonochromePlus } from '@bigstack-oss/cube-ui/icons'
+import { CosOverflowMenu } from '@cube-frontend/ui-library'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import { DEFAULT_VENDOR_QUERY_KEY } from '../storageUtils'
 import { useStorageVendors } from './useStorageVendors'
@@ -15,15 +16,15 @@ export const CreateStorageButton = () => {
   return (
     <CosOverflowMenu
       triggerElement={
-        <CosButton
+        <CubeButton
           type="primary"
           usage="icon-left"
           size="sm"
           loading={isLoadingVendors}
-          Icon={PlusIcon}
+          Icon={MonochromePlus}
         >
           {t('integrations.storages.addExternalStorage')}
-        </CosButton>
+        </CubeButton>
       }
     >
       <CosOverflowMenu.Title>

@@ -3,11 +3,8 @@ import {
   Node,
   NodeStatusEnum,
 } from '@cube-frontend/api'
-import {
-  CosBackButton,
-  CosHyperlink,
-  CosLoadingSpinner,
-} from '@cube-frontend/ui-library'
+import { CubeHyperlink, CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
+import { CosBackButton } from '@cube-frontend/ui-library'
 import { grafanaApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
@@ -68,7 +65,7 @@ export const NodeDetailsHeader = (props: NodeDetailsHeaderProps) => {
             >
               {text}
             </span>
-            <CosLoadingSpinner variant="dot45" className={colorClass} />
+            <CubeLoadingSpinner variant="dot45" className={colorClass} />
           </div>
         </>
       )
@@ -138,9 +135,9 @@ export const NodeDetailsHeader = (props: NodeDetailsHeaderProps) => {
       </CosBackButton>
       {node?.ipmi.isSupported && (
         <Link to={CosRoutesEnum.NODE_IPMI_CONTROL_PAGE(node.hostname)}>
-          <CosHyperlink variant="text-inline" onClick={noop}>
+          <CubeHyperlink variant="text-inline" onClick={noop}>
             {t('nodes.details.ipmiControl')}
-          </CosHyperlink>
+          </CubeHyperlink>
         </Link>
       )}
     </div>

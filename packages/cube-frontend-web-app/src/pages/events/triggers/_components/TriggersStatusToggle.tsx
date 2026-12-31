@@ -1,4 +1,5 @@
-import { CosToggle } from '@cube-frontend/ui-library'
+import { useTranslation } from 'react-i18next'
+import { CubeToggle } from '@bigstack-oss/cube-ui'
 import { TriggerRow } from '../utils'
 
 type TriggersStatusToggleProps = {
@@ -8,6 +9,8 @@ type TriggersStatusToggleProps = {
 
 export const TriggersStatusToggle = (props: TriggersStatusToggleProps) => {
   const { row, onChange } = props
+
+  const { t } = useTranslation()
 
   const {
     name,
@@ -24,9 +27,10 @@ export const TriggersStatusToggle = (props: TriggersStatusToggleProps) => {
   const isDisabled = isProcessing || types.length === 0
 
   return (
-    <CosToggle
-      isOn={!!enabled}
-      onChange={() => onChange(name)}
+    <CubeToggle
+      aria-label={t('events.triggers.status')}
+      checked={!!enabled}
+      onCheckedChange={() => onChange(name)}
       disabled={isDisabled}
     />
   )

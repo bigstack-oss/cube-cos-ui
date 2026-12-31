@@ -4,11 +4,8 @@ import {
   FixpacksApiListFixpackUpdatableNodesRequest,
   ListFixpackRollbackableNodesResponseDataInner,
 } from '@cube-frontend/api'
-import {
-  CosCheckbox,
-  CosTableRow,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
+import { CubeCheckbox } from '@bigstack-oss/cube-ui'
+import { CosTableRow, GetCosBasicTable } from '@cube-frontend/ui-library'
 import { fixpacksApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -81,7 +78,7 @@ export const FixpackRollbackableNodesView = (
       <RollbackableNodeTable isLoading={isLoading} rows={rows}>
         <RollbackableNodeTable.Column fitContent={true}>
           {(_, row) => (
-            <CosCheckbox
+            <CubeCheckbox
               aria-label={row.name}
               checked={selectedNodes.includes(row.name)}
               onChange={(e) => toggleNode(row.name, e.target.checked)}

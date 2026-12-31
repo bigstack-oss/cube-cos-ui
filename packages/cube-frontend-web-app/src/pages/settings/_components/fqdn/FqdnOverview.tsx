@@ -1,7 +1,7 @@
 import { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FqdnStatus } from '@cube-frontend/api'
-import { CosHyperlink, CosIconText } from '@cube-frontend/ui-library'
+import { CubeHyperlink, CubeIconText } from '@bigstack-oss/cube-ui'
 import { formatLicenseDate } from '@cube-frontend/web-app/utils/date'
 import {
   getCertificateExpiryStatus,
@@ -26,9 +26,9 @@ export const FqdnOverview = (props: FqdnOverviewProps) => {
     }
     const url = toWebUiUrl(status.fqdn)
     return (
-      <CosHyperlink variant="text-inline" href={url}>
+      <CubeHyperlink variant="text-inline" href={url}>
         {url}
-      </CosHyperlink>
+      </CubeHyperlink>
     )
   }
 
@@ -37,16 +37,16 @@ export const FqdnOverview = (props: FqdnOverviewProps) => {
     const expiryStatus = getCertificateExpiryStatus(certificate.notAfter)
     if (expiryStatus === 'expired') {
       return (
-        <CosIconText type="error">
+        <CubeIconText type="error">
           {t('settings.fqdn.certificate.expired')}
-        </CosIconText>
+        </CubeIconText>
       )
     }
     if (expiryStatus === 'expiring') {
       return (
-        <CosIconText type="warning">
+        <CubeIconText type="warning">
           {t('settings.fqdn.certificate.expiring')}
-        </CosIconText>
+        </CubeIconText>
       )
     }
     return null

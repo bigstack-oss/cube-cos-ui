@@ -1,13 +1,13 @@
 import { useContext, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import dayjs from 'dayjs'
+import { CubeButton } from '@bigstack-oss/cube-ui'
+import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
 import {
-  CosButton,
   CosCollapsiblePanelLayout,
   CosPagination,
   GetCosBasicTable,
 } from '@cube-frontend/ui-library'
-import InformationCircle from '@cube-frontend/ui-library/icons/monochrome/information_circle.svg?react'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useOpenState } from '@cube-frontend/web-app/hooks/useOpenState/useOpenState'
 import { MaintenanceUpdateLayout } from '../_components/MaintenanceUpdateLayout'
@@ -121,16 +121,16 @@ export const MaintenanceUpdateFirmwarePage = () => {
         <CosCollapsiblePanelLayout.LeftPanel
           topic={t('maintenance.update.firmware.firmwareList')}
           rightSlot={
-            <CosButton disabled={showLoading} onClick={openUploadModal}>
+            <CubeButton disabled={showLoading} onClick={openUploadModal}>
               {t('maintenance.update.firmware.uploadFirmware')}
-            </CosButton>
+            </CubeButton>
           }
           customToggleButton={
             <button
               type="button"
               className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-primary-50"
             >
-              <InformationCircle className="icon-md text-functional-text" />
+              <MonochromeInformationCircle className="icon-md text-functional-text" />
             </button>
           }
         >

@@ -2,7 +2,7 @@ import { ReactNode, useContext } from 'react'
 import { Navigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { every, isEqual, noop } from 'lodash'
-import { CosStroke } from '@cube-frontend/ui-library'
+import { CubeStroke } from '@bigstack-oss/cube-ui'
 import {
   EventsApiGetPredefinedEventsRequest,
   Trigger,
@@ -184,7 +184,7 @@ export const EditTriggers = (props: EditTriggersProps) => {
   return (
     <div className="flex flex-col gap-4">
       <UpsertTriggersSteps step={step} />
-      <CosStroke />
+      <CubeStroke />
       {renderContent()}
     </div>
   )

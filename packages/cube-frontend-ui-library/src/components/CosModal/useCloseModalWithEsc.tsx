@@ -15,6 +15,14 @@ const isFormControl = (
   if (!activeElement) {
     return false
   }
+  // A checkbox or radio button keeps the focus after a click, but it has no
+  // text to leave, so Escape should close the modal right away.
+  if (
+    activeElement instanceof HTMLInputElement &&
+    ['checkbox', 'radio'].includes(activeElement.type)
+  ) {
+    return false
+  }
   return (
     activeElement instanceof HTMLInputElement ||
     activeElement instanceof HTMLTextAreaElement ||

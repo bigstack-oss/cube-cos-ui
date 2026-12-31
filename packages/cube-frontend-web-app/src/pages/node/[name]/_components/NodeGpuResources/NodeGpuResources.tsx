@@ -1,10 +1,17 @@
 import { useContext, useState } from 'react'
 import {
-  CosButton,
+  CubeButton,
+  CubeLoadingSpinner,
+  CubeTooltip,
+} from '@bigstack-oss/cube-ui'
+import {
+  MonochromeOverflowMenuHorizontal,
+  MonochromeWarningFilled,
+  MonochromeFullScreen,
+} from '@bigstack-oss/cube-ui/icons'
+import {
   CosGeneralPanel,
-  CosLoadingSpinner,
   CosOverflowMenu,
-  CosTooltip,
   GetCosViewDetailsTable,
   useExpandedRowIdSet,
 } from '@cube-frontend/ui-library'
@@ -14,9 +21,6 @@ import {
   Node,
   NodesApiListNodeGPUCardsRequest,
 } from '@cube-frontend/api'
-import OverflowMenuHorizontal from '@cube-frontend/ui-library/icons/monochrome/overflow_menu_horizontal.svg?react'
-import WarningFilled from '@cube-frontend/ui-library/icons/monochrome/warning_filled.svg?react'
-import FullScreen from '@cube-frontend/ui-library/icons/monochrome/full_screen.svg?react'
 import { toReadableUsedSize } from '@cube-frontend/web-app/utils/byte'
 import GpuDetails from './GpuDetails'
 import { UnmeasurableValue } from './UnmeasurableValue'
@@ -113,7 +117,7 @@ const NodeGpuResources = (props: NodeGpuResourcesProps) => {
     return (
       <div className="flex items-center gap-x-2">
         {name}
-        {row.status.isProcessing && <CosLoadingSpinner variant="dot120" />}
+        {row.status.isProcessing && <CubeLoadingSpinner variant="dot120" />}
       </div>
     )
   }
@@ -176,7 +180,7 @@ const NodeGpuResources = (props: NodeGpuResourcesProps) => {
           <span className="whitespace-nowrap text-status-warning">
             {translatedStatusLabel}
           </span>
-          <WarningFilled className="icon-md shrink-0 text-status-warning" />
+          <MonochromeWarningFilled className="icon-md shrink-0 text-status-warning" />
         </div>
       )
     }
@@ -208,7 +212,7 @@ const NodeGpuResources = (props: NodeGpuResourcesProps) => {
     return (
       <CosOverflowMenu
         triggerElement={
-          <OverflowMenuHorizontal className="icon-md cursor-pointer" />
+          <MonochromeOverflowMenuHorizontal className="icon-md cursor-pointer" />
         }
       >
         <CosOverflowMenu.Item
@@ -247,17 +251,18 @@ const NodeGpuResources = (props: NodeGpuResourcesProps) => {
     return (
       <div className="flex w-full justify-between gap-x-4">
         <GpuDetails nodeName={node?.hostname ?? ''} row={row} />
-        <CosTooltip
+        <CubeTooltip
           hoverContent={{ message: t('nodes.details.fullViewModal.tooltip') }}
           placement="top-left"
         >
-          <CosButton
+          <CubeButton
             type="ghost"
             usage="icon-only"
-            Icon={FullScreen}
+            Icon={MonochromeFullScreen}
+            aria-label={t('nodes.details.fullViewModal.tooltip')}
             onClick={() => openResourceFullView(row)}
           />
-        </CosTooltip>
+        </CubeTooltip>
       </div>
     )
   }

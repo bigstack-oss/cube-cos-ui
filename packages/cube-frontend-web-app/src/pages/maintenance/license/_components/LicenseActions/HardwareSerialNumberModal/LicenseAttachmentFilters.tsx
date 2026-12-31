@@ -1,6 +1,7 @@
 import { NodeRole, NodeLicenseCurrentStatus } from '@cube-frontend/api'
-import { CosIconFrame, CosSearchBarFilter } from '@cube-frontend/ui-library'
-import XIcon from '@cube-frontend/ui-library/icons/monochrome/x.svg?react'
+import { CubeIconFrame } from '@bigstack-oss/cube-ui'
+import { MonochromeX } from '@bigstack-oss/cube-ui/icons'
+import { CosSearchBarFilter } from '@cube-frontend/ui-library'
 import { RoleFilter } from '@cube-frontend/web-app/components/RoleFilter'
 import { NodeLicenseStatusFilter } from './NodeLicenseStatusFilter'
 
@@ -72,13 +73,13 @@ export const LicenseAttachmentFilters = (
       {showClearAllFilter && (
         <>
           <div className="w-px self-stretch bg-functional-border-divider" />
-          <CosIconFrame
+          <CubeIconFrame
             className="cursor-pointer"
             size="md"
             onClick={handleClearAllFilter}
           >
-            <XIcon className="icon-md-sm text-functional-text-light" />
-          </CosIconFrame>
+            <MonochromeX className="icon-md-sm text-functional-text-light" />
+          </CubeIconFrame>
         </>
       )}
     </div>

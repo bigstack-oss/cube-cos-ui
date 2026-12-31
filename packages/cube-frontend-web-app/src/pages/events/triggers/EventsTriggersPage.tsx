@@ -2,16 +2,18 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import {
-  CosButton,
+  CubeButton,
+  CubeLoadingSpinner,
+  CubeStroke,
+} from '@bigstack-oss/cube-ui'
+import { MonochromePlus } from '@bigstack-oss/cube-ui/icons'
+import {
   CosGeneralPanel,
   CosInlineNotification,
-  CosLoadingSpinner,
   CosModal,
   CosPagination,
-  CosStroke,
   GetCosBasicTable,
 } from '@cube-frontend/ui-library'
-import Plus from '@cube-frontend/ui-library/icons/monochrome/plus.svg?react'
 import { useOperationErrors } from '@cube-frontend/web-app/hooks/useOperationErrors/useOperationErrors'
 import { useTriggerRows } from './useTriggerRows'
 import { useListTriggerQuery } from './useListTriggerQuery'
@@ -62,9 +64,9 @@ export const EventsTriggersPage = () => {
           className="self-start"
           to={CosRoutesEnum.EVENTS_TRIGGERS_CREATE_PAGE}
         >
-          <CosButton usage="icon-left" Icon={Plus}>
+          <CubeButton usage="icon-left" Icon={MonochromePlus}>
             {t('events.triggers.createTrigger')}
-          </CosButton>
+          </CubeButton>
         </Link>
         {operationErrors.map((error, index) => (
           <CosInlineNotification
@@ -75,7 +77,7 @@ export const EventsTriggersPage = () => {
             {error.message}
           </CosInlineNotification>
         ))}
-        <CosStroke type="dot" />
+        <CubeStroke type="dot" />
         <TriggersTable rows={rows} isLoading={isLoading}>
           <TriggersTable.Column
             label={t('events.triggers.triggers')}
@@ -85,7 +87,7 @@ export const EventsTriggersPage = () => {
             {(name, row) => (
               <div className="flex items-center gap-2">
                 {name}
-                {row.isProcessing && <CosLoadingSpinner variant="dot120" />}
+                {row.isProcessing && <CubeLoadingSpinner variant="dot120" />}
               </div>
             )}
           </TriggersTable.Column>

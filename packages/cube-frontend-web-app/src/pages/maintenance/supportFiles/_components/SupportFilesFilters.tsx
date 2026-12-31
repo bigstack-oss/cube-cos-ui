@@ -1,11 +1,11 @@
 import { Dayjs } from 'dayjs'
+import { CubeIconFrame } from '@bigstack-oss/cube-ui'
+import { MonochromeX } from '@bigstack-oss/cube-ui/icons'
 import {
   CosDatePicker,
-  CosIconFrame,
   CosSearchBarFilter,
   useDatePickerDisplayDates,
 } from '@cube-frontend/ui-library'
-import XIcon from '@cube-frontend/ui-library/icons/monochrome/x.svg?react'
 import { RoleFilter } from '@cube-frontend/web-app/components/RoleFilter'
 import { NodeRole } from '@cube-frontend/api'
 
@@ -95,13 +95,13 @@ export const SupportFilesFilters = (props: SupportFilesFiltersProps) => {
       {showClearAllFilter && (
         <>
           <div className="w-px self-stretch bg-functional-border-divider" />
-          <CosIconFrame
+          <CubeIconFrame
             className="cursor-pointer"
             size="md"
             onClick={handleClearAllFilter}
           >
-            <XIcon className="icon-md-sm text-functional-text-light" />
-          </CosIconFrame>
+            <MonochromeX className="icon-md-sm text-functional-text-light" />
+          </CubeIconFrame>
         </>
       )}
     </div>

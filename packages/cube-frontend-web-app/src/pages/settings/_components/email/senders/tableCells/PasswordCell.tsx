@@ -1,7 +1,8 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CosTableInput, CosTooltip } from '@cube-frontend/ui-library'
-import InformationCircle from '@cube-frontend/ui-library/icons/monochrome/information_circle.svg?react'
+import { CubeTooltip } from '@bigstack-oss/cube-ui'
+import { MonochromeInformationCircle } from '@bigstack-oss/cube-ui/icons'
+import { CosTableInput } from '@cube-frontend/ui-library'
 import { EmailSenderRow } from '../emailSendersUtils'
 
 type PasswordCellProps = {
@@ -43,13 +44,13 @@ export const PasswordCell = (props: PasswordCellProps) => {
         onChange={onChange}
       />
       {!isNew && (
-        <CosTooltip
+        <CubeTooltip
           hoverContent={{
             message: t('settings.emailSender.password.tooltip'),
           }}
         >
-          <InformationCircle className="icon-md text-functional-text-light" />
-        </CosTooltip>
+          <MonochromeInformationCircle className="icon-md text-functional-text-light" />
+        </CubeTooltip>
       )}
     </div>
   )

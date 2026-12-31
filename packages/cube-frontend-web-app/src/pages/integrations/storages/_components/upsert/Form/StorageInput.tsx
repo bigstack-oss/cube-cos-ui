@@ -1,8 +1,8 @@
 import {
-  CosInput,
-  CosInputProps,
-  CosPasswordInput,
-} from '@cube-frontend/ui-library'
+  CubeInput,
+  CubeInputProps,
+  CubePasswordInput,
+} from '@bigstack-oss/cube-ui'
 
 /**
  * Storage fields are too dynamic and the backend cannot determine which ones are passwords,
@@ -18,12 +18,12 @@ const isPasswordField = (fieldName: string | undefined): boolean => {
   )
 }
 
-export type StorageInputProps = Omit<CosInputProps, 'trailingIcon' | 'type'>
+export type StorageInputProps = Omit<CubeInputProps, 'trailingIcon' | 'type'>
 
 export const StorageInput = (props: StorageInputProps) => {
   return isPasswordField(props.label) ? (
-    <CosPasswordInput {...props} />
+    <CubePasswordInput {...props} />
   ) : (
-    <CosInput {...props} />
+    <CubeInput {...props} />
   )
 }

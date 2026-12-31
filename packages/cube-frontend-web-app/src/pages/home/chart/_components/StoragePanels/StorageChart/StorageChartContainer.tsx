@@ -1,11 +1,11 @@
 import { PropsWithChildren } from 'react'
 import { twMerge } from 'tailwind-merge'
-import { CosLoadingSpinner } from '@cube-frontend/ui-library'
+import { CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
 
 const StorageChartLoading = () => {
   return (
     <div className="absolute left-0 top-0 flex size-full items-center justify-center opacity-20">
-      <CosLoadingSpinner className="absolute" variant="dot120" />
+      <CubeLoadingSpinner className="absolute" variant="dot120" />
     </div>
   )
 }

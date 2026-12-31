@@ -4,12 +4,8 @@ import {
   GetSettingResponseDataTitlePrefix,
   SettingStatusCurrentEnum,
 } from '@cube-frontend/api'
-import {
-  CosButton,
-  CosGeneralPanel,
-  CosInput,
-  CosStroke,
-} from '@cube-frontend/ui-library'
+import { CubeButton, CubeInput, CubeStroke } from '@bigstack-oss/cube-ui'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { settingsApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
@@ -85,12 +81,12 @@ export const ManageContact = (props: ManageContactProps) => {
   return (
     <CosGeneralPanel topic={t('settings.manageContact.title')}>
       <div className="flex flex-col gap-y-6">
-        <CosStroke type="dot" />
+        <CubeStroke type="dot" />
         <form onSubmit={onSubmit}>
           <div className="flex items-end gap-x-6">
             {/* Wrap the input in a container so it and the skeleton have the same width. */}
             <div className="w-[248px]">
-              <CosInput
+              <CubeInput
                 label={t('settings.titlePrefix')}
                 placeholder={t('settings.titlePrefix')}
                 value={titlePrefix?.value ?? ''}
@@ -99,7 +95,7 @@ export const ManageContact = (props: ManageContactProps) => {
                 onChange={onTitlePrefixChange}
               />
             </div>
-            <CosButton
+            <CubeButton
               className="mb-[3px]"
               htmlType="submit"
               usage="text-only"
@@ -107,7 +103,7 @@ export const ManageContact = (props: ManageContactProps) => {
               disabled={!titlePrefix}
             >
               {t('settings.titlePrefix.save')}
-            </CosButton>
+            </CubeButton>
           </div>
         </form>
         <p className="primary-body4 text-functional-text-light">

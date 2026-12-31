@@ -1,4 +1,4 @@
-import { SvgComponent } from '@cube-frontend/ui-library'
+import { SvgComponent } from '@bigstack-oss/cube-ui'
 import { TextColorClass } from '@cube-frontend/ui-theme'
 import { twMerge } from 'tailwind-merge'
 

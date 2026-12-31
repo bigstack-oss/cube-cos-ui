@@ -4,14 +4,14 @@ import { useTranslation } from 'react-i18next'
 import { twMerge } from 'tailwind-merge'
 import { Node, NodeStatusEnum } from '@cube-frontend/api'
 import {
-  CosButton,
-  CosGeneralPanel,
-  CosSkeleton,
-  CosStroke,
-  CosTag,
-  CosTooltip,
-} from '@cube-frontend/ui-library'
-import Copy from '@cube-frontend/ui-library/icons/monochrome/copy.svg?react'
+  CubeButton,
+  CubeSkeleton,
+  CubeStroke,
+  CubeTag,
+  CubeTooltip,
+} from '@bigstack-oss/cube-ui'
+import { MonochromeCopy } from '@bigstack-oss/cube-ui/icons'
+import { CosGeneralPanel } from '@cube-frontend/ui-library'
 import { toReadableSizeString } from '@cube-frontend/web-app/utils/byte'
 import {
   humanizeDuration,
@@ -74,15 +74,15 @@ export const NodeSummary = (props: NodeSummaryProps) => {
     }
 
     return (
-      <CosTooltip
+      <CubeTooltip
         hoverContent={{ message: t('nodes.details.clickToCopy') }}
         clickContent={{ message: t('nodes.details.copied') }}
       >
-        <Copy
+        <MonochromeCopy
           className="icon-md cursor-pointer text-functional-text-light"
           onClick={onCopyClick}
         />
-      </CosTooltip>
+      </CubeTooltip>
     )
   }
 
@@ -95,9 +95,9 @@ export const NodeSummary = (props: NodeSummaryProps) => {
           index !== 0 && 'border-t border-t-functional-border-divider',
         )}
       >
-        <CosSkeleton className="h-[15px] w-[60px]" />
+        <CubeSkeleton className="h-[15px] w-[60px]" />
         <div className="pr-4">
-          <CosSkeleton className="h-[16px] w-[300px]" />
+          <CubeSkeleton className="h-[16px] w-[300px]" />
         </div>
       </div>
     )
@@ -109,12 +109,12 @@ export const NodeSummary = (props: NodeSummaryProps) => {
         <div className="flex flex-col gap-y-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-x-2.5">
-              <CosSkeleton className="h-6 w-[70px]" />
-              <CosSkeleton className="h-6 w-[120px] rounded-full" />
+              <CubeSkeleton className="h-6 w-[70px]" />
+              <CubeSkeleton className="h-6 w-[120px] rounded-full" />
             </div>
-            <CosButton disabled={true}>{t('nodes.details.action')}</CosButton>
+            <CubeButton disabled={true}>{t('nodes.details.action')}</CubeButton>
           </div>
-          <CosStroke type="dot" />
+          <CubeStroke type="dot" />
           <div className="w-fit rounded-[5px] border border-functional-border-divider">
             {range(0, 6).map(renderSkeletonRow)}
           </div>
@@ -129,9 +129,9 @@ export const NodeSummary = (props: NodeSummaryProps) => {
       leftSlot={
         <div className="flex items-center gap-x-2.5">
           {node.isVirtualIpOwner && <VipLabel />}
-          <CosTag className="h-[23px]" color="blue" variant="filled">
+          <CubeTag className="h-[23px]" color="color-3" variant="filled">
             {t(`common.node.roles.${node.role}`)}
-          </CosTag>
+          </CubeTag>
         </div>
       }
       rightSlot={
@@ -142,7 +142,7 @@ export const NodeSummary = (props: NodeSummaryProps) => {
       }
     >
       <div className="flex flex-col gap-y-6">
-        <CosStroke type="dot" />
+        <CubeStroke type="dot" />
         {node.status === NodeStatusEnum.Up && (
           <table className="w-fit min-w-[560px] border-separate border-spacing-0">
             <tbody>

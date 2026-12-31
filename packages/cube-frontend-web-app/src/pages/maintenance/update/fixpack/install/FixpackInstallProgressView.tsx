@@ -6,9 +6,11 @@ import {
   GetFixpackUpdateProgressResponseDataProgressesInnerStatusCurrentEnum as ProgressStatus,
 } from '@cube-frontend/api'
 import { CosInlineNotification } from '@cube-frontend/ui-library'
-import CheckmarkCircleFill from '@cube-frontend/ui-library/icons/monochrome/checkmark_circle_fill.svg?react'
-import CircleFill from '@cube-frontend/ui-library/icons/monochrome/circle_fill.svg?react'
-import CrossFill from '@cube-frontend/ui-library/icons/monochrome/cross_fill.svg?react'
+import {
+  MonochromeCheckmarkCircleFill,
+  MonochromeCircleFill,
+  MonochromeCrossFill,
+} from '@bigstack-oss/cube-ui/icons'
 import {
   StatusWithIcon,
   StatusWithIconProps,
@@ -55,27 +57,27 @@ const useStatusWithIconPropsMap = (): Partial<
 
   return {
     [ProgressStatus.Installed]: {
-      Icon: CheckmarkCircleFill,
+      Icon: MonochromeCheckmarkCircleFill,
       text: statusTranslations[ProgressStatus.Installed],
       color: 'text-status-positive',
     },
     [ProgressStatus.InstallFailed]: {
-      Icon: CrossFill,
+      Icon: MonochromeCrossFill,
       text: statusTranslations[ProgressStatus.InstallFailed],
       color: 'text-status-negative',
     },
     [ProgressStatus.Resolved]: {
-      Icon: CircleFill,
+      Icon: MonochromeCircleFill,
       text: statusTranslations[ProgressStatus.Resolved],
       color: 'text-status-neutral',
     },
     [ProgressStatus.WaitingReboot]: {
-      Icon: CircleFill,
+      Icon: MonochromeCircleFill,
       text: statusTranslations[ProgressStatus.WaitingReboot],
       color: 'text-status-neutral',
     },
     [ProgressStatus.Rebooting]: {
-      Icon: CircleFill,
+      Icon: MonochromeCircleFill,
       text: statusTranslations[ProgressStatus.Rebooting],
       color: 'text-status-neutral',
     },

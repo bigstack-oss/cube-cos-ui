@@ -1,10 +1,12 @@
 import {
-  CosToggle,
-  CosTooltip,
-  CosTooltipInformation,
-} from '@cube-frontend/ui-library'
-import ArrowRotateLeft from '@cube-frontend/ui-library/icons/monochrome/arrow_rotate_left_01.svg?react'
-import Edit from '@cube-frontend/ui-library/icons/monochrome/edit.svg?react'
+  CubeToggle,
+  CubeTooltip,
+  CubeTooltipInformation,
+} from '@bigstack-oss/cube-ui'
+import {
+  MonochromeArrowRotateLeft01,
+  MonochromeEdit,
+} from '@bigstack-oss/cube-ui/icons'
 import { IconActionButton } from '@cube-frontend/web-app/components/IconActionButton/IconActionButton'
 import { CosRoutesEnum } from '@cube-frontend/web-app/enum/routes'
 import {
@@ -58,7 +60,7 @@ export const ActionCell = (props: ActionCellProps) => {
 
   const { t } = useTranslation()
 
-  const toggleHoverContent = useMemo<CosTooltipInformation | undefined>(() => {
+  const toggleHoverContent = useMemo<CubeTooltipInformation | undefined>(() => {
     if (isModified) {
       return undefined
     }
@@ -69,7 +71,7 @@ export const ActionCell = (props: ActionCellProps) => {
 
   const renderEditButton = () => {
     const iconElement = (
-      <Edit className={iconButton({ disabled: isUpdating })} />
+      <MonochromeEdit className={iconButton({ disabled: isUpdating })} />
     )
 
     if (isUpdating) {
@@ -94,7 +96,7 @@ export const ActionCell = (props: ActionCellProps) => {
     if (isModified) {
       return (
         <IconActionButton
-          Icon={ArrowRotateLeft}
+          Icon={MonochromeArrowRotateLeft01}
           hoverMessage={t('maintenance.tunings.disableReset.tooltip')}
           disabled={isUpdating}
           onClick={onResetClick}
@@ -111,17 +113,18 @@ export const ActionCell = (props: ActionCellProps) => {
 
   return (
     <div className="flex items-center justify-end gap-x-4">
-      <CosTooltip hoverContent={toggleHoverContent}>
+      <CubeTooltip hoverContent={toggleHoverContent}>
         {/* Wrap the toggle with a <span> because the hover event doesn't work
         when the toggle is disabled, but we still need it for the tooltip. */}
         <span>
-          <CosToggle
-            isOn={row.enabled}
+          <CubeToggle
+            aria-label={t('maintenance.tunings.enabled')}
+            checked={row.enabled}
             disabled={!isModified || isUpdating}
-            onChange={onToggleChange}
+            onCheckedChange={onToggleChange}
           />
         </span>
-      </CosTooltip>
+      </CubeTooltip>
       {renderEditButton()}
       {renderResetButton()}
     </div>

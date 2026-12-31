@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import {
-  CosButton,
-  CosTooltip,
-  CosTooltipInformation,
-} from '@cube-frontend/ui-library'
-import Plus from '@cube-frontend/ui-library/icons/monochrome/plus.svg?react'
+  CubeButton,
+  CubeTooltip,
+  CubeTooltipInformation,
+} from '@bigstack-oss/cube-ui'
+import { MonochromePlus } from '@bigstack-oss/cube-ui/icons'
 
 export type SlackChannelsHeaderProps = {
   isCountLimitReached: boolean
@@ -17,7 +17,7 @@ export const SlackChannelsHeader = (props: SlackChannelsHeaderProps) => {
 
   const { t } = useTranslation()
 
-  const getHoverInfo = (): CosTooltipInformation | undefined => {
+  const getHoverInfo = (): CubeTooltipInformation | undefined => {
     if (!isCountLimitReached) {
       return undefined
     }
@@ -31,22 +31,22 @@ export const SlackChannelsHeader = (props: SlackChannelsHeaderProps) => {
       <div className="secondary-h5 text-functional-title">
         {t('settings.slackChannels.title')}
       </div>
-      <CosTooltip hoverContent={getHoverInfo()}>
+      <CubeTooltip hoverContent={getHoverInfo()}>
         {/* Wrap the button with a <span> because the hover event doesn't work
         when the button is disabled, but we still need it for the tooltip. */}
         <span>
-          <CosButton
+          <CubeButton
             type="secondary"
             usage="icon-left"
-            Icon={Plus}
+            Icon={MonochromePlus}
             size="sm"
             disabled={isCountLimitReached || isRowsLoading}
             onClick={onAddButtonClick}
           >
             {t('settings.slackChannels.addSlackChannel')}
-          </CosButton>
+          </CubeButton>
         </span>
-      </CosTooltip>
+      </CubeTooltip>
     </div>
   )
 }

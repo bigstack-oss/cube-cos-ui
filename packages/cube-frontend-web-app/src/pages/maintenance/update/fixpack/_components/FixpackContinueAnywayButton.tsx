@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CosButton } from '@cube-frontend/ui-library'
+import { CubeButton } from '@bigstack-oss/cube-ui'
 import { fixpacksApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { useCosMutationRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosMutationRequest'
@@ -33,8 +33,8 @@ export const FixpackContinueAnywayButton = (
   const { t } = useTranslation()
 
   return (
-    <CosButton type="warning" size="sm" loading={isLoading} onClick={onClick}>
+    <CubeButton type="warning" size="sm" loading={isLoading} onClick={onClick}>
       {t('maintenance.update.fixpack.progressTable.continueAnyway')}
-    </CosButton>
+    </CubeButton>
   )
 }

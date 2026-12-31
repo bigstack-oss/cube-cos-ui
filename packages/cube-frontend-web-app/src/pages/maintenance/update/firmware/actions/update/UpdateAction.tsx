@@ -1,10 +1,10 @@
 import { MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  CosButton,
-  CosTooltip,
-  CosTooltipInformation,
-} from '@cube-frontend/ui-library'
+  CubeButton,
+  CubeTooltip,
+  CubeTooltipInformation,
+} from '@bigstack-oss/cube-ui'
 import { UpdateActionState } from '../../computeFirmwaresActionState'
 
 type UpdateActionProps = {
@@ -22,7 +22,7 @@ export const UpdateAction = (props: UpdateActionProps) => {
 
   const { t } = useTranslation()
 
-  const getHoverTooltipContent = (): CosTooltipInformation | undefined => {
+  const getHoverTooltipContent = (): CubeTooltipInformation | undefined => {
     if (isBlockedByOlderFirmware) {
       return {
         message: t(
@@ -47,11 +47,11 @@ export const UpdateAction = (props: UpdateActionProps) => {
   }
 
   return (
-    <CosTooltip hoverContent={getHoverTooltipContent()}>
+    <CubeTooltip hoverContent={getHoverTooltipContent()}>
       {/* Wrap the button with a <span> because the hover event doesn't work
       when the button is disabled. */}
       <span>
-        <CosButton
+        <CubeButton
           type="ghost"
           disabled={
             isBlockedByOlderFirmware ||
@@ -63,8 +63,8 @@ export const UpdateAction = (props: UpdateActionProps) => {
           {isInProgress
             ? t('maintenance.update.firmware.updating')
             : t('maintenance.update.firmware.update')}
-        </CosButton>
+        </CubeButton>
       </span>
-    </CosTooltip>
+    </CubeTooltip>
   )
 }

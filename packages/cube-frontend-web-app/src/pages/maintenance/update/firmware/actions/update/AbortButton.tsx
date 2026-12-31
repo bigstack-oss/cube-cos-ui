@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { CosButton } from '@cube-frontend/ui-library'
+import { CubeButton } from '@bigstack-oss/cube-ui'
 import { useOpenState } from '@cube-frontend/web-app/hooks/useOpenState/useOpenState'
 import { ConfirmAbortModal } from './ConfirmAbortModal'
 
@@ -22,7 +22,7 @@ export const AbortButton = (props: AbortButtonProps) => {
 
   return (
     <>
-      <CosButton
+      <CubeButton
         htmlType="button"
         type="secondary"
         className="ml-auto"
@@ -30,7 +30,7 @@ export const AbortButton = (props: AbortButtonProps) => {
         onClick={openModal}
       >
         {t('maintenance.update.firmware.updateModal.abort')}
-      </CosButton>
+      </CubeButton>
       <ConfirmAbortModal
         isOpen={isOpen}
         firmwareVersion={firmwareVersion}

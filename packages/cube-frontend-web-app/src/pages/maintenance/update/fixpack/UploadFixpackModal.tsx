@@ -1,4 +1,5 @@
-import { CosModal, CosStroke, CosUpload } from '@cube-frontend/ui-library'
+import { CubeStroke } from '@bigstack-oss/cube-ui'
+import { CosModal, CosUpload } from '@cube-frontend/ui-library'
 import { fixpacksApi } from '@cube-frontend/web-app/api/cosApi'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { HttpStatusCode, isAxiosError } from 'axios'
@@ -284,7 +285,7 @@ export const UploadFixpackModal = (props: UploadFixpackModalProps) => {
       <div className="flex flex-col gap-y-5">
         {!isMd5ChecksumVerified && renderUploadSections()}
         {(isMd5Verifying || verificationState === 'failed') && (
-          <CosStroke type="dot" />
+          <CubeStroke type="dot" />
         )}
         {!!verificationState && (
           <Md5Verification

@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CosHyperlink } from '@cube-frontend/ui-library'
+import { CubeHyperlink } from '@bigstack-oss/cube-ui'
 import { DataCenterContext } from '@cube-frontend/web-app/context/DataCenterContext'
 import { nodesApi } from '@cube-frontend/web-app/api/cosApi'
 import { useCosGetRequest } from '@cube-frontend/web-app/hooks/useCosRequest/useCosGetRequest'
@@ -50,13 +50,13 @@ export const GpuConsoleLink = (props: GpuConsoleLinkProps) => {
   }
 
   return (
-    <CosHyperlink
+    <CubeHyperlink
       size="sm"
       variant="text-inline"
       disabled={isOpeningConsole}
       onClick={onConsoleClick}
     >
       {t('nodes.details.attachedInstancesList.console')}
-    </CosHyperlink>
+    </CubeHyperlink>
   )
 }

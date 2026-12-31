@@ -1,10 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import {
-  CosButton,
-  CosLoadingSpinner,
-  GetCosBasicTable,
-} from '@cube-frontend/ui-library'
-import DeleteIcon from '@cube-frontend/ui-library/icons/monochrome/delete.svg?react'
+import { CubeButton, CubeLoadingSpinner } from '@bigstack-oss/cube-ui'
+import { MonochromeDelete } from '@bigstack-oss/cube-ui/icons'
+import { GetCosBasicTable } from '@cube-frontend/ui-library'
 import { toReadableSizeString } from '@cube-frontend/web-app/utils/byte'
 import { formatSupportFilesTimestamp } from '@cube-frontend/web-app/utils/date'
 import { SupportFileRow } from '../MaintenanceSupportFilesPage'
@@ -57,20 +54,21 @@ export const SupportFilesTable = (props: SupportFilesTableProps) => {
         {(_, row) =>
           row.status.isCreating ? (
             <div className="flex h-[34px] items-center gap-x-2">
-              <CosLoadingSpinner variant="dot45" />
+              <CubeLoadingSpinner variant="dot45" />
               <span className="primary-body4 whitespace-nowrap text-functional-text-light">
                 {t('maintenance.supportFiles.status.creating')}
               </span>
             </div>
           ) : (
             <div className="flex items-center">
-              <CosButton type="ghost" onClick={() => onDownloadClick(row)}>
+              <CubeButton type="ghost" onClick={() => onDownloadClick(row)}>
                 {t('maintenance.supportFiles.download')}
-              </CosButton>
-              <CosButton
+              </CubeButton>
+              <CubeButton
                 type="ghost"
                 usage="icon-only"
-                Icon={DeleteIcon}
+                Icon={MonochromeDelete}
+                aria-label={t('common.action.delete')}
                 onClick={() => onDeleteClick(row)}
               />
             </div>

@@ -3,7 +3,8 @@ import {
   GetServiceHealthHistoryResponseDataInnerHistoryInner,
   GetServiceHealthHistoryResponseDataInnerHistoryInnerStatusEnum,
 } from '@cube-frontend/api'
-import { CosTooltipInformation, Segment } from '@cube-frontend/ui-library'
+import { CubeTooltipInformation } from '@bigstack-oss/cube-ui'
+import { Segment } from '@cube-frontend/ui-library'
 import { FillColorClass } from '@cube-frontend/ui-theme'
 import dayjs, { Dayjs } from 'dayjs'
 import { DateTimeRange } from './BrushFilter'
@@ -277,7 +278,7 @@ const createSegment = (options: CreateSegmentOptions): HealthSegment => {
 const createHoverContent = (
   segment: HealthSegment,
   t: TFunction,
-): CosTooltipInformation => {
+): CubeTooltipInformation => {
   const { status, startDateTime, endDateTime } = segment
 
   if (status === 'blank') {

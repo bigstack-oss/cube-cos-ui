@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CosSkeleton } from '@cube-frontend/ui-library'
+import { CubeSkeleton } from '@bigstack-oss/cube-ui'
 import { GetPredefinedEventFilterResponseDataInner } from '@cube-frontend/api'
 
 type AttributeResultPanelProps = {
@@ -17,7 +17,7 @@ export const AttributeResultPanel = (props: AttributeResultPanelProps) => {
 
   const renderResultIds = () => {
     if (isMatchingEventsLoading)
-      return <CosSkeleton className="h-[16px] w-[120px]" />
+      return <CubeSkeleton className="h-[16px] w-[120px]" />
 
     if (matchingEventIds.length === 0)
       return (

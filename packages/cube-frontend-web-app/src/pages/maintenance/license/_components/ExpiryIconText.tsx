@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { CosIconText } from '@cube-frontend/ui-library'
+import { CubeIconText } from '@bigstack-oss/cube-ui'
 import { getLicenseExpiryStatus } from './utils'
 
 export type ExpiryIconTextProps = {
@@ -14,12 +14,14 @@ export const ExpiryIconText = (props: ExpiryIconTextProps) => {
   const expiryStatus = getLicenseExpiryStatus(expiryDays)
   const expiryStatusDisplay = {
     expired: () => (
-      <CosIconText type="error">{t('maintenance.license.expired')}</CosIconText>
+      <CubeIconText type="error">
+        {t('maintenance.license.expired')}
+      </CubeIconText>
     ),
     expiring: () => (
-      <CosIconText type="warning">
+      <CubeIconText type="warning">
         {t('maintenance.license.expiring')}
-      </CosIconText>
+      </CubeIconText>
     ),
     valid: () => null,
   }

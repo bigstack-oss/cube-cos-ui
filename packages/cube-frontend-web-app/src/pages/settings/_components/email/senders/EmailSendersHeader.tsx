@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { CosButton, CosTooltip } from '@cube-frontend/ui-library'
-import InformationCircleFilled from '@cube-frontend/ui-library/icons/monochrome/information_circle_filled.svg?react'
-import Plus from '@cube-frontend/ui-library/icons/monochrome/plus.svg?react'
+import { CubeButton, CubeTooltip } from '@bigstack-oss/cube-ui'
+import {
+  MonochromeInformationCircleFilled,
+  MonochromePlus,
+} from '@bigstack-oss/cube-ui/icons'
 
 export type EmailSendersHeaderProps = {
   isAddButtonVisible: boolean
@@ -19,24 +21,24 @@ export const EmailSendersHeader = (props: EmailSendersHeaderProps) => {
         <p className="secondary-h5 text-functional-title">
           {t('settings.emailSender.title')}
         </p>
-        <CosTooltip
+        <CubeTooltip
           hoverContent={{
             message: t('settings.emailSender.title.tooltip', { count: 10 }),
           }}
         >
-          <InformationCircleFilled className="icon-md text-functional-border-divider" />
-        </CosTooltip>
+          <MonochromeInformationCircleFilled className="icon-md text-functional-border-divider" />
+        </CubeTooltip>
       </div>
       {isAddButtonVisible && (
-        <CosButton
+        <CubeButton
           type="secondary"
           usage="icon-left"
-          Icon={Plus}
+          Icon={MonochromePlus}
           size="sm"
           onClick={onAddButtonClick}
         >
           {t('settings.emailSender.addEmailSender')}
-        </CosButton>
+        </CubeButton>
       )}
     </div>
   )
